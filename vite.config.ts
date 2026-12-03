@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 import { z } from 'zod'
 import { ProgramSchema } from './src/content/schema.ts'
 
@@ -35,7 +36,43 @@ function validateProgram(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [validateProgram(), react()],
+  plugins: [
+    validateProgram(),
+    react(),
+    VitePWA({
+      // Updates install in the background and apply on the next launch, so an
+      // open journal never reloads under the participant's fingers.
+      registerType: 'autoUpdate',
+      injectRegister: 'script-defer',
+      scope: './',
+      base: './',
+      includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon-48.png'],
+      manifest: {
+        id: './',
+        name: 'ZIM Leading Forward · יומן המסע שלי',
+        short_name: 'יומן המסע',
+        description: 'יומן המסע האישי של תוכנית ZIM Leading Forward. נשמר רק בטלפון.',
+        lang: 'he',
+        dir: 'rtl',
+        start_url: './',
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#F4F7FC',
+        theme_color: '#1D2B62',
+        icons: [
+          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],
+        cleanupOutdatedCaches: true,
+        navigateFallback: 'index.html',
+      },
+    }),
+  ],
   build: {
     target: ['es2022', 'safari16'],
     assetsInlineLimit: 0,

@@ -23,9 +23,12 @@ export function App() {
 }
 
 /** Where a route should really go, given the journal and session locks. */
-function resolve(route: Route, hasJournal: boolean, onboarding: boolean): { redirect?: string; message?: string } {
+function resolve(route: Route, hash: string, hasJournal: boolean, onboarding: boolean): { redirect?: string; message?: string } {
   if (!hasJournal) return route.name === 'welcome' ? {} : { redirect: paths.welcome() }
   switch (route.name) {
+    case 'journey':
+      // The bare app URL shows My journey; give it its canonical hash.
+      return hash === paths.journey() ? {} : { redirect: paths.journey() }
     case 'welcome':
       // While onboarding, the Welcome screen sails the ship out and then navigates itself.
       return onboarding ? {} : { redirect: paths.journey() }
@@ -58,7 +61,7 @@ function Screens() {
   if (ready && !journal) openedWithJournal.current = false
   const onboarding = openedWithJournal.current === false
 
-  const { redirect, message } = ready ? resolve(route, !!journal, onboarding) : {}
+  const { redirect, message } = ready ? resolve(route, hash, !!journal, onboarding) : {}
 
   useEffect(() => {
     if (!redirect) return
