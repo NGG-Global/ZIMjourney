@@ -1,0 +1,38 @@
+/* Design tokens: docs/DESIGN.md. Only --zim-navy is official brand colour (sampled from the logo). */
+:root {
+  --zim-navy: #1d2b62;
+  --navy-deep: #121b42;
+  --hull: #0e1638;
+  --sea-1: #2a3d84;
+  --sea-2: #22336f;
+  --sea-mist: #f4f7fc;
+  --mist-2: #e6ecf7;
+  --line: #d5ddec;
+  --field-line: #c3cde2;
+  --muted: #46506e;
+  --muted-2: #2c3656;
+  --on-navy-muted: #d6ddee;
+  --signal: #e8632a;
+  --signal-text: #b8460f;
+  --signal-soft: #f2a27a;
+  --tag-bg: #fde8dd;
+  --tag-text: #8f360b;
+
+  /* container palette, decorative only */
+  --box-orange: #e8632a;
+  --box-teal: #2e8a8a;
+  --box-sand: #e9b949;
+  --box-steel: #8c9bbf;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 10px;
+  --radius-xl: 12px;
+  --shadow-card: 0 6px 18px rgba(18, 27, 66, 0.1);
+  --shadow-pass: 0 16px 40px rgba(6, 10, 30, 0.35);
+
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --col-max: 480px;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+}
