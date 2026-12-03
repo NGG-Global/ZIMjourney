@@ -21,6 +21,11 @@ function validateProgram(): Plugin {
     if (!result.success) {
       throw new Error(`content/program.json is invalid:\n${z.prettifyError(result.error)}`)
     }
+    for (const s of result.data.sessions) {
+      if (s.status === 'locked' && s.opensAt && s.tasks.length === 0) {
+        console.warn(`[program.json] session ${s.n} has opensAt ${s.opensAt} but no tasks yet: it will open empty on that date.`)
+      }
+    }
   }
   return {
     name: 'zim:validate-program',

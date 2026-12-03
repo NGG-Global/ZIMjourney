@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import program from '../content/program.json' with { type: 'json' }
-import { onboard, readStore, settle } from './helpers'
+import { onboard, pickValues, readStore, SAMPLE, settle } from './helpers'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
@@ -37,6 +37,25 @@ test('values: chip fills next slot, tap again clears, 4th chip shows toast, type
   // Hebrew typed text resolves to RTL
   const direction = await page.getByLabel('ערך 1').evaluate((el) => getComputedStyle(el).direction)
   expect(direction).toBe('rtl')
+})
+
+test('focus: value chips are the 3 chosen values; tab arrow keys follow RTL order', async ({ page }) => {
+  await onboard(page)
+  await pickValues(page)
+  await page.goto('./#/session/1/focus')
+  const chips = page.getByRole('tabpanel').locator('.focus__values .chip')
+  await expect(chips).toHaveText(SAMPLE.values)
+  const tab = (i: number) => page.getByRole('tab', { name: new RegExp(`מיקוד ${i}`) })
+  await tab(1).focus()
+  await page.keyboard.press('ArrowLeft') // in RTL, left is forward
+  await expect(tab(2)).toBeFocused()
+  await expect(tab(2)).toHaveAttribute('aria-selected', 'true')
+  await page.keyboard.press('ArrowRight')
+  await expect(tab(1)).toBeFocused()
+  await page.keyboard.press('End')
+  await expect(tab(3)).toBeFocused()
+  const [x1, x3] = await Promise.all([tab(1).boundingBox(), tab(3).boundingBox()])
+  expect(x1!.x).toBeGreaterThan(x3!.x) // tab 1 sits on the right
 })
 
 test('autosave: text is in IndexedDB within ~0.5s of the last keystroke', async ({ page }) => {
@@ -142,6 +161,9 @@ test('no network requests beyond same-origin static files', async ({ page, baseU
     await page.goto('./' + p)
     await page.waitForLoadState('networkidle')
   }
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'שמירה כתמונה בגלריה' }).click()
+  await download
   expect(foreign).toEqual([])
 })
 

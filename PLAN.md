@@ -58,14 +58,14 @@ Audit date: 3 Dec 2026. Sources: `CLAUDE.md`, `docs/SPEC.md`, `docs/DESIGN.md`, 
 - [x] All of the above off under `prefers-reduced-motion: reduce`
 
 ### Finish (SPEC §5, §7, milestones 7–8)
-- [ ] PWA: manifest, icons 192/512 + maskable from the navy logo tile, offline precache, `autoUpdate`, `scope`/`start_url` `./`
-- [ ] One-time dismissible add-to-Home-Screen tip (iOS steps; Android install prompt)
-- [ ] Settings sheet: rename, delete all data behind an in-page confirm
-- [ ] Storage-loss notice
-- [ ] Nudge to save as image once all tasks in a session are done
-- [ ] Playwright smoke test + per-screen screenshots in `test-results/screens/`
-- [ ] Lighthouse mobile pass
-- [ ] Acceptance walkthrough (below)
+- [x] PWA: manifest, icons 192/512 + maskable from the navy logo tile, offline precache, `autoUpdate`, `scope`/`start_url` `./`
+- [x] One-time dismissible add-to-Home-Screen tip (iOS steps; Android install prompt)
+- [x] Settings sheet: rename, delete all data behind an in-page confirm
+- [x] Storage-loss notice
+- [x] Nudge to save as image once all tasks in a session are done
+- [x] Playwright smoke test + per-screen screenshots in `test-results/screens/`
+- [x] Lighthouse mobile pass
+- [x] Acceptance walkthrough (below)
 
 ## Milestones
 - [x] 1. Scaffold + empty deploy
@@ -74,8 +74,33 @@ Audit date: 3 Dec 2026. Sources: `CLAUDE.md`, `docs/SPEC.md`, `docs/DESIGN.md`, 
 - [x] 4. Photo task
 - [x] 5. Focus task
 - [x] 6. Journey pass + save as image
-- [ ] 7. PWA, install tip, settings/reset, storage-loss notice
-- [ ] 8. Playwright, Lighthouse, polish
+- [x] 7. PWA, install tip, settings/reset, storage-loss notice
+- [x] 8. Playwright, Lighthouse, polish
 
 ## Acceptance walkthrough (`docs/ACCEPTANCE.md`)
-_Filled in at the end of milestone 8._
+Checked on 3 Dec 2026 against the production build, locally (`vite preview`) and on the live site. "Playwright" means the suite in `e2e/` (19 tests, all passing).
+
+### Functional
+- [x] **Welcome on first visit, My journey afterwards.** Playwright `smoke.spec.ts`: a fresh context lands on Welcome; after onboarding, a reload opens `#/journey`.
+- [x] **5 ports from config; only session 1 opens; unlock by config.** Playwright checks one port per configured session (5), exactly one open card, and that a deep link to a locked session redirects with a toast. A temporary build with session 2 `opensAt` in the past and session 3 `status: "open"` opened both with no code change; session 4 with a future `opensAt` stayed locked and its deep link redirected. `program.json` was restored afterwards.
+- [x] **Hub progress and checkmarks follow SPEC §2.** Playwright fills values, insight and focus, then checks three row checks and the hub progress bar at 3 of 4 (the photo test covers the fourth task). The rules live in one module (`src/storage/completion.ts`) shared by hub, journey and pass.
+- [x] **Photo: upright, ≤ 1600px, never cropped** (Chromium). Playwright uploads a 2400×1800 JPEG with EXIF orientation 6 and reads back from IndexedDB a portrait JPEG, upright (checked by pixel colour) and no larger than 1600px (1200×1600 when measured); every photo view uses `object-fit: contain`. *Camera and gallery on a physical iPhone and Android phone still need a device check (QUESTIONS A3).*
+- [x] **Values.** Playwright: a chip fills the next empty slot, tapping it again clears it, a 4th pick shows the toast, typed values save, fields carry `dir="auto"` once they hold text, and Hebrew input computes to `direction: rtl`.
+- [x] **Focus.** Playwright: 3 tabs, a check per completed tab, and the connected-value chips are exactly the 3 values chosen in the values task. The `short` project runs the same flow on a build with `focusMode: "short"` (2 fields instead of 5).
+- [x] **Autosave.** Playwright types without leaving the field, waits 550ms and reads the text straight from IndexedDB, which is what a killed browser reopens with. The smoke test also reloads and finds every field.
+- [x] **Checklist persists.** Playwright ticks an item, reloads, and finds it ticked.
+- [x] **Heat map link.** Playwright: the row is an `<a>` to `https://pulse-map-workshop.lovable.app` with `target="_blank"` and `rel="noopener noreferrer"`.
+- [x] **Journey pass and save as image** (desktop). Visual match with `08-summary.png` (side-by-side check). Playwright downloads `ZIM-Journey-Session1.png` and checks the result toast. The exported file was opened and checked by hand: 780×1298 px (2× the 390px pass), with the photo and Rubik text. *The iOS/Android share sheet still needs a device check (QUESTIONS A3).*
+- [x] **Settings.** Playwright renames, then deletes all data behind the in-page dialog and confirms that IndexedDB and the `zim:` localStorage keys are empty and the app is back on Welcome.
+- [x] **No network requests after load.** Playwright records every request across all screens and a pass export: all are same-origin.
+
+### Visual
+- [x] **Screens match `reference/screens/01–08`.** Screenshots in `test-results/screens/` compared side by side at 390×844. Deliberate differences are listed in QUESTIONS section E.
+- [x] **RTL.** Chevrons point the right way, the container rib is on the inline-end edge, tab arrow keys follow RTL order, and user text uses `dir="auto"`. Checked in screenshots. Playwright confirms that focus tab 1 sits on the right and that ArrowLeft moves to the next tab.
+- [x] **360–480px and desktop.** Playwright: no horizontal overflow at 360 and 480; at 1280 the column is at most 480px wide and centred.
+
+### Quality
+- [x] **Build and console.** `npm run build` (with `tsc -b`) passes with no errors. Playwright visits every screen and fails on any console error or warning.
+- [x] **Lighthouse, PWA, offline.** Lighthouse 12.8 mobile on the live site: Performance 100, Accessibility 100, Best Practices 100 (FCP 1.2s, LCP 1.4s, TBT 0ms, CLS 0.001). axe-core: 0 violations on every screen and on the settings sheet. The manifest and service worker pass the installability checks. After one visit, an offline reload of My journey and the pass works.
+- [x] **Playwright smoke.** `npm run test:e2e`: onboard → values + insight + focus (full and short) → reload → data persists → open pass. 19/19 pass.
+- [x] **Deployed.** GitHub Actions deploys every push to `main`. Live at https://ngg-global.github.io/ZIMjourney/ and serving the same build hash as the local build.
