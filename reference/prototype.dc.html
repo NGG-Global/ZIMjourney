@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ZIM Leading Forward – יומן המסע שלי</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#dfe6f2}
+a{color:#1D2B62}a:hover{color:#121B42}
+.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.tap{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:3px solid #E8632A;outline-offset:2px}
+.fld{font:inherit;box-sizing:border-box;width:100%;border:1px solid #C3CDE2;border-radius:8px;background:#ffffff;color:#121B42;font-size:16px}
+.fld::placeholder{color:#6B7591}
+.fld:focus{outline:2px solid #1D2B62;outline-offset:0;border-color:#1D2B62}
+.ck{width:22px;height:22px;accent-color:#1D2B62;flex:none;margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F7FC; color: #121B42; font-family: Rubik, Heebo, sans-serif; overflow: hidden; position: relative">
+
+<!-- ═════════ WELCOME ═════════ -->
+<sc-if value="{{isWelcome}}" hint-placeholder-val="{{true}}">
+<div class="scr" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; background: #F4F7FC">
+  <div style="position: relative; background: #1D2B62; color: #ffffff; padding: 54px 26px 0; overflow: hidden">
+    <img src="/_blob/952ca9ac52315533a90a9e8b13eb209c" alt="ZIM" style="display: block; height: 46px; width: auto">
+    <p style="margin: 26px 0 6px; font-size: 14px; font-weight: 600; color: #F2A27A" dir="ltr">ZIM Leading Forward</p>
+    <h1 style="margin: 0; font-size: 40px; font-weight: 800; line-height: 1.05">יומן המסע שלי</h1>
+    <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.55; color: #D6DDEE">חמישה מפגשים, מסע אחד. כאן נאספים התמונה, הערכים, התובנות והפוקוסים שלך.</p>
+    <svg viewBox="0 0 390 190" width="390" height="190" aria-hidden="true" style="display: block; margin: 8px -26px 0">
+      <circle cx="318" cy="56" r="22" fill="#F2A27A" opacity="0.9"></circle>
+      <path d="M0 132 L390 132" stroke="#3B5199" stroke-width="1"></path>
+      <!-- containers -->
+      <rect x="86" y="96" width="21" height="17" fill="#E8632A"></rect><rect x="108" y="96" width="21" height="17" fill="#F4F7FC"></rect><rect x="130" y="96" width="21" height="17" fill="#2E8A8A"></rect><rect x="152" y="96" width="21" height="17" fill="#8C9BBF"></rect><rect x="174" y="96" width="21" height="17" fill="#E8632A"></rect><rect x="196" y="96" width="21" height="17" fill="#E9B949"></rect><rect x="218" y="96" width="21" height="17" fill="#F4F7FC"></rect><rect x="240" y="96" width="21" height="17" fill="#2E8A8A"></rect>
+      <rect x="97" y="78" width="21" height="17" fill="#2E8A8A"></rect><rect x="119" y="78" width="21" height="17" fill="#E9B949"></rect><rect x="141" y="78" width="21" height="17" fill="#E8632A"></rect><rect x="163" y="78" width="21" height="17" fill="#F4F7FC"></rect><rect x="185" y="78" width="21" height="17" fill="#8C9BBF"></rect><rect x="207" y="78" width="21" height="17" fill="#E8632A"></rect><rect x="229" y="78" width="21" height="17" fill="#2E8A8A"></rect>
+      <rect x="130" y="60" width="21" height="17" fill="#8C9BBF"></rect><rect x="152" y="60" width="21" height="17" fill="#E8632A"></rect><rect x="174" y="60" width="21" height="17" fill="#2E8A8A"></rect><rect x="196" y="60" width="21" height="17" fill="#F4F7FC"></rect>
+      <!-- bridge + funnel -->
+      <rect x="268" y="70" width="30" height="43" fill="#F4F7FC"></rect>
+      <rect x="272" y="76" width="22" height="5" fill="#1D2B62"></rect>
+      <rect x="276" y="56" width="13" height="14" fill="#121B42"></rect>
+      <!-- hull -->
+      <path d="M60 113 L318 113 L306 140 L84 140 Z" fill="#0E1638"></path>
+      <path d="M72 128 L312 128 L306 140 L84 140 Z" fill="#B8460F"></path>
+      <!-- sea -->
+      <path d="M0 140 C 40 132, 80 148, 130 140 S 220 132, 270 140 S 350 148, 390 138 L390 190 L0 190 Z" fill="#2A3D84"></path>
+      <path d="M0 158 C 50 150, 100 166, 160 158 S 260 150, 310 158 S 370 166, 390 156 L390 190 L0 190 Z" fill="#22336F"></path>
+      <path d="M0 176 C 60 168, 120 184, 190 176 S 300 168, 390 176 L390 190 L0 190 Z" fill="#F4F7FC"></path>
+    </svg>
+  </div>
+  <div style="padding: 10px 24px 32px; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; gap: 14px; align-items: flex-start">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1D2B62" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><path d="M10 18h4"></path><path d="M9.5 10.5l1.8 1.8 3.4-3.6"></path></svg>
+      <div>
+        <p style="margin: 0; font-size: 16px; font-weight: 700">נשמר רק בטלפון שלך</p>
+        <p style="margin: 3px 0 0; font-size: 14px; line-height: 1.5; color: #46506E">בלי הרשמה ובלי סיסמה. בסוף כל מפגש אפשר לשמור את התוצרים כתמונה.</p>
+      </div>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">איך לקרוא לך?
+      <input class="fld" type="text" placeholder="שם פרטי" value="{{name}}" onChange="{{onName}}" style="height: 52px; padding: 0 16px">
+    </label>
+    <button class="tap" type="button" onClick="{{goJourney}}" style="height: 54px; border: 0; border-radius: 10px; background: #1D2B62; color: #ffffff; font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px">עולים לסיפון<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+    <p style="margin: 0; font-size: 13px; color: #46506E; text-align: center">אפשר לכתוב בעברית או באנגלית</p>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ JOURNEY (route of ports) ═════════ -->
+<sc-if value="{{isJourney}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="position: relative; background: #1D2B62; color: #ffffff; padding: 50px 24px 46px">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start">
+      <div>
+        <p style="margin: 0; font-size: 15px; color: #D6DDEE">שלום, {{displayName}}</p>
+        <h1 style="margin: 4px 0 0; font-size: 34px; font-weight: 800; line-height: 1.05">המסע שלי</h1>
+      </div>
+      <img src="/_blob/952ca9ac52315533a90a9e8b13eb209c" alt="ZIM" style="display: block; height: 34px; width: auto">
+    </div>
+    <div style="display: flex; justify-content: space-between; margin: 20px 0 8px; font-size: 13px; color: #D6DDEE"><span>מפגש 1 · Setting the Course</span><span>{{doneCount}}/4</span></div>
+    <div style="height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden"><div style="height: 100%; width: {{progressPct}}; background: #E8632A; border-radius: 3px"></div></div>
+    <svg viewBox="0 0 390 24" width="390" height="24" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; bottom: -1px; display: block"><path d="M0 12 C 50 2, 100 22, 160 12 S 270 2, 330 12 S 380 20, 390 14 L390 24 L0 24 Z" fill="#F4F7FC"></path></svg>
+  </div>
+  <div style="padding: 18px 22px 8px">
+    <p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; color: #46506E">המסלול · 5 נמלים</p>
+    <sc-for list="{{sessions}}" as="s" hint-placeholder-count="5">
+      <div style="display: flex; gap: 14px; align-items: stretch">
+        <div style="width: 34px; flex: none; display: flex; flex-direction: column; align-items: center">
+          <div style="width: 34px; height: 34px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: {{s.dotBg}}; border: {{s.dotBd}}; color: {{s.dotFg}}">
+            <sc-if value="{{s.active}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15h18l-2.5 4.5h-13z"></path><path d="M6 15v-4h12v4"></path><path d="M10 11V7h4v4"></path></svg></sc-if>
+            <sc-if value="{{s.locked}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; font-weight: 700">{{s.n}}</span></sc-if>
+          </div>
+          <div style="flex: 1; width: 0; min-height: 20px; border-inline-start: 2px dashed {{s.lineBg}}"></div>
+        </div>
+        <div style="flex: 1; padding-bottom: 18px">
+          <sc-if value="{{s.active}}" hint-placeholder-val="{{true}}">
+            <button class="tap" type="button" onClick="{{goSession}}" style="width: 100%; text-align: right; padding: 16px 18px; background: #ffffff; border: 1px solid #D5DDEC; border-radius: 12px; box-shadow: 0 6px 18px rgba(18,27,66,.10); color: #121B42">
+              <span style="display: block; font-size: 13px; font-weight: 600; color: #B8460F" dir="ltr">Session 1 · Setting the Course</span>
+              <span style="display: block; margin-top: 3px; font-size: 20px; font-weight: 800">מסמנים מסלול</span>
+              <span style="display: block; margin-top: 3px; font-size: 14px; color: #46506E">הגדרת תפקיד המנהל</span>
+              <span style="display: flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 15px; font-weight: 700; color: #1D2B62">{{s.cta}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></span>
+            </button>
+          </sc-if>
+          <sc-if value="{{s.locked}}" hint-placeholder-val="{{false}}">
+            <div style="padding: 10px 4px 4px">
+              <p style="margin: 0; font-size: 13px; font-weight: 600; color: #46506E" dir="ltr">{{s.en}}</p>
+              <p style="margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #3A4466">{{s.he}}</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="padding: 0 22px 30px">
+    <button class="tap" type="button" onClick="{{goSummary}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px; background: #121B42; color: #ffffff; border: 0; border-radius: 12px; text-align: right">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F2A27A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"></path><path d="M14 7v12" stroke-dasharray="2 2"></path></svg>
+      <span style="flex: 1"><span style="display: block; font-size: 16px; font-weight: 700">כרטיס המסע שלי</span><span style="display: block; font-size: 13px; color: #C3CDE2">כל התוצרים, לשמירה כתמונה</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ SESSION 1 HUB ═════════ -->
+<sc-if value="{{isSession}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="position: relative; background: #1D2B62; color: #ffffff; padding: 44px 20px 40px">
+    <button class="tap" type="button" onClick="{{goJourney}}" aria-label="חזרה למסע" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #ffffff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <p style="margin: 0; font-size: 13px; font-weight: 600; color: #F2A27A" dir="ltr">Session 1 · Setting the Course</p>
+    <h1 style="margin: 4px 0 6px; font-size: 32px; font-weight: 800; line-height: 1.05">מסמנים מסלול</h1>
+    <p style="margin: 0 0 16px; font-size: 15px; color: #D6DDEE">4 משימות אישיות. אפשר לחזור ולערוך בכל שלב.</p>
+    <div style="height: 6px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden"><div style="height: 100%; width: {{progressPct}}; background: #E8632A; border-radius: 3px"></div></div>
+    <svg viewBox="0 0 390 24" width="390" height="24" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; left: 0; bottom: -1px; display: block"><path d="M0 12 C 50 2, 100 22, 160 12 S 270 2, 330 12 S 380 20, 390 14 L390 24 L0 24 Z" fill="#F4F7FC"></path></svg>
+  </div>
+  <div style="padding: 14px 20px 8px; display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{tasks}}" as="t" hint-placeholder-count="4">
+      <button class="tap" type="button" onClick="{{t.go}}" style="width: 100%; display: flex; align-items: stretch; padding: 0; background: #ffffff; border: 1px solid #D5DDEC; border-radius: 10px; overflow: hidden; text-align: right; color: #121B42">
+        <span style="flex: 1; display: flex; align-items: center; gap: 14px; padding: 15px 16px">
+          <span style="width: 34px; height: 34px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; background: {{t.dotBg}}; color: {{t.dotFg}}">
+            <sc-if value="{{t.done}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="הושלם"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+            <sc-if value="{{t.todo}}" hint-placeholder-val="{{true}}">{{t.n}}</sc-if>
+          </span>
+          <span style="flex: 1">
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700">{{t.title}}<sc-if value="{{t.hw}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; font-weight: 700; color: #8F360B; background: #FDE8DD; padding: 2px 8px; border-radius: 999px">למנהל/ת</span></sc-if></span>
+            <span style="display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: #46506E">{{t.desc}}</span>
+          </span>
+        </span>
+        <span aria-hidden="true" style="width: 14px; flex: none; background: repeating-linear-gradient(180deg, {{t.box}} 0 5px, {{t.boxDark}} 5px 7px)"></span>
+      </button>
+    </sc-for>
+
+    <p style="margin: 16px 0 0; font-size: 14px; font-weight: 700; color: #46506E">פעילות קבוצתית בחדר</p>
+    <button class="tap" type="button" onClick="{{openHeat}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 15px 16px; background: #E6ECF7; border: 1px solid #C3CDE2; border-radius: 10px; text-align: right; color: #121B42">
+      <span aria-hidden="true" style="width: 34px; height: 34px; flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 5px; background: #ffffff; border-radius: 6px"><span style="background: #C3CDE2"></span><span style="background: #E8632A"></span><span style="background: #F2C3A8"></span><span style="background: #E8632A"></span><span style="background: #B8460F"></span><span style="background: #F2A27A"></span><span style="background: #F2C3A8"></span><span style="background: #F2A27A"></span><span style="background: #C3CDE2"></span></span>
+      <span style="flex: 1"><span style="display: block; font-size: 17px; font-weight: 700">מפת החום שלנו</span><span style="display: block; margin-top: 2px; font-size: 14px; color: #46506E">איפה הזמן שלי באמת הולך? התוצאה על המסך הגדול</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D2B62" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+    </button>
+
+    <div style="margin: 16px 0 26px; padding: 16px; background: #ffffff; border: 1px solid #D5DDEC; border-radius: 10px">
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: #B8460F" dir="ltr">Before we meet again</p>
+      <p style="margin: 2px 0 12px; font-size: 17px; font-weight: 800">עד המפגש הבא</p>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input class="ck" type="checkbox" checked="{{hw0}}" onChange="{{tHw0}}">לעשות את הצעד הראשון באחד לפחות מ-3 הפוקוסים</label>
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input class="ck" type="checkbox" checked="{{hw1}}" onChange="{{tHw1}}">לשתף את המנהל/ת בתוכנית: איזו תמיכה אני צריך/ה?</label>
+        <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input class="ck" type="checkbox" checked="{{hw2}}" onChange="{{tHw2}}">לכתוב ביומן: מה קרה, ומה למדתי?</label>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ VICTORY PICTURE ═════════ -->
+<sc-if value="{{isPhoto}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="padding: 44px 20px 6px">
+    <button class="tap" type="button" onClick="{{goSession}}" aria-label="חזרה למפגש" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #121B42"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <p style="margin: 0; font-size: 13px; font-weight: 700; color: #B8460F">משימה 1 מתוך 4</p>
+    <h1 style="margin: 2px 0 8px; font-size: 30px; font-weight: 800; line-height: 1.1">תמונת ההצלחה שלי</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3656">צלמו תמונה אחת שמייצגת את המנהל או המנהלת שאתם בוחרים להיות, במציאות של היום.</p>
+  </div>
+  <div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+    <div style="background: #1D2B62; border-radius: 12px; padding: 10px 10px 12px">
+      <label class="tap" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 250px; border-radius: 8px; overflow: hidden; background: {{photoBoxBg}}; border: {{photoBoxBorder}}; color: #ffffff">
+        <input type="file" accept="image/*" onChange="{{onPhoto}}" style="position: absolute; inset: 0; opacity: 0; cursor: pointer" aria-label="העלאת תמונת ההצלחה">
+        <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}">
+          <img src="{{photo}}" alt="תמונת ההצלחה שלי" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+          <span style="position: absolute; bottom: 10px; right: 10px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: #ffffff; background: rgba(14,22,56,.75); border-radius: 999px">החלפת תמונה</span>
+        </sc-if>
+        <sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#F2A27A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>
+          <span style="font-size: 17px; font-weight: 700">צילום או בחירה מהגלריה</span>
+          <span style="font-size: 13px; color: #C3CDE2">התמונה נשמרת במכשיר בלבד</span>
+        </sc-if>
+      </label>
+      <p style="margin: 10px 4px 0; font-size: 12px; font-weight: 600; color: #D6DDEE; text-align: center" dir="ltr">The manager I choose to be, a year from now</p>
+    </div>
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">למה דווקא התמונה הזאת?
+      <textarea class="fld" rows="3" placeholder="מה הפער בין איפה שאני היום לתמונה?" value="{{caption}}" onChange="{{onCaption}}" style="padding: 12px 14px; line-height: 1.5; resize: none"></textarea>
+    </label>
+    <button class="tap" type="button" onClick="{{goSession}}" style="height: 52px; border: 0; border-radius: 10px; background: #1D2B62; color: #ffffff; font-size: 17px; font-weight: 700">שמירה</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ VALUES (the compass) ═════════ -->
+<sc-if value="{{isValues}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="padding: 44px 20px 6px">
+    <button class="tap" type="button" onClick="{{goSession}}" aria-label="חזרה למפגש" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #121B42"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <div style="display: flex; gap: 14px; align-items: center">
+      <div style="flex: 1">
+        <p style="margin: 0; font-size: 13px; font-weight: 700; color: #B8460F">משימה 2 מתוך 4</p>
+        <h1 style="margin: 2px 0 0; font-size: 30px; font-weight: 800; line-height: 1.1">המצפן שלי</h1>
+      </div>
+      <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true" style="flex: none"><circle cx="32" cy="32" r="30" fill="#1D2B62"></circle><circle cx="32" cy="32" r="23" fill="none" stroke="#3B5199" stroke-width="1.5"></circle><path d="M32 10 L37 32 L32 54 L27 32 Z" fill="#F4F7FC"></path><path d="M32 10 L37 32 L27 32 Z" fill="#E8632A"></path><circle cx="32" cy="32" r="3" fill="#1D2B62"></circle></svg>
+    </div>
+    <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: #2C3656">הערכים מראים כיוון גם כשהשטח משתנה. הסתכלו על הלוח, ובחרו את 3 הערכים שלא תתפשרו עליהם.</p>
+  </div>
+  <div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 12px">
+    <label style="display: flex; align-items: center; gap: 12px"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: #1D2B62; color: #ffffff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center" aria-hidden="true">1</span><input class="fld" type="text" dir="auto" aria-label="ערך 1" placeholder="הקלידו או בחרו מהרשימה" value="{{v0}}" onChange="{{onV0}}" style="height: 50px; padding: 0 14px"></label>
+    <label style="display: flex; align-items: center; gap: 12px"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: #1D2B62; color: #ffffff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center" aria-hidden="true">2</span><input class="fld" type="text" dir="auto" aria-label="ערך 2" placeholder="הקלידו או בחרו מהרשימה" value="{{v1}}" onChange="{{onV1}}" style="height: 50px; padding: 0 14px"></label>
+    <label style="display: flex; align-items: center; gap: 12px"><span style="width: 30px; height: 30px; flex: none; border-radius: 50%; background: #1D2B62; color: #ffffff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center" aria-hidden="true">3</span><input class="fld" type="text" dir="auto" aria-label="ערך 3" placeholder="הקלידו או בחרו מהרשימה" value="{{v2}}" onChange="{{onV2}}" style="height: 50px; padding: 0 14px"></label>
+    <p style="margin: 10px 0 0; font-size: 14px; font-weight: 700; color: #2C3656">הערכים מהלוח</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px" dir="ltr">
+      <sc-for list="{{sugg}}" as="c" hint-placeholder-count="20">
+        <button class="tap" type="button" onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 6px; font-size: 15px; font-weight: 500; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.w}}</button>
+      </sc-for>
+    </div>
+    <button class="tap" type="button" onClick="{{goSession}}" style="margin-top: 12px; height: 52px; border: 0; border-radius: 10px; background: #1D2B62; color: #ffffff; font-size: 17px; font-weight: 700">שמירה</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ INSIGHT ═════════ -->
+<sc-if value="{{isInsight}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="padding: 44px 20px 6px">
+    <button class="tap" type="button" onClick="{{goSession}}" aria-label="חזרה למפגש" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #121B42"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <p style="margin: 0; font-size: 13px; font-weight: 700; color: #B8460F">משימה 3 מתוך 4</p>
+    <h1 style="margin: 2px 0 8px; font-size: 30px; font-weight: 800; line-height: 1.1">התובנה שלי</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3656">משפט אחד שאתם לוקחים מהמפגש. נשתף אותו בסבב הסיום.</p>
+  </div>
+  <div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 18px">
+    <div style="background: #1D2B62; border-radius: 12px; padding: 18px">
+      <label for="insight" style="display: block; margin-bottom: 10px; font-size: 22px; font-weight: 800; color: #ffffff">היום הבנתי ש...</label>
+      <textarea id="insight" class="fld" rows="5" placeholder="משפט אחד" value="{{insight}}" onChange="{{onInsight}}" style="padding: 12px 14px; line-height: 1.5; resize: none; border-color: transparent"></textarea>
+    </div>
+    <button class="tap" type="button" onClick="{{goSession}}" style="height: 52px; border: 0; border-radius: 10px; background: #1D2B62; color: #ffffff; font-size: 17px; font-weight: 700">שמירה</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ 3 FOCUS AREAS ═════════ -->
+<sc-if value="{{isFocus}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto">
+  <div style="padding: 44px 20px 6px">
+    <button class="tap" type="button" onClick="{{goSession}}" aria-label="חזרה למפגש" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #121B42"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <p style="margin: 0; font-size: 13px; font-weight: 700; color: #B8460F">משימה 4 מתוך 4 · להצגה למנהל/ת</p>
+    <h1 style="margin: 2px 0 8px; font-size: 30px; font-weight: 800; line-height: 1.1">3 תחומי המיקוד שלי</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3656">מתוך הפער בין איפה שאני היום לתמונת ההצלחה, כשהערכים מובילים את הדרך.</p>
+  </div>
+  <div style="margin: 14px 20px 0; padding: 12px; background: #E6ECF7; border-radius: 10px; display: flex; gap: 12px; align-items: center">
+    <div style="width: 54px; height: 54px; flex: none; border-radius: 6px; overflow: hidden; background: #1D2B62; display: flex; align-items: center; justify-content: center">
+      <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{photo}}" alt="תמונת ההצלחה" style="width: 100%; height: 100%; object-fit: cover"></sc-if>
+      <sc-if value="{{noPhoto}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C3CDE2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="M21 15l-5-5L5 21"></path></svg></sc-if>
+    </div>
+    <div style="flex: 1">
+      <p style="margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #46506E">המצפן שלי</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px">
+        <sc-for list="{{valueTags}}" as="vt" hint-placeholder-count="3"><span dir="auto" style="font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 4px; background: #1D2B62; color: #ffffff">{{vt.w}}</span></sc-for>
+        <sc-if value="{{noValues}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #46506E">עוד לא נבחרו ערכים</span></sc-if>
+      </div>
+    </div>
+  </div>
+  <div role="tablist" aria-label="בחירת תחום מיקוד" style="margin: 16px 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; background: #E6ECF7; border-radius: 10px">
+    <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+      <button class="tap" type="button" role="tab" aria-selected="{{tb.sel}}" onClick="{{tb.pick}}" style="min-height: 44px; border: 0; border-radius: 8px; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; background: {{tb.bg}}; color: {{tb.fg}}">{{tb.label}}<sc-if value="{{tb.done}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{tb.ck}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="מולא"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if></button>
+    </sc-for>
+  </div>
+  <div style="padding: 16px 20px 28px; display: flex; flex-direction: column; gap: 16px">
+    <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">{{focusLabel}}
+      <input class="fld" type="text" dir="auto" placeholder="נושא אחד, במשפט קצר" value="{{fFocus}}" onChange="{{onFocus}}" style="height: 50px; padding: 0 14px">
+    </label>
+    <sc-if value="{{full}}" hint-placeholder-val="{{true}}">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">איך נראית ההצלחה?
+        <textarea class="fld" rows="2" dir="auto" placeholder="מה יראו אחרים כשזה יקרה?" value="{{fSuccess}}" onChange="{{onSuccess}}" style="padding: 12px 14px; line-height: 1.5; resize: none"></textarea>
+      </label>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 15px; font-weight: 600">הערכים שמחוברים לזה</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{fvals}}" as="fv" hint-placeholder-count="3">
+            <button class="tap" type="button" dir="auto" onClick="{{fv.pick}}" aria-pressed="{{fv.pressed}}" style="min-height: 40px; padding: 0 14px; border-radius: 6px; font-size: 15px; font-weight: 500; border: 1px solid {{fv.bd}}; background: {{fv.bg}}; color: {{fv.fg}}">{{fv.w}}</button>
+          </sc-for>
+          <sc-if value="{{noValues}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #46506E">הערכים ממשימה 2 יופיעו כאן</span></sc-if>
+        </div>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">הצעד הראשון שלי
+        <input class="fld" type="text" dir="auto" placeholder="מה אעשה עד המפגש הבא?" value="{{fStep}}" onChange="{{onStep}}" style="height: 50px; padding: 0 14px">
+      </label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">מה אני מפסיק/ה לעשות?
+        <input class="fld" type="text" dir="auto" placeholder="הרגל אחד שאני משחרר/ת" value="{{fStop}}" onChange="{{onStop}}" style="height: 50px; padding: 0 14px">
+      </label>
+    </sc-if>
+    <button class="tap" type="button" onClick="{{focusNext}}" style="margin-top: 4px; height: 52px; border: 0; border-radius: 10px; background: #1D2B62; color: #ffffff; font-size: 17px; font-weight: 700">{{focusCta}}</button>
+  </div>
+</div>
+</sc-if>
+
+<!-- ═════════ SUMMARY: boarding-pass journey card ═════════ -->
+<sc-if value="{{isSummary}}" hint-placeholder-val="{{false}}">
+<div class="scr" style="flex: 1; overflow-y: auto; background: #1D2B62">
+  <div style="padding: 44px 20px 14px; color: #ffffff">
+    <button class="tap" type="button" onClick="{{goJourney}}" aria-label="חזרה למסע" style="width: 44px; height: 44px; margin: 0 -10px 4px 0; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #ffffff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 800; line-height: 1.1">כרטיס המסע שלי</h1>
+  </div>
+  <div style="margin: 0 18px; background: #ffffff; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 40px rgba(6,10,30,.35)">
+    <div style="padding: 16px 18px; background: #121B42; color: #ffffff; display: flex; justify-content: space-between; align-items: center">
+      <div>
+        <p style="margin: 0; font-size: 12px; font-weight: 600; color: #F2A27A" dir="ltr">ZIM Leading Forward · Journey pass</p>
+        <p style="margin: 3px 0 0; font-size: 22px; font-weight: 800">{{displayName}}</p>
+      </div>
+      <img src="/_blob/952ca9ac52315533a90a9e8b13eb209c" alt="ZIM" style="display: block; height: 34px; width: auto">
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px 18px; border-bottom: 1px solid #E1E7F2">
+      <div><p style="margin: 0; font-size: 12px; font-weight: 600; color: #46506E">נמל</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">מפגש 1 · מסמנים מסלול</p></div>
+      <div><p style="margin: 0; font-size: 12px; font-weight: 600; color: #46506E">יעד</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 700">המנהל/ת שאני בוחר/ת להיות</p></div>
+    </div>
+    <sc-if value="{{hasPhoto}}" hint-placeholder-val="{{false}}"><img src="{{photo}}" alt="תמונת ההצלחה" style="display: block; width: 100%; height: 190px; object-fit: contain; background: #121B42"></sc-if>
+    <div style="padding: 14px 18px 4px; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{hasCaption}}" hint-placeholder-val="{{false}}"><p dir="auto" style="margin: 0; font-size: 15px; line-height: 1.5; color: #2C3656">{{caption}}</p></sc-if>
+      <div>
+        <p style="margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #46506E">המצפן שלי</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{valueTags}}" as="vt" hint-placeholder-count="3"><span dir="auto" style="font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 4px; background: #1D2B62; color: #ffffff">{{vt.w}}</span></sc-for>
+          <sc-if value="{{noValues}}" hint-placeholder-val="{{false}}"><span style="font-size: 14px; color: #46506E">עוד לא נבחרו</span></sc-if>
+        </div>
+      </div>
+    </div>
+    <div aria-hidden="true" style="position: relative; height: 26px; margin: 4px 0">
+      <div style="position: absolute; top: 12px; left: 18px; right: 18px; border-top: 2px dashed #C3CDE2"></div>
+      <div style="position: absolute; top: 3px; right: -10px; width: 20px; height: 20px; border-radius: 50%; background: #1D2B62"></div>
+      <div style="position: absolute; top: 3px; left: -10px; width: 20px; height: 20px; border-radius: 50%; background: #1D2B62"></div>
+    </div>
+    <div style="padding: 4px 18px 20px; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{hasInsight}}" hint-placeholder-val="{{false}}">
+        <div>
+          <p style="margin: 0 0 4px; font-size: 12px; font-weight: 600; color: #46506E">היום הבנתי ש...</p>
+          <p dir="auto" style="margin: 0; font-size: 16px; line-height: 1.5; font-weight: 600">{{insight}}</p>
+        </div>
+      </sc-if>
+      <div>
+        <p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; color: #46506E">3 תחומי המיקוד שלי</p>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{sumFocuses}}" as="sf" hint-placeholder-count="3">
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <span style="width: 26px; height: 26px; flex: none; border-radius: 4px; background: #B8460F; color: #ffffff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{sf.n}}</span>
+              <div style="flex: 1">
+                <p dir="auto" style="margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.35">{{sf.focus}}</p>
+                <sc-if value="{{sf.hasStep}}" hint-placeholder-val="{{false}}"><p dir="auto" style="margin: 2px 0 0; font-size: 14px; color: #46506E">צעד ראשון: {{sf.step}}</p></sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 18px 18px 32px; display: flex; flex-direction: column; gap: 10px">
+    <button class="tap" type="button" onClick="{{saveImage}}" style="height: 54px; border: 0; border-radius: 10px; background: #E8632A; color: #121B42; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>שמירה כתמונה בגלריה</button>
+    <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #D6DDEE; text-align: center">כך התוצרים יישארו איתך גם אם הדפדפן יתנקה.</p>
+  </div>
+</div>
+</sc-if>
+
+<!-- toast -->
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}">
+  <div role="status" style="position: absolute; left: 16px; right: 16px; bottom: 24px; padding: 14px 16px; background: #121B42; color: #ffffff; border-radius: 10px; border-inline-start: 0; font-size: 15px; line-height: 1.45; box-shadow: 0 10px 28px rgba(6,10,30,.35)">{{toast}}</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","options":["welcome","journey","session","photo","values","insight","focus","summary"],"default":"welcome","section":"תצוגה"},"sampleData":{"editor":"boolean","default":false,"section":"תצוגה"},"focusMode":{"editor":"enum","options":["full","short"],"default":"full","section":"תחומי מיקוד"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: props.startScreen || 'welcome', tab: 0, toast: '', hw: [false, false, false] }, this.data(props.sampleData));
+  }
+  data(sample) {
+    if (sample) {
+      return {
+        name: 'דנה', photo: '', caption: 'מנהלת שהצוות פונה אליה לפני שמשהו נשבר, ולא אחרי.',
+        vals: ['Responsibility', 'Transparency', 'Courage'],
+        insight: 'אני מחזיקה את הצוות קרוב מדי, ובגלל זה הם לא מתאמנים בקבלת החלטות.',
+        focuses: [
+          { focus: 'להאציל החלטות יומיומיות לראשי הצוותים', success: 'אני מגיעה לישיבת הבוקר בלי רשימת אישורים', vals: ['Responsibility'], step: 'לבחור שני תחומים ולהודיע עליהם בישיבת הצוות', stop: 'לענות במקום הצוות בקבוצת הוואטסאפ' },
+          { focus: 'משוב שוטף, לא רק בשיחה השנתית', success: 'כל עובד יודע איפה הוא עומד', vals: ['Transparency'], step: 'שיחת משוב קצרה עם שני עובדים', stop: 'לדחות שיחות לא נעימות' },
+          { focus: 'להציג למנהל שלי את העומס בצוות עם נתונים', success: 'החלטה על תגבור עד הרבעון הבא', vals: ['Courage', 'Transparency'], step: 'לאסוף נתוני שעות נוספות מהחודש האחרון', stop: '' }
+        ]
+      };
+    }
+    return { name: '', photo: '', caption: '', vals: ['', '', ''], insight: '', focuses: [0, 1, 2].map(() => ({ focus: '', success: '', vals: [], step: '', stop: '' })) };
+  }
+  componentDidUpdate(prev) {
+    if (prev.startScreen !== this.props.startScreen) this.setState({ screen: this.props.startScreen || 'welcome' });
+    if (prev.sampleData !== this.props.sampleData) this.setState(this.data(this.props.sampleData));
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  setVal(i, v) { const vals = this.state.vals.slice(); vals[i] = v; this.setState({ vals }); }
+  setF(k, v) { const tab = this.state.tab; this.setState({ focuses: this.state.focuses.map((f, i) => (i === tab ? Object.assign({}, f, { [k]: v }) : f)) }); }
+  toggleHw(i) { const hw = this.state.hw.slice(); hw[i] = !hw[i]; this.setState({ hw }); }
+  renderVals() {
+    const s = this.state;
+    const full = (this.props.focusMode || 'full') !== 'short';
+    const go = (screen) => () => this.setState({ screen });
+    const vals = s.vals;
+    const filled = vals.map((v) => v.trim()).filter(Boolean);
+    const fDone = (f) => !!f.focus.trim() && (!full || !!f.step.trim());
+    const done = [!!s.photo, filled.length === 3, !!s.insight.trim(), s.focuses.every(fDone)];
+    const doneCount = done.filter(Boolean).length;
+    const boxes = [['#E8632A', '#C2511F'], ['#2E8A8A', '#236C6C'], ['#E9B949', '#C99A2E'], ['#8C9BBF', '#6F7EA3']];
+    const meta = [
+      ['תמונת ההצלחה', 'המנהל/ת שאני בוחר/ת להיות, בעוד שנה', 'photo'],
+      ['המצפן שלי', '3 הערכים שלא אתפשר עליהם', 'values'],
+      ['התובנה שלי', 'היום הבנתי ש...', 'insight'],
+      ['3 תחומי מיקוד', 'הפער, הערכים, והצעד הראשון', 'focus']
+    ];
+    const tasks = meta.map((m, i) => ({
+      n: i + 1, title: m[0], desc: m[1], go: go(m[2]), done: done[i], todo: !done[i], hw: i === 3,
+      dotBg: done[i] ? '#1D2B62' : '#E6ECF7', dotFg: done[i] ? '#ffffff' : '#1D2B62',
+      box: boxes[i][0], boxDark: boxes[i][1]
+    }));
+    const route = [
+      ['Setting the Course', 'מסמנים מסלול'], ['Rallying the Crew', 'מגייסים את הצוות'],
+      ['Weathering the Storm', 'צולחים את הסערה'], ['Changing Tack', 'משנים כיוון'], ['Widening the Horizon', 'מרחיבים את האופק']
+    ];
+    const sessions = route.map((r, i) => ({
+      n: i + 1, en: 'Session ' + (i + 1) + ' · ' + r[0], he: r[1], active: i === 0, locked: i !== 0,
+      cta: doneCount === 0 ? 'להפליג' : doneCount === 4 ? 'הושלם · לצפייה' : 'להמשיך',
+      dotBg: i === 0 ? '#1D2B62' : '#F4F7FC', dotBd: i === 0 ? '0' : '2px solid #9AA6C4', dotFg: i === 0 ? '#ffffff' : '#46506E',
+      lineBg: i === 4 ? 'transparent' : '#9AA6C4'
+    }));
+    const pool = ['Responsibility', 'Transparency', 'Trust', 'Care', 'Excellence', 'Fairness', 'Courage', 'Growth', 'Teamwork', 'Integrity', 'Respect', 'Initiative', 'Stability', 'Creativity', 'Professionalism', 'Humility', 'Optimism', 'Commitment', 'Openness', 'Resilience'];
+    const sugg = pool.map((w) => {
+      const on = vals.includes(w);
+      return {
+        w, pressed: on ? 'true' : 'false',
+        bd: on ? '#1D2B62' : '#C3CDE2', bg: on ? '#1D2B62' : '#ffffff', fg: on ? '#ffffff' : '#121B42',
+        pick: () => {
+          if (on) { this.setVal(vals.indexOf(w), ''); return; }
+          const i = vals.findIndex((v) => !v.trim());
+          if (i < 0) { this.flash('כבר נבחרו 3 ערכים. מחקו אחד כדי להחליף.'); return; }
+          this.setVal(i, w);
+        }
+      };
+    });
+    const cur = s.focuses[s.tab];
+    const tabs = [0, 1, 2].map((i) => ({
+      label: 'מיקוד ' + (i + 1), sel: i === s.tab ? 'true' : 'false', done: fDone(s.focuses[i]),
+      bg: i === s.tab ? '#1D2B62' : 'transparent', fg: i === s.tab ? '#ffffff' : '#2C3656', ck: i === s.tab ? '#F2A27A' : '#1D2B62',
+      pick: () => this.setState({ tab: i })
+    }));
+    const fvals = filled.map((w) => {
+      const on = cur.vals.includes(w);
+      return {
+        w, pressed: on ? 'true' : 'false',
+        bd: on ? '#1D2B62' : '#C3CDE2', bg: on ? '#E6ECF7' : '#ffffff', fg: '#121B42',
+        pick: () => this.setF('vals', on ? cur.vals.filter((x) => x !== w) : cur.vals.concat(w))
+      };
+    });
+    return {
+      isWelcome: s.screen === 'welcome', isJourney: s.screen === 'journey', isSession: s.screen === 'session',
+      isPhoto: s.screen === 'photo', isValues: s.screen === 'values', isInsight: s.screen === 'insight',
+      isFocus: s.screen === 'focus', isSummary: s.screen === 'summary',
+      goJourney: go('journey'), goSession: go('session'), goSummary: go('summary'),
+      name: s.name, onName: (e) => this.setState({ name: e.target.value }),
+      displayName: s.name.trim() || 'משתתף/ת',
+      doneCount, progressPct: (doneCount * 25) + '%', sessions, tasks,
+      openHeat: () => this.flash('כאן ייפתח הקישור למפת החום הקבוצתית (פלטפורמה נפרדת).'),
+      hw0: s.hw[0], hw1: s.hw[1], hw2: s.hw[2],
+      tHw0: () => this.toggleHw(0), tHw1: () => this.toggleHw(1), tHw2: () => this.toggleHw(2),
+      photo: s.photo, hasPhoto: !!s.photo, noPhoto: !s.photo,
+      photoBoxBg: s.photo ? '#121B42' : '#22336F', photoBoxBorder: s.photo ? '0' : '2px dashed #5A6DAE',
+      onPhoto: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.setState({ photo: URL.createObjectURL(f) }); },
+      caption: s.caption, hasCaption: !!s.caption.trim(), onCaption: (e) => this.setState({ caption: e.target.value }),
+      v0: vals[0], v1: vals[1], v2: vals[2],
+      onV0: (e) => this.setVal(0, e.target.value), onV1: (e) => this.setVal(1, e.target.value), onV2: (e) => this.setVal(2, e.target.value),
+      sugg, valueTags: filled.map((w) => ({ w })), noValues: filled.length === 0,
+      insight: s.insight, hasInsight: !!s.insight.trim(), onInsight: (e) => this.setState({ insight: e.target.value }),
+      full, tabs, fvals, focusLabel: 'תחום מיקוד ' + (s.tab + 1),
+      fFocus: cur.focus, fSuccess: cur.success, fStep: cur.step, fStop: cur.stop,
+      onFocus: (e) => this.setF('focus', e.target.value), onSuccess: (e) => this.setF('success', e.target.value),
+      onStep: (e) => this.setF('step', e.target.value), onStop: (e) => this.setF('stop', e.target.value),
+      focusCta: s.tab < 2 ? 'לתחום הבא' : 'סיום וצפייה בכרטיס המסע',
+      focusNext: () => (s.tab < 2 ? this.setState({ tab: s.tab + 1 }) : this.setState({ screen: 'summary' })),
+      sumFocuses: s.focuses.map((f, i) => ({ n: i + 1, focus: f.focus.trim() || 'עוד לא מולא', step: f.step.trim(), hasStep: full && !!f.step.trim() })),
+      saveImage: () => this.flash('נשמר בגלריה (הדגמה). בגרסה החיה התמונה תרד לטלפון.'),
+      toast: s.toast, hasToast: !!s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>
