@@ -3,15 +3,15 @@
  * time (vite.config.ts), so the runtime only needs the types.
  */
 import raw from '../../content/program.json'
-import type { BoxColor, Program, Session } from './schema'
+import type { BoxColor, Program, Session, Task } from './schema'
 
 export const program = raw as unknown as Program
 
-export const boxColorVar: Record<BoxColor, string> = {
-  orange: 'var(--box-orange)',
-  teal: 'var(--box-teal)',
-  sand: 'var(--box-sand)',
-  steel: 'var(--box-steel)',
+export const boxColors: Record<BoxColor, { main: string; dark: string }> = {
+  orange: { main: 'var(--box-orange)', dark: 'var(--box-orange-dark)' },
+  teal: { main: 'var(--box-teal)', dark: 'var(--box-teal-dark)' },
+  sand: { main: 'var(--box-sand)', dark: 'var(--box-sand-dark)' },
+  steel: { main: 'var(--box-steel)', dark: 'var(--box-steel-dark)' },
 }
 
 /** A session is open when config says so, or once the device date passes `opensAt`. */
@@ -28,4 +28,17 @@ export function getSession(n: number): Session | undefined {
   return program.sessions.find((s) => s.n === n)
 }
 
-export type { Program, Session } from './schema'
+/** The latest open session: the one the journey header and `#/pass` refer to. */
+export function currentSession(now: Date = new Date()): Session | undefined {
+  const open = program.sessions.filter((s) => isSessionOpen(s, now))
+  return open[open.length - 1]
+}
+
+export function findTask<T extends Task['type']>(session: Session, type: T): Extract<Task, { type: T }> | undefined {
+  return session.tasks.find((t): t is Extract<Task, { type: T }> => t.type === type)
+}
+
+/** Group-activity URLs still holding the kit placeholder are shown as "coming soon", not linked. */
+export const isPlaceholderUrl = (url: string) => url.includes('REPLACE-WITH')
+
+export type { Program, Session, Task } from './schema'

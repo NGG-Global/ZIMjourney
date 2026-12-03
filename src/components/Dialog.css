@@ -1,0 +1,56 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--navy-deep);
+  max-width: min(var(--col-max), 100vw);
+  width: 100%;
+}
+.dialog::backdrop {
+  background: rgba(14, 22, 56, 0.55);
+}
+.dialog__panel {
+  background: #fff;
+  padding: 22px 20px 24px;
+}
+.dialog--center {
+  width: calc(100% - 40px);
+  max-width: 400px;
+}
+.dialog--center .dialog__panel {
+  border-radius: var(--radius-xl);
+}
+.dialog--sheet {
+  margin: auto auto 0;
+}
+.dialog--sheet .dialog__panel {
+  border-radius: 16px 16px 0 0;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] .dialog__panel {
+    animation: dialog-in 200ms var(--ease-out) both;
+  }
+  .dialog--sheet[open] .dialog__panel {
+    animation-name: sheet-in;
+  }
+  .dialog[open]::backdrop {
+    animation: backdrop-in 200ms ease-out both;
+  }
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}

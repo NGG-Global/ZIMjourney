@@ -1,0 +1,53 @@
+.install-tip {
+  position: relative;
+  margin-bottom: 18px;
+  padding: 14px 16px 14px;
+  padding-inline-end: 48px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--signal);
+  border-radius: var(--radius-l);
+}
+.install-tip__close {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  border-radius: var(--radius-l);
+}
+.install-tip__title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.install-tip__body {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-2);
+}
+.install-tip__glyph {
+  display: inline-block;
+  vertical-align: -3px;
+  color: var(--zim-navy);
+}
+.install-tip__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.install-tip__install {
+  background: var(--zim-navy);
+  color: #fff;
+  padding-inline: 16px;
+  font-size: 15px;
+}
+.install-tip__actions .btn--ghost {
+  font-size: 15px;
+}

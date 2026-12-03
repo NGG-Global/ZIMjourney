@@ -1,0 +1,93 @@
+.welcome__hero {
+  position: relative;
+  background: var(--zim-navy);
+  color: #fff;
+  padding: 54px 26px 0;
+  overflow: hidden;
+}
+.welcome__logo {
+  height: 46px;
+  width: auto;
+}
+.welcome__eyebrow {
+  margin: 26px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--signal-soft);
+  text-align: match-parent;
+}
+.welcome__title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.welcome__intro {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--on-navy-muted);
+}
+.welcome__body {
+  padding: 10px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.welcome__privacy,
+.welcome__notice {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.welcome__privacy-icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--zim-navy);
+}
+.welcome__privacy-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.welcome__privacy-body {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.welcome__notice {
+  padding: 14px;
+  background: var(--tag-bg);
+  border-radius: var(--radius-l);
+  color: var(--tag-text);
+}
+.welcome__notice-icon {
+  flex: none;
+  margin-top: 1px;
+}
+.welcome__notice-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.welcome__notice-body {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.welcome__input {
+  height: 52px !important;
+  padding: 0 16px !important;
+}
+.welcome__error {
+  margin-top: -12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--signal-text);
+}
+.welcome__cta {
+  height: 54px;
+}
+.welcome__footnote {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}

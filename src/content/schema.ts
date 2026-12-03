@@ -31,6 +31,10 @@ const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'must be 
 const taskBase = {
   id: z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, digits and dashes only'),
   titleHe: text,
+  /** Title on the task screen when it differs from the hub row title. */
+  screenTitleHe: text.optional(),
+  /** Extra note after "משימה N מתוך M" on the task screen. */
+  screenNoteHe: text.optional(),
   descHe: text,
   introHe: text,
   tagHe: text.optional(),
@@ -51,6 +55,7 @@ const valuesTask = obj({
   ...taskBase,
   type: z.literal('values'),
   chipsLabelHe: text,
+  inputPlaceholderHe: text.optional(),
 })
 
 const textTask = obj({
@@ -108,6 +113,7 @@ const programShape = obj({
     namePlaceholderHe: text,
     startCtaHe: text,
     languageNoteHe: text,
+    passDestinationHe: text,
     focusMode: z.enum(['full', 'short']),
   }),
   values: z.array(text).min(3),

@@ -10,6 +10,7 @@
     "namePlaceholderHe": "שם פרטי",
     "startCtaHe": "עולים לסיפון",
     "languageNoteHe": "אפשר לכתוב בעברית או באנגלית",
+    "passDestinationHe": "המנהל/ת שאני בוחר/ת להיות",
     "focusMode": "full"
   },
   "values": [
@@ -31,6 +32,7 @@
           "id": "photo",
           "type": "photo",
           "titleHe": "תמונת ההצלחה",
+          "screenTitleHe": "תמונת ההצלחה שלי",
           "descHe": "המנהל/ת שאני בוחר/ת להיות, בעוד שנה",
           "introHe": "צלמו תמונה אחת שמייצגת את המנהל או המנהלת שאתם בוחרים להיות, במציאות של היום.",
           "captionEn": "The manager I choose to be, a year from now",
@@ -45,6 +47,7 @@
           "descHe": "3 הערכים שלא אתפשר עליהם",
           "introHe": "הערכים מראים כיוון גם כשהשטח משתנה. הסתכלו על הלוח, ובחרו את 3 הערכים שלא תתפשרו עליהם.",
           "chipsLabelHe": "הערכים מהלוח",
+          "inputPlaceholderHe": "הקלידו או בחרו מהרשימה",
           "box": "teal"
         },
         {
@@ -61,6 +64,8 @@
           "id": "focus",
           "type": "focus",
           "titleHe": "3 תחומי מיקוד",
+          "screenTitleHe": "3 תחומי המיקוד שלי",
+          "screenNoteHe": "להצגה למנהל/ת",
           "descHe": "הפער, הערכים, והצעד הראשון",
           "tagHe": "למנהל/ת",
           "introHe": "מתוך הפער בין איפה שאני היום לתמונת ההצלחה, כשהערכים מובילים את הדרך.",

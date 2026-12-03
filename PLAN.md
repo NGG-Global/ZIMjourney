@@ -1,68 +1,81 @@
 # Implementation plan
 
-Mapped to the milestones in `docs/SPEC.md §8`. Each milestone ends with `npm run build`, Playwright screenshots at 390×844 compared against `reference/screens/`, and a commit.
+Mapped to `docs/SPEC.md §8`. Each chunk ends with `npm run build`, Playwright screenshots at 390×844 compared against `reference/screens/`, a commit, and a push to `main` (GitHub Pages redeploys on every push).
 
-## Milestone 1: Scaffold and empty deploy
-- [x] Vite + React 18 + TypeScript project, `base: './'`, `tsc -b && vite build`
-- [x] `<html lang="he" dir="rtl">`, viewport meta, theme colour
-- [x] Rubik from `@fontsource/rubik`, Hebrew + Latin subsets only, weights 400/500/600/700/800
-- [x] Design tokens from `docs/DESIGN.md` as CSS variables; base stylesheet (focus ring, reduced motion, phone column centred on desktop)
-- [x] Hash router (`#/welcome`, `#/journey`, `#/session/:n`, `#/session/:n/:taskId`, `#/pass`, `#/pass/:n`) with no dependency
-- [x] `content/program.json` typed and validated at build time (zod schema used only by a Vite plugin, so zod is not shipped in the bundle)
-- [x] Generic UI strings in `src/strings.he.ts`
-- [x] `.github/workflows/deploy.yml` in place (from the kit; CI Node bumped 20 → 22 LTS), `package-lock.json` committed
-- [x] Empty shell screen that proves fonts, tokens, logo and routing work
+## Audit (step 0): gap list
 
-## Milestone 2: Welcome, Journey route, Session hub (static, from config)
-- [ ] Shared pieces: `NavyHeader` with wave edge, `BackButton`, `Chevron`, icons (inline SVG, Lucide-style strokes)
-- [ ] Welcome: hero with logo, ship SVG, privacy line, name field, "עולים לסיפון"
-- [ ] Journey: greeting, progress bar, route of 5 ports (open card / locked row), journey pass card, settings gear placeholder
-- [ ] Session unlock rule: `status: "open"` or `opensAt` in the past
-- [ ] Session hub: header, progress, task rows with container ribs, "למנהל/ת" tag, group activity rows, checklist
-- [ ] Screenshots vs 01, 02, 03
+Audit date: 3 Dec 2026. Sources: `CLAUDE.md`, `docs/SPEC.md`, `docs/DESIGN.md`, `docs/ACCEPTANCE.md`, `content/program.json`, `reference/README.md`, `reference/prototype.dc.html`, `reference/screens/01–08`.
 
-## Milestone 3: Storage, autosave, values and text tasks
-- [ ] `Journal` type + IndexedDB via `idb-keyval` (`journal:v1`), schema version + migration hook
-- [ ] Journal context/provider with ~400ms debounced writes, flush on `visibilitychange`/`pagehide`
-- [ ] `navigator.storage.persist()` on first load; `localStorage` visited flag
-- [ ] Completion rules per task type (shared helper used by hub, journey and pass)
-- [ ] Values task: compass, 3 numbered inputs (`dir="auto"`), chip grid, toast on 4th chip
-- [ ] Text task: navy prompt card + textarea
-- [ ] Toast component (`role="status"`, ~2.6s)
-- [ ] Checklist persistence
-- [ ] Screenshots vs 05, 06
+**State of the code at audit time:** milestone 1 only. Vite/React/TS scaffold, Rubik fonts, design tokens, hash router, build-time validation of `program.json`, deploy workflow, and a placeholder shell screen. Everything below was missing.
 
-## Milestone 4: Photo task
-- [ ] File input (`accept="image/*"`, no `capture`), drop zone in navy frame
-- [ ] `createImageBitmap(file, { imageOrientation: 'from-image' })`, fallback via `<img>` decode
-- [ ] Downscale to ≤1600px long edge, JPEG 0.85, store Blob under `photo:<id>`
-- [ ] Display with `object-fit: contain`, "החלפת תמונה" chip, object URL lifecycle
-- [ ] Reason textarea, English caption from config
-- [ ] Screenshot vs 04
+### Content
+- [x] Copy that appears in the mockup but not in `program.json` added to `program.json` (screen titles that differ from hub titles, the focus "for my manager" eyebrow, the values input placeholder, the pass destination line). Generic UI copy goes in `src/strings.he.ts`.
+- [x] Schema extended for the new fields
 
-## Milestone 5: Focus task
-- [ ] Reminder strip (photo thumbnail + value tags)
-- [ ] Segmented tabs 1..count with done checks
-- [ ] Full mode fields (focus, success, value toggle chips, step, stop) and short mode (focus line only)
-- [ ] "לתחום הבא" / "סיום וצפייה בכרטיס המסע"
-- [ ] Screenshot vs 07
+### Screens (SPEC §2)
+- [x] Welcome: hero (logo, eyebrow, title, intro), ship illustration, privacy line, name field, "עולים לסיפון", language footnote
+- [x] My journey: greeting, title, logo, settings gear, current-session progress, route of 5 ports, open-session card with start/continue/done CTA, locked rows, journey-pass card
+- [x] Session hub: back, eyebrow, title, task-count line, progress bar, task rows (number/check, title, description, container rib, manager tag), group activity rows (external links), "before we meet again" checklist
+- [x] Photo task: navy frame, drop zone, picked photo with `object-fit: contain`, "החלפת תמונה" chip, English caption, reason textarea, save
+- [x] Values task: compass, 3 numbered inputs, 20-value chip grid, fill/clear logic, toast on a 4th pick
+- [x] Text task: navy prompt card with textarea
+- [x] Focus task: reminder strip (photo + value tags), segmented tabs with done checks, full/short fields, value toggle chips, next/finish CTA
+- [x] Journey pass: boarding-pass layout, נמל/יעד grid, photo, reason, value tags, tear line with notches, insight, focuses with first steps, save-as-image button and note
+- [x] Not-found and locked-session handling
 
-## Milestone 6: Journey pass and save as image
-- [ ] Boarding-pass layout: header strip, נמל/יעד grid, photo, reason, value tags, perforation with notches, insight, focuses + first steps
-- [ ] `html-to-image` `toBlob` at 2×, after `document.fonts.ready` and photo decode
-- [ ] Web Share API with file → fallback `<a download>` `ZIM-Journey-Session1.png`; silent on `AbortError`; result toast
-- [ ] Screenshot vs 08
+### Motifs (DESIGN.md, exact SVGs from the prototype into `src/art/`)
+- [x] Container ship + sun + horizon + 3 wave layers
+- [x] Wave edge under navy headers
+- [x] Compass
+- [x] Ship glyph (current port), heat map glyph
+- [x] Line icons: chevrons, camera, external link, download, phone-check, ticket, image, check, gear, close, share/plus for the install tip
+- [x] Container ribs (`repeating-linear-gradient`, colour from the task's `box`)
+- [x] Boarding-pass tear line with notches
 
-## Milestone 7: PWA, install tip, settings, storage-loss notice
-- [ ] `vite-plugin-pwa` (`registerType: 'autoUpdate'`, `scope`/`start_url` `./`, precache), icons 192/512 + maskable from `zim-logo-navy-square.png`
-- [ ] One-time dismissible Add-to-Home-Screen tip (iOS instructions; Android `beforeinstallprompt`)
-- [ ] Settings sheet: rename, delete all data behind an in-page confirm dialog
-- [ ] Storage-loss notice when the visited flag exists but the journal is empty
-- [ ] Nudge to save as image once all session tasks are done
+### Behaviour
+- [x] Storage (SPEC §3): `journal:v1` in IndexedDB via `idb-keyval`, schema version + migration hook, ~400ms debounced autosave, flush on `pagehide` / hidden
+- [x] Photo Blob stored separately (`photo:<session>-<task>`), EXIF-correct, ≤1600px JPEG 0.85
+- [x] Completion rules (photo, values, text, focus full/short) shared by hub, journey and pass
+- [x] Checklist persistence
+- [x] Session unlock: `status: "open"` or `opensAt` in the past
+- [x] `navigator.storage.persist()` on first load; visited flag in `localStorage`
+- [x] Save as image (SPEC §4): fonts ready + photo decoded → `html-to-image` 2× → Web Share with file → download fallback; `AbortError` silent; result toast
+- [x] Toasts (`role="status"`, ~2.6s)
 
-## Milestone 8: Tests, Lighthouse, polish
-- [ ] Playwright smoke test: onboard → values + insight + focus (short and full) → reload → persists → pass
-- [ ] Lighthouse mobile ≥ 90 / 95 / 95, installable, offline
-- [ ] Network check: no requests beyond same-origin static files
-- [ ] Final screenshot comparison 01–08, RTL and 360–480px checks
-- [ ] Walk through every item in `docs/ACCEPTANCE.md`
+### Motion (step 2 of the brief)
+- [x] Welcome: ship bob, wave parallax (18/24/32s), sun fade-in, ship sails out on "עולים לסיפון"
+- [x] Header wave-edge drift (40s)
+- [x] Screen transitions: View Transitions API with direction, CSS fallback
+- [x] Journey route: line draws down, ports pop in with stagger, ship marker bob, open card rises last
+- [x] Progress bars animate from 0 and on change
+- [x] Task completion: badge fill bounce + check draw; focus tab check pop
+- [x] Value chips: slot badge pulse + value fade-in; chip colour transition
+- [x] Compass needle damped swing on enter
+- [x] Photo fade/scale-in
+- [x] Pass print reveal, tear line draws from both edges, export progress state, success toast
+- [x] Toast enter/leave
+- [x] Button press scale; focus ring kept
+- [x] All of the above off under `prefers-reduced-motion: reduce`
+
+### Finish (SPEC §5, §7, milestones 7–8)
+- [ ] PWA: manifest, icons 192/512 + maskable from the navy logo tile, offline precache, `autoUpdate`, `scope`/`start_url` `./`
+- [ ] One-time dismissible add-to-Home-Screen tip (iOS steps; Android install prompt)
+- [ ] Settings sheet: rename, delete all data behind an in-page confirm
+- [ ] Storage-loss notice
+- [ ] Nudge to save as image once all tasks in a session are done
+- [ ] Playwright smoke test + per-screen screenshots in `test-results/screens/`
+- [ ] Lighthouse mobile pass
+- [ ] Acceptance walkthrough (below)
+
+## Milestones
+- [x] 1. Scaffold + empty deploy
+- [x] 2. Welcome + Journey route + Session hub
+- [x] 3. Storage + autosave + values and text tasks
+- [x] 4. Photo task
+- [x] 5. Focus task
+- [x] 6. Journey pass + save as image
+- [ ] 7. PWA, install tip, settings/reset, storage-loss notice
+- [ ] 8. Playwright, Lighthouse, polish
+
+## Acceptance walkthrough (`docs/ACCEPTANCE.md`)
+_Filled in at the end of milestone 8._

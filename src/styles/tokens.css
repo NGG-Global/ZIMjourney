@@ -36,3 +36,23 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
 }
+
+/* Extra values used by the approved mockup (reference/prototype.dc.html). */
+:root {
+  --route-line: #9aa6c4;      /* journey route dashes and locked port rings */
+  --locked-text: #3a4466;     /* locked session Hebrew name */
+  --placeholder: #6b7591;
+  --pass-divider: #e1e7f2;
+  --horizon: #3b5199;         /* hero horizon line, compass ring */
+  --drop-dash: #5a6dae;       /* photo drop-zone dashed border */
+  --heat-1: #c3cde2;
+  --heat-2: #f2c3a8;
+  --heat-3: #f2a27a;
+  --heat-4: #e8632a;
+  --heat-5: #b8460f;
+  --box-orange-dark: #c2511f;
+  --box-teal-dark: #236c6c;
+  --box-sand-dark: #c99a2e;
+  --box-steel-dark: #6f7ea3;
+  --danger: #a3261b;          /* destructive action (delete all data); white text passes AA */
+}

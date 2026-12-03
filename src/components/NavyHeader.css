@@ -1,0 +1,6 @@
+.navy-header {
+  position: relative;
+  background: var(--zim-navy);
+  color: #fff;
+  overflow: hidden;
+}

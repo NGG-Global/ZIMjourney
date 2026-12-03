@@ -1,0 +1,49 @@
+.toast-region {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  max-width: calc(var(--col-max) - 32px);
+  margin-inline: auto;
+  z-index: 50;
+  pointer-events: none;
+}
+.toast {
+  padding: 14px 16px;
+  background: var(--navy-deep);
+  color: #fff;
+  border-radius: var(--radius-l);
+  font-size: 15px;
+  line-height: 1.45;
+  box-shadow: 0 10px 28px rgba(6, 10, 30, 0.35);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toast-in 200ms var(--ease-out) both;
+  }
+  .toast--leaving {
+    animation: toast-out 200ms ease-in both;
+  }
+}
+.toast--leaving {
+  opacity: 0;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

@@ -1,0 +1,243 @@
+.journey__header {
+  padding: 50px 24px 46px;
+}
+.journey__gear {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-l);
+  color: var(--on-navy-muted);
+}
+.journey__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.journey__greeting {
+  font-size: 15px;
+  color: var(--on-navy-muted);
+}
+.journey__title {
+  margin-top: 4px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.journey__logo {
+  height: 34px;
+  width: auto;
+}
+.journey__progress-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 8px;
+  font-size: 13px;
+  color: var(--on-navy-muted);
+}
+
+.journey__body {
+  padding: 18px 22px 8px;
+}
+.journey__route-label {
+  margin-bottom: 14px;
+}
+
+/* ── Route of ports ───────────────────────────────── */
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.route__stop {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+.route__rail {
+  width: 34px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.route__port {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sea-mist);
+  border: 2px solid var(--route-line);
+  color: var(--muted);
+}
+.route__port--current,
+.route__port--open {
+  background: var(--zim-navy);
+  border: 0;
+  color: #fff;
+}
+.route__port-n {
+  font-size: 14px;
+  font-weight: 700;
+}
+.route__line {
+  flex: 1;
+  min-height: 20px;
+  width: 2px;
+  overflow: hidden;
+}
+.route__line-ink {
+  display: block;
+  height: 100%;
+  border-inline-start: 2px dashed var(--route-line);
+}
+.route__content {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 18px;
+}
+.route__card {
+  width: 100%;
+  display: block;
+  text-align: start;
+  padding: 16px 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  color: var(--navy-deep);
+}
+.route__card > span {
+  display: block;
+}
+.route__card-en {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--signal-text);
+}
+.route__card-he {
+  margin-top: 3px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.route__card-sub {
+  margin-top: 3px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.route__card > .route__card-cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--zim-navy);
+}
+.route__locked {
+  padding: 10px 4px 4px;
+}
+.route__locked-en {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: match-parent;
+}
+.route__locked-he {
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--locked-text);
+}
+
+/* ── Journey pass card ────────────────────────────── */
+.journey__pass {
+  padding: 0 22px 30px;
+}
+.journey__pass-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--navy-deep);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius-xl);
+  text-align: start;
+}
+.journey__pass-icon {
+  flex: none;
+  color: var(--signal-soft);
+}
+.journey__pass-text {
+  flex: 1;
+}
+.journey__pass-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+}
+.journey__pass-sub {
+  display: block;
+  font-size: 13px;
+  color: var(--field-line);
+}
+
+/* ── First-view intro: line draws down, ports pop in, open card rises last ── */
+@media (prefers-reduced-motion: no-preference) {
+  .route[data-intro] .route__line-ink {
+    animation: route-draw 225ms linear both;
+    animation-delay: calc(80ms + var(--i) * 225ms);
+  }
+  .route[data-intro] .route__port {
+    animation: port-pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+  .route[data-intro] .route__card,
+  .route[data-intro] .route__locked {
+    animation: card-rise 320ms var(--ease-out) both;
+    animation-delay: calc(var(--i) * 80ms + 60ms);
+  }
+  .route[data-intro] .route__card {
+    animation-delay: 520ms;
+  }
+}
+
+@keyframes route-draw {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes port-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes card-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

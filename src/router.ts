@@ -3,8 +3,13 @@
  * and the browser Back button walks through screens.
  *
  *   #/welcome · #/journey · #/session/1 · #/session/1/values · #/pass · #/pass/1
+ *
+ * Screen changes run inside a View Transition where supported; the direction
+ * (forward / back) is exposed on <html data-nav> so CSS can slide the right way.
  */
 import { useSyncExternalStore } from 'react'
+import { flushSync } from 'react-dom'
+import { prefersReducedMotion } from './motion/motion'
 
 export type Route =
   | { name: 'welcome' }
@@ -45,46 +50,85 @@ export function parseHash(hash: string): Route {
   return { name: 'notFound', path }
 }
 
-/* History entries pushed by the app carry an index, so the in-app back button
-   can tell whether there is an earlier app screen to return to. */
+/* ── History bookkeeping ───────────────────────────────────────────────
+   Entries pushed by the app carry an index, so the in-app back button can tell
+   whether there is an earlier app screen to return to, and popstate can tell
+   back from forward. Scroll positions are remembered per index. */
 type NavState = { zimIdx: number }
 
-const currentIdx = (): number => {
-  const st = window.history.state as Partial<NavState> | null
+const readIdx = (state: unknown): number => {
+  const st = state as Partial<NavState> | null
   return typeof st?.zimIdx === 'number' ? st.zimIdx : 0
 }
 
-const NAV_EVENT = 'zim:navigate'
+let currentIdx = readIdx(window.history.state)
+const scrollByIdx = new Map<number, number>()
+
+/* ── Store ─────────────────────────────────────────────────────────── */
+let hash = window.location.hash
+const listeners = new Set<() => void>()
 
 function subscribe(onChange: () => void) {
-  window.addEventListener('popstate', onChange)
-  window.addEventListener('hashchange', onChange)
-  window.addEventListener(NAV_EVENT, onChange)
-  return () => {
-    window.removeEventListener('popstate', onChange)
-    window.removeEventListener('hashchange', onChange)
-    window.removeEventListener(NAV_EVENT, onChange)
-  }
+  listeners.add(onChange)
+  return () => listeners.delete(onChange)
 }
-
-const getHash = () => window.location.hash
+const getHash = () => hash
 
 export function useHash(): string {
   return useSyncExternalStore(subscribe, getHash, getHash)
 }
 
-export function navigate(hash: string, opts: { replace?: boolean } = {}) {
-  if (hash === window.location.hash && !opts.replace) return
-  if (opts.replace) {
-    window.history.replaceState({ zimIdx: currentIdx() } satisfies NavState, '', hash)
-  } else {
-    window.history.pushState({ zimIdx: currentIdx() + 1 } satisfies NavState, '', hash)
+type Dir = 'forward' | 'back' | 'none'
+
+function commit(dir: Dir, restoreScrollIdx?: number) {
+  const apply = () => {
+    hash = window.location.hash
+    flushSync(() => listeners.forEach((l) => l()))
+    const y = restoreScrollIdx !== undefined ? (scrollByIdx.get(restoreScrollIdx) ?? 0) : 0
+    window.scrollTo(0, y)
   }
-  window.dispatchEvent(new Event(NAV_EVENT))
+  const root = document.documentElement
+  root.dataset.nav = dir
+  const vt = (document as Document & { startViewTransition?: (cb: () => void) => unknown }).startViewTransition
+  if (dir !== 'none' && vt && !prefersReducedMotion()) {
+    vt.call(document, apply)
+  } else {
+    apply()
+  }
+}
+
+window.addEventListener('popstate', (e) => {
+  const idx = readIdx(e.state)
+  const dir: Dir = idx < currentIdx ? 'back' : idx > currentIdx ? 'forward' : 'none'
+  scrollByIdx.set(currentIdx, window.scrollY)
+  currentIdx = idx
+  commit(dir, idx)
+})
+
+// Manual edits of the hash (or old links) arrive as hashchange without our state.
+window.addEventListener('hashchange', () => {
+  if (window.location.hash !== hash) commit('none')
+})
+
+export function navigate(to: string, opts: { replace?: boolean; dir?: Dir } = {}) {
+  if (to === window.location.hash && !opts.replace) return
+  scrollByIdx.set(currentIdx, window.scrollY)
+  if (opts.replace) {
+    window.history.replaceState({ zimIdx: currentIdx } satisfies NavState, '', to)
+  } else {
+    currentIdx += 1
+    window.history.pushState({ zimIdx: currentIdx } satisfies NavState, '', to)
+  }
+  commit(opts.dir ?? (opts.replace ? 'none' : 'forward'))
 }
 
 /** In-app back: step back in history when the previous entry is ours, otherwise go to `fallback`. */
 export function goBack(fallback: string) {
-  if (currentIdx() > 0) window.history.back()
-  else navigate(fallback, { replace: true })
+  if (currentIdx > 0) window.history.back()
+  else navigate(fallback, { replace: true, dir: 'back' })
 }
+
+/** True while the browser is in standalone (installed PWA) mode. */
+export const isStandalone = () =>
+  window.matchMedia('(display-mode: standalone)').matches ||
+  (navigator as Navigator & { standalone?: boolean }).standalone === true

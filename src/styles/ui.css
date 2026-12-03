@@ -1,0 +1,263 @@
+/* Shared primitives: screens, buttons, fields, cards. Values from the approved mockup. */
+
+/* ── Screens ──────────────────────────────────────── */
+.screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.screen--navy {
+  background: var(--zim-navy);
+}
+.screen-head {
+  padding: 44px 20px 6px;
+}
+.screen-body {
+  padding: 16px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--signal-text);
+}
+.eyebrow--en {
+  font-weight: 600;
+  text-align: match-parent;
+}
+.screen-title {
+  margin: 2px 0 8px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.screen-intro {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+.section-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ── Buttons ──────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius-l);
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn--primary {
+  width: 100%;
+  height: 52px;
+  background: var(--zim-navy);
+  color: #fff;
+}
+.btn--signal {
+  width: 100%;
+  height: 54px;
+  background: var(--signal);
+  color: var(--navy-deep);
+  font-weight: 800;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--zim-navy);
+  border: 1px solid var(--field-line);
+  padding-inline: 16px;
+}
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+  padding-inline: 18px;
+}
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  cursor: default;
+}
+.tap {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+/* ── Fields ───────────────────────────────────────── */
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.fld {
+  width: 100%;
+  border: 1px solid var(--field-line);
+  border-radius: var(--radius-m);
+  background: #fff;
+  color: var(--navy-deep);
+  font-size: 16px;
+  /* weight is inherited, as in the mockup: fields inside a label (600) read semi-bold */
+}
+input.fld {
+  height: 50px;
+  padding: 0 14px;
+}
+textarea.fld {
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: none;
+}
+.fld::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+.fld:focus,
+.fld:focus-visible {
+  outline: 2px solid var(--zim-navy);
+  outline-offset: 0;
+  border-color: var(--zim-navy);
+}
+.ck {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin: 0;
+  accent-color: var(--zim-navy);
+}
+
+/* ── Cards ────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+}
+
+/* ── Value tags (navy, used on focus strip and pass) ─ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-s);
+  background: var(--zim-navy);
+  color: #fff;
+}
+.empty-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ── Chips (value picker and focus value toggles) ─── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 12px; /* mockup: 14px; Rubik is a little wider than the mockup's fallback font */
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  border: 1px solid var(--field-line);
+  background: #fff;
+  color: var(--navy-deep);
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--zim-navy);
+  background: var(--zim-navy);
+  color: #fff;
+}
+.chip--soft[aria-pressed='true'] {
+  background: var(--mist-2);
+  color: var(--navy-deep);
+}
+
+/* ── Motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .chip,
+  .tap {
+    transition-property: transform, background-color, border-color, color;
+    transition-duration: 100ms, 150ms, 150ms, 150ms;
+    transition-timing-function: ease-out;
+  }
+  .btn:active,
+  .chip:active,
+  .tap:active {
+    transform: scale(0.98);
+  }
+
+  /* Screen transitions: View Transitions API. Forward slides in from the left (RTL reading direction). */
+  ::view-transition-old(root) {
+    animation: vt-out 140ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: screen-in-forward 220ms ease-out both;
+  }
+  :root[data-nav='back']::view-transition-new(root) {
+    animation-name: screen-in-back;
+  }
+  :root[data-nav='none']::view-transition-new(root) {
+    animation-name: vt-fade-in;
+  }
+
+  /* Fallback when View Transitions are not supported. */
+  .screen-wrap[data-enter='forward'] {
+    animation: screen-in-forward 220ms ease-out both;
+  }
+  .screen-wrap[data-enter='back'] {
+    animation: screen-in-back 220ms ease-out both;
+  }
+}
+
+@keyframes screen-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes screen-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
