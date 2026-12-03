@@ -1,0 +1,79 @@
+.shell__hero {
+  position: relative;
+  background: var(--zim-navy);
+  color: #fff;
+  padding: 54px 26px 52px;
+}
+.shell__logo {
+  height: 46px;
+  width: auto;
+}
+.shell__eyebrow {
+  margin-top: 26px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--signal-soft);
+}
+.shell__title {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.shell__intro {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--on-navy-muted);
+}
+.shell__wave {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 24px;
+  fill: var(--sea-mist);
+}
+.shell__body {
+  padding: 18px 22px 32px;
+}
+.shell__note {
+  font-size: 15px;
+  color: var(--muted);
+}
+.shell__list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.shell__item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+}
+.shell__item[data-open='true'] {
+  box-shadow: var(--shadow-card);
+}
+.shell__en {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--signal-text);
+  text-align: right;
+}
+.shell__item[data-open='false'] .shell__en {
+  color: var(--muted);
+}
+.shell__he {
+  font-size: 18px;
+  font-weight: 700;
+}
+.shell__route {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
