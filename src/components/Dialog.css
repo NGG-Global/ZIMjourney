@@ -2,15 +2,15 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--navy-deep);
+  color: var(--ink);
   max-width: min(var(--col-max), 100vw);
   width: 100%;
 }
 .dialog::backdrop {
-  background: rgba(14, 22, 56, 0.55);
+  background: rgba(0, 45, 114, 0.6);
 }
 .dialog__panel {
-  background: #fff;
+  background: var(--surface);
   padding: 22px 20px 24px;
 }
 .dialog--center {
@@ -18,13 +18,13 @@
   max-width: 400px;
 }
 .dialog--center .dialog__panel {
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-md);
 }
 .dialog--sheet {
   margin: auto auto 0;
 }
 .dialog--sheet .dialog__panel {
-  border-radius: 16px 16px 0 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
   padding-bottom: calc(24px + env(safe-area-inset-bottom));
 }
 @media (prefers-reduced-motion: no-preference) {

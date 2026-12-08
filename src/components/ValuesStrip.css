@@ -1,0 +1,59 @@
+.values-strip {
+  display: flex;
+  inline-size: 100%;
+  block-size: var(--strip-h);
+}
+.values-strip > span {
+  display: block;
+}
+.values-strip__v1 {
+  flex: 5;
+  background: var(--purple-100);
+}
+.values-strip__v2 {
+  flex: 6;
+  background: var(--orange-100);
+}
+.values-strip__v3 {
+  flex: 4;
+  background: var(--red-100);
+}
+.values-strip__v4 {
+  flex: 6;
+  background: var(--green-100);
+}
+.values-strip__v5 {
+  flex: 5;
+  background: var(--cyan-100);
+}
+
+/* First view: the segments draw in from the start edge, one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .values-strip--intro > span {
+    transform-origin: 100% 50%; /* inline-start in RTL */
+    animation: strip-in 360ms var(--ease-out) both;
+  }
+  .values-strip--intro > span:dir(ltr) {
+    transform-origin: 0 50%;
+  }
+  .values-strip--intro > span:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .values-strip--intro > span:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .values-strip--intro > span:nth-child(4) {
+    animation-delay: 210ms;
+  }
+  .values-strip--intro > span:nth-child(5) {
+    animation-delay: 280ms;
+  }
+}
+@keyframes strip-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

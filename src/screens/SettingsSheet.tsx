@@ -49,7 +49,7 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
           />
         </label>
         <p className="settings__privacy">{t.settingsPrivacy}</p>
-        <button type="button" className="btn settings__delete" onClick={() => setConfirming(true)}>
+        <button type="button" className="btn btn--secondary settings__delete" onClick={() => setConfirming(true)}>
           {t.deleteAll}
         </button>
       </Dialog>
@@ -60,10 +60,10 @@ export function SettingsSheet({ open, onClose }: { open: boolean; onClose: () =>
         </h2>
         <p className="settings__confirm-body">{t.deleteConfirmBody}</p>
         <div className="settings__confirm-actions">
-          <button type="button" className="btn btn--danger" onClick={deleteEverything} disabled={busy} aria-busy={busy || undefined}>
+          <button type="button" className="btn btn--highlight" onClick={deleteEverything} disabled={busy} aria-busy={busy || undefined}>
             {t.deleteConfirmCta}
           </button>
-          <button type="button" className="btn btn--ghost" onClick={() => setConfirming(false)} autoFocus>
+          <button type="button" className="btn btn--secondary" onClick={() => setConfirming(false)} autoFocus>
             {t.cancel}
           </button>
         </div>

@@ -6,13 +6,13 @@ A mobile-first, Hebrew (RTL) web app that managers in ZIM's "Leading Forward" pr
 1. `docs/SPEC.md`: what to build: screens, flows, data, behaviour, edge cases.
 2. `docs/DESIGN.md`: visual language, tokens, components, motifs.
 3. `content/program.json`: all program content (sessions, tasks, values, copy). The UI renders from it.
-4. `reference/screens/*.png` and `reference/prototype.dc.html`: the approved interactive mockup. Match it. `reference/README.md` explains how to read the prototype file.
+4. `reference/screens/*.png` and `reference/prototype.dc.html`: the approved interactive mockup. Match its layout and flow; colour and type now follow the ZIM Design System (see DESIGN.md). `reference/README.md` explains how to read the prototype file.
 5. `docs/ACCEPTANCE.md`: the definition of done. `docs/DEPLOY.md` covers GitHub Pages.
 
 ## Stack (do not change without asking)
 - Vite + React 18 + TypeScript, function components and hooks. Plain CSS (CSS variables plus one stylesheet per component, or CSS modules). No UI framework, no Tailwind.
 - Storage: IndexedDB through `idb-keyval`. Nothing ever leaves the device: no backend, no analytics, no external requests at runtime.
-- Fonts: `@fontsource/rubik` (Hebrew + Latin subsets), bundled. No Google Fonts link.
+- Fonts: `@fontsource/assistant` (Hebrew + Latin subsets), bundled: the ZIM Design System's web font. The licensed brand fonts (Magistral, FB RoniBe) are named first in the stacks but not bundled. No Google Fonts link.
 - Export to image: `html-to-image` (or `modern-screenshot`), then the Web Share API with a file, falling back to a download.
 - PWA: `vite-plugin-pwa` (manifest + offline precache).
 - Routing: hash-based (`#/session/1/values`), so GitHub Pages never 404s and the browser Back button works.

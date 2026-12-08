@@ -80,6 +80,7 @@ export function JourneyScreen() {
                 <div className="route__content">
                   {open ? (
                     <button type="button" className="route__card tap" onClick={() => navigate(paths.session(s.n))}>
+                      <span className="rule" aria-hidden="true" />
                       <span className="route__card-en eyebrow--en" dir="ltr">
                         {t.sessionLabelEn(s.n, s.en)}
                       </span>
@@ -89,12 +90,12 @@ export function JourneyScreen() {
                       </span>
                       <span className="route__card-cta">
                         {cta}
-                        <ChevronForward size={16} strokeWidth={2.2} />
+                        <ChevronForward size={16} strokeWidth={2} />
                       </span>
                     </button>
                   ) : (
                     <div className="route__locked">
-                      <p className="route__locked-en" dir="ltr">
+                      <p className="route__locked-en eyebrow--en" dir="ltr">
                         {t.sessionLabelEn(s.n, s.en)}
                       </p>
                       <p className="route__locked-he">
@@ -111,7 +112,7 @@ export function JourneyScreen() {
       </div>
 
       <div className="journey__pass">
-        <button type="button" className="journey__pass-btn tap" onClick={() => navigate(paths.pass())}>
+        <button type="button" className="journey__pass-btn tap" data-theme="negative" onClick={() => navigate(paths.pass())}>
           <TicketIcon size={26} className="journey__pass-icon" />
           <span className="journey__pass-text">
             <span className="journey__pass-title">{t.passCardTitle}</span>

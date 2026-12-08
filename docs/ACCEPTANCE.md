@@ -10,7 +10,7 @@
 - [ ] Everything autosaves: kill the browser mid-typing, reopen, and the text is there (within about 0.5s of the last keystroke).
 - [ ] The checklist persists.
 - [ ] The heat map row opens the configured URL in a new tab.
-- [ ] Journey pass matches `reference/screens/08-summary.png`. "שמירה כתמונה בגלריה" opens the share sheet on iOS/Android (Save Image works) and downloads a PNG on desktop. The PNG contains the photo, uses the Rubik font, and is sharp at 2×.
+- [ ] Journey pass matches `reference/screens/08-summary.png`. "שמירה כתמונה בגלריה" opens the share sheet on iOS/Android (Save Image works) and downloads a PNG on desktop. The PNG contains the photo, uses the app font (Assistant, per the ZIM Design System), and is sharp at 2×.
 - [ ] Settings: renaming works. "מחיקת כל הנתונים" clears IndexedDB and localStorage after an in-page confirm.
 - [ ] No network requests after load except same-origin static files (check the DevTools Network tab).
 

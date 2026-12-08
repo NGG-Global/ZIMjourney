@@ -104,3 +104,32 @@ Checked on 3 Dec 2026 against the production build, locally (`vite preview`) and
 - [x] **Lighthouse, PWA, offline.** Lighthouse 12.8 mobile on the live site: Performance 100, Accessibility 100, Best Practices 100 (FCP 1.2s, LCP 1.4s, TBT 0ms, CLS 0.001). axe-core: 0 violations on every screen and on the settings sheet. The manifest and service worker pass the installability checks. After one visit, an offline reload of My journey and the pass works.
 - [x] **Playwright smoke.** `npm run test:e2e`: onboard → values + insight + focus (full and short) → reload → data persists → open pass. 19/19 pass.
 - [x] **Deployed.** GitHub Actions deploys every push to `main`. Live at https://ngg-global.github.io/ZIMjourney/ and serving the same build hash as the local build.
+
+## ZIM Design System restyle (8 Dec 2026)
+
+Request: restyle the interface to the "ZIM Design System" artifact. Source files read: its README, `tokens.json`, the Button, Input, Card, Tag and ValuesStrip components, and the icon library. Decisions that need confirmation are in QUESTIONS.md §F.
+
+- [x] Tokens rebuilt from `tokens.json` (`src/styles/tokens.css`), with a negative theme switched by `data-theme`
+- [x] Font changed from Rubik to Assistant (the system's web font); licensed Magistral and FB RoniBe named first in the stacks, not bundled
+- [x] Buttons, fields, cards, tags and chips restyled to the system's components; error messages in ink with an icon
+- [x] Values strip component; closes the welcome banner, every ZIM Blue header and the Journey pass (replaces the wavy header edge)
+- [x] Welcome, My journey, session hub, the four task screens, the Journey pass, install tip, settings sheet and dialogs restyled
+- [x] Ship scene, compass and container ribs recoloured to ZIM colours; `box` values in `program.json` renamed
+- [x] Three ZIM library icons in `src/art/zim/` (privacy, heat map, all tasks done); UI glyphs set to 1.5px strokes
+- [x] Theme colour, manifest colours and PWA icons moved to ZIM Blue
+- [x] `docs/DESIGN.md`, `CLAUDE.md`, `README.md` and the font line in `docs/ACCEPTANCE.md` updated
+
+**Verification:**
+- `npm run build` passes.
+- Playwright: 19 of 19 tests pass.
+- axe (WCAG 2.2 AA and best practice): no violations on any screen or on the settings sheet.
+- Lighthouse (mobile, local build): Performance 99, Accessibility 100, Best Practices 100, SEO 92. SEO stays at 92 until the robots.txt decision in QUESTIONS A5.
+- Offline reload and PWA installability: pass.
+- The exported pass PNG renders in Assistant with the values strip, and the app made no external requests.
+- New colour pairs checked for contrast:
+  - cyan 60% on biscay: 5.3:1
+  - pigeon post on biscay: 7.0:1
+  - ink-muted on soft blue: 6.6:1
+  - ZIM Blue on cyan 40%: 8.3:1
+  - chip border: 4.0:1
+- Before/after screenshots were compared at 390×844 for all eight screens and for these states: name error, install tip, all tasks done, full pass, settings and delete confirmation.

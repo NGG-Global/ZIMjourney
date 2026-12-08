@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react'
-import { WaveEdge } from '../art/WaveEdge'
+import { ValuesStrip } from './ValuesStrip'
 import './NavyHeader.css'
 
-/** Navy screen header that ends in the drifting wave edge. */
-export function NavyHeader({ children, className = '' }: { children: ReactNode; className?: string }) {
+/** ZIM Blue screen header (negative theme), closed by the values strip. */
+export function NavyHeader({ children, className = '', introStrip = false }: { children: ReactNode; className?: string; introStrip?: boolean }) {
   return (
-    <header className={`navy-header ${className}`}>
+    <header className={`navy-header ${className}`} data-theme="negative">
       {children}
-      <WaveEdge />
+      <ValuesStrip className={`navy-header__strip ${introStrip ? 'values-strip--intro' : ''}`} />
     </header>
   )
 }

@@ -1,22 +1,30 @@
 /**
  * Welcome hero illustration: sun, horizon, container ship and three wave layers.
- * Shapes and colours come from reference/prototype.dc.html. The wave paths are
- * the mockup's curves made periodic over 390 units (end point and tangent match
- * the start) and drawn twice, so they can drift sideways without a seam.
+ * Shapes come from reference/prototype.dc.html; colours from the ZIM Design System
+ * (ZIM Red and white containers, cyan sea, tints marked for ZIM Blue grounds). The
+ * hero then closes on the values strip, as on the brand's title slide where a
+ * container ship rides the strip. The wave paths are the mockup's curves made
+ * periodic over 390 units and drawn twice, so they can drift without a seam.
  */
 import { forwardRef } from 'react'
 import './art.css'
 
-const ORANGE = '#E8632A'
-const MIST = '#F4F7FC'
-const TEAL = '#2E8A8A'
-const STEEL = '#8C9BBF'
-const SAND = '#E9B949'
+const RED = '#93272C' // ZIM Red: the red dry containers
+const RED_80 = '#AD5358' // red-80, a tint marked for ZIM Blue grounds
+const WHITE = '#FFFFFF' // ZIMonitor reefers
+const CYAN = '#009CDE' // ZIM Cyan
+const PALE = '#ADBCD2' // blue-30
+const HULL = '#001A45' // derived: ZIM Blue at 60% lightness, so the hull reads against the sky
+const SUN = '#FFC577' // orange-60
+const HORIZON = '#335790' // azure
+const SEA_BACK = '#0070B4' // lochmara (deep)
+const SEA_MID = '#0086C9' // lochmara
+const SEA_FRONT = '#009CDE' // ZIM Cyan
 
 const rows: { y: number; x0: number; fills: string[] }[] = [
-  { y: 96, x0: 86, fills: [ORANGE, MIST, TEAL, STEEL, ORANGE, SAND, MIST, TEAL] },
-  { y: 78, x0: 97, fills: [TEAL, SAND, ORANGE, MIST, STEEL, ORANGE, TEAL] },
-  { y: 60, x0: 130, fills: [STEEL, ORANGE, TEAL, MIST] },
+  { y: 96, x0: 86, fills: [RED, WHITE, CYAN, PALE, RED, RED_80, WHITE, CYAN] },
+  { y: 78, x0: 97, fills: [CYAN, RED_80, RED, WHITE, PALE, RED, CYAN] },
+  { y: 60, x0: 130, fills: [PALE, RED, CYAN, WHITE] },
 ]
 
 const WAVE_1 =
@@ -30,8 +38,8 @@ const WAVE_3 =
 export const ShipScene = forwardRef<SVGGElement>(function ShipScene(_props, shipRef) {
   return (
     <svg className="ship-scene" viewBox="0 0 390 190" aria-hidden="true" focusable="false">
-      <circle className="ship-scene__sun" cx="318" cy="56" r="22" fill="#F2A27A" />
-      <path d="M0 132 L390 132" stroke="#3B5199" strokeWidth="1" />
+      <circle className="ship-scene__sun" cx="318" cy="56" r="22" fill={SUN} />
+      <path d="M0 132 L390 132" stroke={HORIZON} strokeWidth="1" />
       <g ref={shipRef} className="ship-scene__sail">
         <g className="ship-scene__bob">
           {rows.map((row) =>
@@ -39,21 +47,21 @@ export const ShipScene = forwardRef<SVGGElement>(function ShipScene(_props, ship
               <rect key={`${row.y}-${i}`} x={row.x0 + i * 22} y={row.y} width="21" height="17" fill={fill} />
             )),
           )}
-          <rect x="268" y="70" width="30" height="43" fill={MIST} />
-          <rect x="272" y="76" width="22" height="5" fill="#1D2B62" />
-          <rect x="276" y="56" width="13" height="14" fill="#121B42" />
-          <path d="M60 113 L318 113 L306 140 L84 140 Z" fill="#0E1638" />
-          <path d="M72 128 L312 128 L306 140 L84 140 Z" fill="#B8460F" />
+          <rect x="268" y="70" width="30" height="43" fill={WHITE} />
+          <rect x="272" y="76" width="22" height="5" fill="#002D72" />
+          <rect x="276" y="56" width="13" height="14" fill={HULL} />
+          <path d="M60 113 L318 113 L306 140 L84 140 Z" fill={HULL} />
+          <path d="M72 128 L312 128 L306 140 L84 140 Z" fill={RED} />
         </g>
       </g>
       <g className="ship-scene__wave ship-scene__wave--1">
-        <path d={WAVE_1} fill="#2A3D84" />
+        <path d={WAVE_1} fill={SEA_BACK} />
       </g>
       <g className="ship-scene__wave ship-scene__wave--2">
-        <path d={WAVE_2} fill="#22336F" />
+        <path d={WAVE_2} fill={SEA_MID} />
       </g>
       <g className="ship-scene__wave ship-scene__wave--3">
-        <path d={WAVE_3} fill={MIST} />
+        <path d={WAVE_3} fill={SEA_FRONT} />
       </g>
     </svg>
   )

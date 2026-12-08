@@ -35,7 +35,7 @@ export function PhotoTask({ session, index, task }: { session: Session; index: n
     <main className="screen">
       <TaskHeader session={session} index={index} task={task} />
       <div className="screen-body">
-        <div className="photo-frame">
+        <div className="photo-frame" data-theme="negative">
           <label className={`photo-drop tap ${url ? 'photo-drop--filled' : ''}`} aria-busy={busy || undefined}>
             <input className="photo-drop__input" type="file" accept="image/*" onChange={onPick} aria-label={t.photoInputLabel} />
             {url ? (
@@ -52,7 +52,7 @@ export function PhotoTask({ session, index, task }: { session: Session; index: n
             )}
             {busy && <span className="photo-drop__busy">{t.photoProcessing}</span>}
           </label>
-          <p className="photo-frame__caption" dir="ltr">
+          <p className="photo-frame__caption caption-en" dir="ltr">
             {task.captionEn}
           </p>
         </div>

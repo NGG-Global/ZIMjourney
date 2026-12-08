@@ -14,7 +14,7 @@ export function TextTask({ session, index, task }: { session: Session; index: nu
     <main className="screen">
       <TaskHeader session={session} index={index} task={task} />
       <div className="screen-body">
-        <div className="prompt-card">
+        <div className="prompt-card" data-theme="negative">
           <label htmlFor={fieldId} className="prompt-card__label">
             {task.promptHe}
           </label>

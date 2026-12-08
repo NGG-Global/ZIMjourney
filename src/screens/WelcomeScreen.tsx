@@ -1,7 +1,9 @@
 import { useRef, useState, type FormEvent } from 'react'
 import logoWhite from '../../assets/zim-logo-white.png'
-import { AlertIcon, ChevronForward, PhoneCheckIcon } from '../art/icons'
+import { AlertIcon, ChevronForward } from '../art/icons'
 import { ShipScene } from '../art/ShipScene'
+import privacyIcon from '../art/zim/expertise-120x120.svg'
+import { ValuesStrip } from '../components/ValuesStrip'
 import { program } from '../content/program'
 import { animate, prefersReducedMotion } from '../motion/motion'
 import { navigate, paths } from '../router'
@@ -46,14 +48,15 @@ export function WelcomeScreen() {
 
   return (
     <main className="screen welcome">
-      <header className="welcome__hero">
+      <header className="welcome__hero" data-theme="negative">
         <img src={logoWhite} alt={t.logoAlt} className="welcome__logo" width={51} height={46} />
-        <p className="welcome__eyebrow" dir="ltr">
+        <p className="welcome__eyebrow eyebrow--en" dir="ltr">
           {p.name}
         </p>
         <h1 className="welcome__title">{p.titleHe}</h1>
         <p className="welcome__intro">{p.introHe}</p>
         <ShipScene ref={shipRef} />
+        <ValuesStrip className="welcome__strip values-strip--intro" />
       </header>
 
       <form className="welcome__body" onSubmit={onSubmit} noValidate>
@@ -68,7 +71,7 @@ export function WelcomeScreen() {
         )}
 
         <div className="welcome__privacy">
-          <PhoneCheckIcon size={28} className="welcome__privacy-icon" />
+          <img src={privacyIcon} alt="" className="welcome__privacy-icon" width={56} height={56} />
           <div>
             <p className="welcome__privacy-title">{p.privacyTitleHe}</p>
             <p className="welcome__privacy-body">{p.privacyBodyHe}</p>
@@ -98,13 +101,14 @@ export function WelcomeScreen() {
         </label>
         {error && (
           <p id="name-error" className="welcome__error">
+            <AlertIcon size={18} />
             {t.nameRequired}
           </p>
         )}
 
         <button type="submit" className="btn btn--primary welcome__cta" aria-busy={leaving || undefined}>
           {p.startCtaHe}
-          <ChevronForward size={18} strokeWidth={2.2} />
+          <ChevronForward size={18} strokeWidth={2} />
         </button>
         <p className="welcome__footnote">{p.languageNoteHe}</p>
       </form>

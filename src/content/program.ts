@@ -17,11 +17,12 @@ export const program: Program =
     ? { ...base, program: { ...base.program, focusMode: modeOverride } }
     : base
 
+/** Container colours for the task-row rib: ZIM's red dry boxes and its blue and cyan livery. */
 export const boxColors: Record<BoxColor, { main: string; dark: string }> = {
-  orange: { main: 'var(--box-orange)', dark: 'var(--box-orange-dark)' },
-  teal: { main: 'var(--box-teal)', dark: 'var(--box-teal-dark)' },
-  sand: { main: 'var(--box-sand)', dark: 'var(--box-sand-dark)' },
-  steel: { main: 'var(--box-steel)', dark: 'var(--box-steel-dark)' },
+  red: { main: 'var(--red-100)', dark: 'var(--wine-berry)' },
+  cyan: { main: 'var(--cyan-100)', dark: 'var(--lochmara)' },
+  blue: { main: 'var(--blue-100)', dark: 'var(--blue-80)' },
+  'light-blue': { main: 'var(--blue-30)', dark: 'var(--blue-40)' },
 }
 
 /** A session is open when config says so, or once the device date passes `opensAt`. */

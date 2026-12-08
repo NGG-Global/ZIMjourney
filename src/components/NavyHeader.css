@@ -1,6 +1,9 @@
 .navy-header {
   position: relative;
-  background: var(--zim-navy);
-  color: #fff;
   overflow: hidden;
+}
+.navy-header__strip {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
 }

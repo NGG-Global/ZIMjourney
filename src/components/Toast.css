@@ -9,12 +9,12 @@
 }
 .toast {
   padding: 14px 16px;
-  background: var(--navy-deep);
-  color: #fff;
-  border-radius: var(--radius-l);
-  font-size: 15px;
-  line-height: 1.45;
-  box-shadow: 0 10px 28px rgba(6, 10, 30, 0.35);
+  background: var(--blue-100);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  font-size: 16px;
+  line-height: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 @media (prefers-reduced-motion: no-preference) {
   .toast {

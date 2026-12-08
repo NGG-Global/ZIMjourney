@@ -1,7 +1,7 @@
 /* ── Task header ──────────────────────────────────── */
 .task-head__row {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
 }
 .task-head__titles {
@@ -11,14 +11,13 @@
   margin-bottom: 0;
 }
 .task-head__intro--after-row {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
-/* ── Photo ────────────────────────────────────────── */
+/* ── Photo: a ZIM Blue frame around the drop zone ─── */
 .photo-frame {
-  background: var(--zim-navy);
-  border-radius: var(--radius-xl);
-  padding: 10px 10px 12px;
+  border-radius: var(--radius-md);
+  padding: 12px 12px 12px;
 }
 .photo-drop {
   position: relative;
@@ -26,21 +25,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   height: 250px;
-  border-radius: var(--radius-m);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--sea-2);
-  border: 2px dashed var(--drop-dash);
-  color: #fff;
+  background: var(--surface-subtle); /* biscay inside the negative frame */
+  border: 2px dashed var(--blue-40);
+  color: var(--ink);
   text-align: center;
 }
 .photo-drop--filled {
-  background: var(--navy-deep);
+  background: var(--surface);
   border: 0;
 }
 .photo-drop:focus-within {
-  outline: 3px solid var(--signal);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 .photo-drop__input {
@@ -61,25 +60,28 @@
 }
 .photo-drop__chip {
   position: absolute;
-  bottom: 10px;
-  inset-inline-start: 10px;
-  padding: 6px 12px;
-  font-size: 13px;
+  bottom: 12px;
+  inset-inline-start: 12px;
+  padding: 4px 12px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 700;
-  color: #fff;
-  background: rgba(14, 22, 56, 0.75);
-  border-radius: 999px;
+  color: var(--blue-100);
+  background: var(--white);
+  border-radius: var(--radius-sm);
 }
 .photo-drop__icon {
-  color: var(--signal-soft);
+  color: var(--cyan-60); /* 4.5:1 on biscay */
 }
 .photo-drop__title {
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 26px;
   font-weight: 700;
 }
 .photo-drop__sub {
-  font-size: 13px;
-  color: var(--field-line);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
 }
 .photo-drop__busy {
   position: absolute;
@@ -87,15 +89,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(14, 22, 56, 0.7);
-  font-size: 15px;
-  font-weight: 600;
+  background: rgba(0, 45, 114, 0.8);
+  font-size: 16px;
+  font-weight: 700;
 }
 .photo-frame__caption {
-  margin: 10px 4px 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--on-navy-muted);
+  margin: 12px 4px 0;
+  color: var(--ink-muted);
   text-align: center;
 }
 
@@ -114,48 +114,43 @@
   gap: 12px;
 }
 .values__badge {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   flex: none;
-  border-radius: 50%;
-  background: var(--zim-navy);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
+  border-radius: var(--radius-sm);
+  background: var(--blue-100);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .values__chips-label {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: 14px;
+  line-height: 20px;
   font-weight: 700;
-  color: var(--muted-2);
+  color: var(--ink-muted);
 }
 .values__save {
   margin-top: 12px;
 }
 
-/* ── Text (insight) ───────────────────────────────── */
+/* ── Text (insight): the question on a ZIM Blue card ─ */
 .prompt-card {
-  background: var(--zim-navy);
-  border-radius: var(--radius-xl);
-  padding: 18px;
+  border-radius: var(--radius-md);
+  padding: 20px;
 }
 .prompt-card__label {
   display: block;
-  margin-bottom: 10px;
-  font-size: 22px;
-  font-weight: 800;
-  color: #fff;
+  margin-bottom: 12px;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
 }
 .prompt-card__field {
   border-color: transparent;
-}
-.prompt-card__field:focus-visible,
-.prompt-card__field:focus {
-  outline: 3px solid var(--signal-soft);
-  outline-offset: 2px;
 }
 
 /* ── Focus ────────────────────────────────────────── */
@@ -163,21 +158,20 @@
   gap: 16px;
 }
 .focus__reminder {
-  margin-top: -2px;
   padding: 12px;
-  background: var(--mist-2);
-  border-radius: var(--radius-l);
+  background: var(--icon-fill-soft);
+  border-radius: var(--radius-md);
   display: flex;
   gap: 12px;
   align-items: center;
 }
 .focus__thumb {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   flex: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  background: var(--zim-navy);
+  background: var(--blue-100);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,16 +182,17 @@
   object-fit: contain;
 }
 .focus__thumb-icon {
-  color: var(--field-line);
+  color: var(--blue-30);
 }
 .focus__reminder-text {
   flex: 1;
 }
 .focus__reminder-label {
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--ink-muted);
 }
 .focus__tabs {
   display: grid;
@@ -205,33 +200,34 @@
   grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 4px;
-  background: var(--mist-2);
-  border-radius: var(--radius-l);
+  background: var(--icon-fill-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   scroll-margin-top: 12px;
 }
 .focus__tab {
   min-height: 44px;
   border: 0;
-  border-radius: var(--radius-m);
-  font-size: 15px;
+  border-radius: var(--radius-sm);
+  font-size: 16px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   background: transparent;
-  color: var(--muted-2);
+  color: var(--ink-muted);
 }
 .focus__tab[aria-selected='true'] {
-  background: var(--zim-navy);
-  color: #fff;
+  background: var(--blue-100);
+  color: var(--white);
 }
 .focus__tab-check {
   display: inline-flex;
-  color: var(--zim-navy);
+  color: var(--ink);
 }
 .focus__tab[aria-selected='true'] .focus__tab-check {
-  color: var(--signal-soft);
+  color: var(--cyan-60);
 }
 .focus__panel {
   display: flex;
@@ -240,8 +236,9 @@
 }
 .focus__values-label {
   margin-bottom: 8px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
 }
 .focus__cta {
   margin-top: 4px;

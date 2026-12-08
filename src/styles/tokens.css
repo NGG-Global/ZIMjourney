@@ -1,58 +1,122 @@
-/* Design tokens: docs/DESIGN.md. Only --zim-navy is official brand colour (sampled from the logo). */
+/*
+ * Design tokens from the ZIM Design System (claude.ai artifact "ZIM Design System",
+ * built from the ZIM Brand Guidelines, brandcenter.zim.com). Names follow the
+ * system's tokens.json. Values marked "derived" are app-level choices the brand
+ * book does not cover; docs/DESIGN.md explains each one.
+ */
 :root {
-  --zim-navy: #1d2b62;
-  --navy-deep: #121b42;
-  --hull: #0e1638;
-  --sea-1: #2a3d84;
-  --sea-2: #22336f;
-  --sea-mist: #f4f7fc;
-  --mist-2: #e6ecf7;
-  --line: #d5ddec;
-  --field-line: #c3cde2;
-  --muted: #46506e;
-  --muted-2: #2c3656;
-  --on-navy-muted: #d6ddee;
-  --signal: #e8632a;
-  --signal-text: #b8460f;
-  --signal-soft: #f2a27a;
-  --tag-bg: #fde8dd;
-  --tag-text: #8f360b;
+  /* ── Brand primaries (HEX values are fixed by the brand book) ── */
+  --blue-100: #002d72; /* ZIM Blue, PMS 288 C */
+  --red-100: #93272c; /* ZIM Red, PMS 7622 C */
+  --cyan-100: #009cde; /* ZIM Cyan, PMS 2925 C */
+  --white: #ffffff;
 
-  /* container palette, decorative only */
-  --box-orange: #e8632a;
-  --box-teal: #2e8a8a;
-  --box-sand: #e9b949;
-  --box-steel: #8c9bbf;
+  /* Brand-book tints */
+  --blue-80: #33548e;
+  --blue-60: #6681aa;
+  --blue-40: #99abc7;
+  --blue-30: #adbcd2;
+  --red-80: #ad5358;
+  --cyan-80: #33b0e5;
+  --cyan-60: #66c4eb;
+  --cyan-40: #99d7f2;
+  --cyan-30: #addef5;
 
-  --radius-s: 4px;
-  --radius-m: 8px;
-  --radius-l: 10px;
-  --radius-xl: 12px;
-  --shadow-card: 0 6px 18px rgba(18, 27, 66, 0.1);
-  --shadow-pass: 0 16px 40px rgba(6, 10, 30, 0.35);
+  /* Negative rows ("use on ZIM Blue") */
+  --pigeon-post: #ccd5e3;
+  --chambray: #33578e;
+  --azure: #335790;
+  --biscay: #1b3f78;
+  --bay-of-many: #1e2c65;
+  --wine-berry: #78273a;
+  --lochmara: #0086c9;
+  --lochmara-deep: #0070b4;
+  --raven: #6c7583;
 
-  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  /* Secondary colours: the values strip only */
+  --purple-100: #8c4799;
+  --orange-100: #ff9e1b;
+  --orange-60: #ffc577;
+  --green-100: #78be21;
+
+  /* The Z Factor sea ramp (illustration only) */
+  --z-blue-100: #1c9bd7;
+  --z-blue-80: #2faee4;
+
+  /* ZIM.com icon fills */
+  --icon-fill: #d8e3f2;
+  --icon-fill-soft: #ebf1f8;
+
+  /* ── Semantic tokens, positive theme (white ground) ── */
+  --surface: #ffffff;
+  --surface-subtle: #e7e7e7; /* Grey 20%: quiet panels */
+  --ink: #002d72; /* 13.0:1 on white */
+  --ink-muted: #33548e; /* 7.5:1 on white */
+  --line: #adbcd2; /* decorative hairlines; control borders use --ink-muted */
+  --action: #002d72;
+  --on-action: #ffffff;
+  --accent: #009cde; /* fills, rules, icons; never body text */
+  --link: #0070b4; /* 5.3:1 on white; eyebrows use it too */
+  --highlight: #93272c; /* ZIM Red: emphasis fills and badges, white text 8.2:1 */
+  --on-highlight: #ffffff;
+  --focus-ring: #009cde; /* 2px, offset 2px; 3.1:1 on white */
+  --placeholder: #6c7583; /* derived: raven, 4.7:1 on white */
+
+  /* ── Radius, spacing, elevation ── */
+  --radius-0: 0;
+  --radius-sm: 4px; /* buttons, inputs, tags, badges */
+  --radius-md: 8px; /* cards and dialogs */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --shadow-card: 0 2px 8px rgba(0, 45, 114, 0.12);
+
+  /* ── Type (font stacks from the design system) ── */
+  --font-display: Magistral, 'Assistant', Tahoma, sans-serif;
+  --font-sans: 'Assistant', Tahoma, sans-serif;
+  --font-hebrew: 'FB RoniBe', 'Assistant', Tahoma, sans-serif;
+  --font: var(--font-hebrew);
+
+  /* ── Layout and motion ── */
   --col-max: 480px;
+  --strip-h: 8px; /* values strip on screen: 8–12px */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 180ms;
 }
 
-/* Extra values used by the approved mockup (reference/prototype.dc.html). */
-:root {
-  --route-line: #9aa6c4;      /* journey route dashes and locked port rings */
-  --locked-text: #3a4466;     /* locked session Hebrew name */
-  --placeholder: #6b7591;
-  --pass-divider: #e1e7f2;
-  --horizon: #3b5199;         /* hero horizon line, compass ring */
-  --drop-dash: #5a6dae;       /* photo drop-zone dashed border */
-  --heat-1: #c3cde2;
-  --heat-2: #f2c3a8;
-  --heat-3: #f2a27a;
-  --heat-4: #e8632a;
-  --heat-5: #b8460f;
-  --box-orange-dark: #c2511f;
-  --box-teal-dark: #236c6c;
-  --box-sand-dark: #c99a2e;
-  --box-steel-dark: #6f7ea3;
-  --danger: #a3261b;          /* destructive action (delete all data); white text passes AA */
+/*
+ * Negative theme: ZIM Blue ground, white type. Set data-theme="negative" on a
+ * section and every semantic token inside it flips. White surfaces inside a
+ * negative section (the pass ticket, text fields) set data-theme="positive".
+ */
+[data-theme='negative'] {
+  --surface: #002d72;
+  --surface-subtle: #1b3f78; /* biscay */
+  --ink: #ffffff;
+  --ink-muted: #ccd5e3; /* pigeon post, 8.8:1 */
+  --line: #33578e; /* chambray */
+  --action: #ffffff;
+  --on-action: #002d72;
+  --link: #66c4eb; /* cyan 60%, 6.6:1 */
+  --focus-ring: #66c4eb;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+[data-theme='positive'] {
+  --surface: #ffffff;
+  --surface-subtle: #e7e7e7;
+  --ink: #002d72;
+  --ink-muted: #33548e;
+  --line: #adbcd2;
+  --action: #002d72;
+  --on-action: #ffffff;
+  --link: #0070b4;
+  --focus-ring: #009cde;
+  --shadow-card: 0 2px 8px rgba(0, 45, 114, 0.12);
+  color: var(--ink);
 }

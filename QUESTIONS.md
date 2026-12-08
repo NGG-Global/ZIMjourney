@@ -40,11 +40,31 @@ Each item states the question and the choice made so work could continue. Items 
 
 ## E. Intentional visual differences from `reference/screens/`
 
-Side-by-side comparisons at 390×844 were made for all eight screens. Layout, colour, type scale and motifs match. These differences are deliberate:
+Side-by-side comparisons at 390×844 were made for all eight screens. Since the ZIM Design System restyle (section F), layout, flow and motifs follow the mockup, while colour, type and component styling follow the design system. The differences below are deliberate:
 
-21. **Font.** The reference screenshots were rendered with a fallback font, not Rubik. Rubik is slightly wider, so some lines break a few pixels differently.
+21. **Font.** The app uses Assistant (see F27), not the mockup's font, so some lines break differently from the reference screenshots.
 22. **Value chips are 44px tall** (mockup: about 40px) to meet the 44px touch-target rule in CLAUDE.md. Horizontal padding is 12px (mockup: 14px) so the three focus-value chips still fit on one row.
-23. **Focus reminder thumbnail uses `contain`**, not `cover`, because SPEC says the photo is never cropped. A portrait photo shows with navy bars at the sides.
-24. **Wave paths were made seamless.** The prototype's wave and header-edge paths were not periodic, so the drift animation would jump at the loop point. The curves were adjusted slightly to repeat cleanly. At rest they look the same.
+23. **Focus reminder thumbnail uses `contain`**, not `cover`, because SPEC says the photo is never cropped. A portrait photo shows with ZIM Blue bars at the sides.
+24. **Wave paths were made seamless.** The prototype's wave paths were not periodic, so the drift animation would jump at the loop point. The curves were adjusted slightly to repeat cleanly. (The wavy header edge was later replaced by the values strip; see F30.)
 25. **Settings gear** sits at the top inline-end corner of the My journey header, as SPEC §5 asks. The mockup does not show it.
-26. **Line height** follows the browser default (`normal`), as the prototype does, rather than a global 1.5, so screen heights match the reference.
+26. **Line height** follows the design system's screen scale (body 16/24, small 14/20), so screens run slightly taller than the reference.
+
+## F. ZIM Design System restyle (8 Dec 2026)
+
+The interface was restyled to the "ZIM Design System" artifact. These points need a decision or confirmation from NGG or ZIM marketing; the app works as built in the meantime.
+
+27. **Licensed fonts.** The brand fonts are Magistral (English) and FB RoniBe (Hebrew), both licensed. They are not bundled. The app ships Assistant, the system's named web and fallback font. *Action if NGG holds web licences:* add the font files and they take over automatically, since the font stacks already name them first.
+28. **Official logo files.** The design system has no logo files yet. The app still uses the white logo PNG from the original kit, and the PWA icons are that logo on a ZIM Blue square. *Action:* supply the official files from the ZIM Logo Library (white and ZIM Blue versions) so the app and icons can be checked against them.
+29. **One palette per piece.** The brand book asks for one approved palette per piece. The interface uses Blue + Cyan + White. ZIM Red appears only in the values strip, in the red containers (ship scene and task-row ribs), and in the "delete everything" confirmation button, which is the system's highlight button on white. *Please confirm with ZIM marketing* that the containers and the delete button are acceptable, or the ribs can move to blue and cyan only and the button to ZIM Blue.
+30. **Values strip in Hebrew.** The strip runs start to end, so on these RTL screens purple sits on the right. The design system says its components mirror automatically, but printed Hebrew ZIM materials may keep purple on the left. *Please confirm the direction.* The on-screen strip is the colour band only; the official version carries ZIM's value words, which need the brand center artwork.
+31. **Errors and the delete action.** The brand book defines no error colour, and the system forbids ZIM Red for errors. Validation messages appear in ink with an alert icon. The delete confirmation uses ZIM Red as emphasis, not as an error state.
+32. **Derived values.** The brand book does not cover these, so they were chosen for contrast and are documented in `docs/DESIGN.md`:
+    - placeholder text in raven (4.7:1)
+    - chip borders in blue 60% (4.0:1)
+    - soft-blue panels instead of grey, to stay in one palette
+    - the pass header band in biscay, so it separates from the ZIM Blue margin
+    - a dark navy for the ship hull
+33. **Container colour names changed in `program.json`.** The `box` field now takes `red`, `cyan`, `blue` or `light-blue` (previously `orange`, `teal`, `sand`, `steel`). Content for sessions 2–5 must use the new names; an old name fails the build with a clear message.
+34. **English eyebrows are now capitals** (for example "SESSION 1 · SETTING THE COURSE"), following the system's caption style. The previous design notes asked for sentence case.
+35. **Reference screenshots are now out of date for colour and type.** `reference/screens/` still shows the earlier navy and orange look. The ACCEPTANCE items that say "matches `reference/screens/...`" are now checked for layout and content only. New reference screenshots can be taken from the current build if useful.
+

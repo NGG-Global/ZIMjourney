@@ -2,18 +2,18 @@
   width: 34px;
   height: 34px;
   flex: none;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
-  font-weight: 800;
-  background: var(--mist-2);
-  color: var(--zim-navy);
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--icon-fill);
+  color: var(--blue-100);
 }
 .task-badge--done {
-  background: var(--zim-navy);
-  color: #fff;
+  background: var(--blue-100);
+  color: var(--white);
 }
 .task-badge .check-path {
   stroke-dasharray: 1;

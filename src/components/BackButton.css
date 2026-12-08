@@ -8,9 +8,6 @@
   justify-content: center;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-l);
-  color: var(--navy-deep);
-}
-.back-btn--navy {
-  color: #fff;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
 }

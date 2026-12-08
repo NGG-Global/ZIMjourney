@@ -25,6 +25,7 @@ export function InstallTip() {
 
   return (
     <aside className="install-tip" aria-labelledby="install-tip-title">
+      <span className="rule" aria-hidden="true" />
       <button type="button" className="install-tip__close tap" aria-label={t.close} onClick={dismiss}>
         <CloseIcon size={18} />
       </button>
@@ -46,7 +47,7 @@ export function InstallTip() {
         {platform === 'android' && promptEvent && (
           <button
             type="button"
-            className="btn install-tip__install"
+            className="btn btn--primary install-tip__install"
             onClick={async () => {
               if (await runInstallPrompt()) dismiss()
             }}
@@ -54,7 +55,7 @@ export function InstallTip() {
             {t.installCta}
           </button>
         )}
-        <button type="button" className="btn btn--ghost" onClick={dismiss}>
+        <button type="button" className="btn btn--secondary" onClick={dismiss}>
           {t.installDismiss}
         </button>
       </div>

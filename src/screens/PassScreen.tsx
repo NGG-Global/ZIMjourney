@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import logoWhite from '../../assets/zim-logo-white.png'
 import { DownloadIcon } from '../art/icons'
 import { BackButton } from '../components/BackButton'
+import { ValuesStrip } from '../components/ValuesStrip'
 import { useToast } from '../components/Toast'
 import { currentSession, findTask, getSession, program } from '../content/program'
 import { deliverPng, renderNodeToPng, type SaveOutcome } from '../export/saveImage'
@@ -10,7 +11,8 @@ import { usePhotoUrl, useJournal } from '../storage/JournalProvider'
 import { t } from '../strings.he'
 import './PassScreen.css'
 
-const NAVY = '#1D2B62'
+/** ZIM Blue: the export's background, matching the frame. */
+const ZIM_BLUE = '#002D72'
 
 /** "Journey pass": the session's outputs styled as a boarding pass (SPEC §2.8). */
 export function PassScreen({ n }: { n?: number }) {
@@ -57,7 +59,7 @@ export function PassScreen({ n }: { n?: number }) {
     }
     setBusy(true)
     try {
-      const blob = await renderNodeToPng(frameRef.current, NAVY)
+      const blob = await renderNodeToPng(frameRef.current, ZIM_BLUE)
       try {
         report(await deliverPng(blob, filename, t.passShareTitle))
       } catch (err) {
@@ -77,17 +79,17 @@ export function PassScreen({ n }: { n?: number }) {
   }
 
   return (
-    <main className="screen screen--navy pass-screen">
+    <main className="screen pass-screen" data-theme="negative">
       <div className="pass-screen__head">
-        <BackButton fallback={paths.journey()} label={t.backToJourney} onNavy />
+        <BackButton fallback={paths.journey()} label={t.backToJourney} />
         <h1 className="pass-screen__title">{t.passCardTitle}</h1>
       </div>
 
       <div ref={frameRef} className="pass-frame">
-        <article className="pass" aria-label={t.passCardTitle}>
+        <article className="pass" aria-label={t.passCardTitle} data-theme="positive">
           <header className="pass__top">
             <div>
-              <p className="pass__eyebrow" dir="ltr">
+              <p className="pass__eyebrow eyebrow--en" dir="ltr">
                 {t.passEyebrow(program.program.name)}
               </p>
               <p className="pass__name" dir="auto">
@@ -181,11 +183,12 @@ export function PassScreen({ n }: { n?: number }) {
               </div>
             )}
           </div>
+          <ValuesStrip className="pass__strip" />
         </article>
       </div>
 
       <div className="pass-screen__actions">
-        <button type="button" className="btn btn--signal" onClick={onSave} disabled={busy} aria-busy={busy || undefined}>
+        <button type="button" className="btn btn--primary" onClick={onSave} disabled={busy} aria-busy={busy || undefined}>
           {busy ? <span className="spinner" aria-hidden="true" /> : <DownloadIcon size={20} />}
           {busy ? t.passSaving : t.passSave}
         </button>

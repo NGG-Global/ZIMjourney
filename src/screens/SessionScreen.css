@@ -2,26 +2,26 @@
   padding: 44px 20px 40px;
 }
 .session__eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--signal-soft);
+  margin-top: 8px;
+  color: var(--link);
 }
 .session__title {
-  margin: 4px 0 6px;
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.05;
+  margin: 4px 0 8px;
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 700;
 }
 .session__line {
   margin-bottom: 16px;
-  font-size: 15px;
-  color: var(--on-navy-muted);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink-muted);
 }
 .session__body {
-  padding: 14px 20px 26px;
+  padding: 24px 20px 32px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 .session__tasks {
   list-style: none;
@@ -29,28 +29,28 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-/* ── Task row with container rib ──────────────────── */
+/* ── Task row: a card with a container rib on the inline-end edge ── */
 .task-row {
   width: 100%;
   display: flex;
   align-items: stretch;
   padding: 0;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-l);
+  border-radius: var(--radius-md);
   overflow: hidden;
   text-align: start;
-  color: var(--navy-deep);
+  color: var(--ink);
 }
 .task-row__main {
   flex: 1;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 15px 16px;
+  gap: 16px;
+  padding: 16px;
 }
 .task-row__text {
   flex: 1;
@@ -60,113 +60,130 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 26px;
   font-weight: 700;
-}
-.task-row__tag {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--tag-text);
-  background: var(--tag-bg);
-  padding: 2px 8px;
-  border-radius: 999px;
 }
 .task-row__desc {
   display: block;
   margin-top: 2px;
   font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted);
+  line-height: 20px;
+  color: var(--ink-muted);
 }
 .task-row__rib {
   width: 14px;
   flex: none;
 }
 
-/* ── All done nudge ───────────────────────────────── */
+/* ── All done: a ZIM Blue block; the library icon sits on a white disc ── */
 .session__done {
-  margin-top: 6px;
-  padding: 16px;
-  background: var(--navy-deep);
-  color: #fff;
-  border-radius: var(--radius-l);
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+}
+.session__done-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.session__done-disc {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  background: var(--white);
+  border-radius: 50%;
+}
+.session__done-disc img {
+  width: 48px;
+  height: 48px;
 }
 .session__done-title {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
 }
 .session__done-body {
   margin-top: 4px;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--on-navy-muted);
+  line-height: 20px;
+  color: var(--ink-muted);
 }
 .session__done-cta {
-  margin-top: 12px;
+  margin-top: 16px;
   height: 48px;
-  font-size: 16px;
 }
 
 /* ── Group activities ─────────────────────────────── */
 .session__group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 12px;
+  margin-top: 20px;
 }
 .activity-row {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 15px 16px;
-  background: var(--mist-2);
-  border: 1px solid var(--field-line);
-  border-radius: var(--radius-l);
-  color: var(--navy-deep);
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--icon-fill-soft);
+  border-radius: var(--radius-md);
+  color: var(--ink);
   text-decoration: none;
+}
+.activity-row__glyph {
+  flex: none;
+  width: 56px;
+  height: 56px;
 }
 .activity-row__text {
   flex: 1;
 }
 .activity-row__title {
   display: block;
-  font-size: 17px;
+  font-size: 19px;
+  line-height: 26px;
   font-weight: 700;
 }
 .activity-row__desc {
   display: block;
   margin-top: 2px;
   font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted);
+  line-height: 20px;
+  color: var(--ink-muted);
 }
 .activity-row__soon {
   display: block;
   margin-top: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--signal-text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  color: var(--ink);
 }
 .activity-row__icon {
   flex: none;
-  color: var(--zim-navy);
+  color: var(--ink);
 }
 
 /* ── Checklist ────────────────────────────────────── */
 .checklist {
-  margin: 16px 0 0;
-  padding: 16px;
+  margin: 20px 0 0;
+  padding: 20px;
+}
+.checklist > .rule {
+  margin-bottom: 12px;
 }
 .checklist__en {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--signal-text);
+  color: var(--link);
 }
 .checklist__title {
-  margin: 2px 0 8px;
-  font-size: 17px;
-  font-weight: 800;
+  margin: 4px 0 8px;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
 }
 .checklist__items {
   display: flex;
@@ -178,8 +195,11 @@
   gap: 12px;
   align-items: flex-start;
   min-height: 44px;
-  padding-block: 5px;
-  font-size: 15px;
-  line-height: 1.45;
+  padding-block: 6px;
+  font-size: 16px;
+  line-height: 24px;
   cursor: pointer;
+}
+.checklist__item .ck {
+  margin-top: 1px;
 }

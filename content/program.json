@@ -38,7 +38,7 @@
           "captionEn": "The manager I choose to be, a year from now",
           "reasonLabelHe": "למה דווקא התמונה הזאת?",
           "reasonPlaceholderHe": "מה הפער בין איפה שאני היום לתמונה?",
-          "box": "orange"
+          "box": "red"
         },
         {
           "id": "values",
@@ -48,7 +48,7 @@
           "introHe": "הערכים מראים כיוון גם כשהשטח משתנה. הסתכלו על הלוח, ובחרו את 3 הערכים שלא תתפשרו עליהם.",
           "chipsLabelHe": "הערכים מהלוח",
           "inputPlaceholderHe": "הקלידו או בחרו מהרשימה",
-          "box": "teal"
+          "box": "cyan"
         },
         {
           "id": "insight",
@@ -58,7 +58,7 @@
           "introHe": "משפט אחד שאתם לוקחים מהמפגש. נשתף אותו בסבב הסיום.",
           "promptHe": "היום הבנתי ש...",
           "placeholderHe": "משפט אחד",
-          "box": "sand"
+          "box": "light-blue"
         },
         {
           "id": "focus",
@@ -77,7 +77,7 @@
             "step": { "labelHe": "הצעד הראשון שלי", "placeholderHe": "מה אעשה עד המפגש הבא?" },
             "stop": { "labelHe": "מה אני מפסיק/ה לעשות?", "placeholderHe": "הרגל אחד שאני משחרר/ת" }
           },
-          "box": "steel"
+          "box": "blue"
         }
       ],
       "groupActivities": [

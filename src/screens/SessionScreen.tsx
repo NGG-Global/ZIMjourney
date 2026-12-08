@@ -1,5 +1,6 @@
 import { ChevronForward, ExternalLinkIcon } from '../art/icons'
-import { HeatGlyph } from '../art/HeatGlyph'
+import doneIcon from '../art/zim/commendable-grade.svg'
+import graphIcon from '../art/zim/graph-120x120.svg'
 import { BackButton } from '../components/BackButton'
 import { NavyHeader } from '../components/NavyHeader'
 import { ProgressBar } from '../components/ProgressBar'
@@ -22,7 +23,7 @@ export function SessionScreen({ n }: { n: number }) {
   return (
     <main className="screen session">
       <NavyHeader className="session__header">
-        <BackButton fallback={paths.journey()} label={t.backToJourney} onNavy />
+        <BackButton fallback={paths.journey()} label={t.backToJourney} />
         <p className="session__eyebrow eyebrow--en" dir="ltr">
           {t.sessionLabelEn(session.n, session.en)}
         </p>
@@ -44,7 +45,7 @@ export function SessionScreen({ n }: { n: number }) {
                     <span className="task-row__text">
                       <span className="task-row__title">
                         {task.titleHe}
-                        {task.tagHe && <span className="task-row__tag">{task.tagHe}</span>}
+                        {task.tagHe && <span className="tag tag--cyan">{task.tagHe}</span>}
                       </span>
                       <span className="task-row__desc">{task.descHe}</span>
                     </span>
@@ -61,12 +62,19 @@ export function SessionScreen({ n }: { n: number }) {
         </ul>
 
         {progress.complete && (
-          <div className="session__done" role="status">
-            <p className="session__done-title">{t.allDoneTitle}</p>
-            <p className="session__done-body">{t.allDoneBody}</p>
-            <button type="button" className="btn btn--signal session__done-cta" onClick={() => navigate(paths.pass(n))}>
+          <div className="session__done" role="status" data-theme="negative">
+            <div className="session__done-top">
+              <span className="session__done-disc" aria-hidden="true">
+                <img src={doneIcon} alt="" width={48} height={48} />
+              </span>
+              <div>
+                <p className="session__done-title">{t.allDoneTitle}</p>
+                <p className="session__done-body">{t.allDoneBody}</p>
+              </div>
+            </div>
+            <button type="button" className="btn btn--primary session__done-cta" onClick={() => navigate(paths.pass(n))}>
               {t.allDoneCta}
-              <ChevronForward size={18} strokeWidth={2.2} />
+              <ChevronForward size={18} strokeWidth={2} />
             </button>
           </div>
         )}
@@ -79,7 +87,7 @@ export function SessionScreen({ n }: { n: number }) {
             {session.groupActivities.map((a) =>
               isPlaceholderUrl(a.url) ? (
                 <div key={a.id} className="activity-row activity-row--pending">
-                  <HeatGlyph />
+                  <img src={graphIcon} alt="" className="activity-row__glyph" width={56} height={56} />
                   <span className="activity-row__text">
                     <span className="activity-row__title">{a.titleHe}</span>
                     <span className="activity-row__desc">{a.descHe}</span>
@@ -88,7 +96,7 @@ export function SessionScreen({ n }: { n: number }) {
                 </div>
               ) : (
                 <a key={a.id} className="activity-row tap" href={a.url} target="_blank" rel="noopener noreferrer">
-                  <HeatGlyph />
+                  <img src={graphIcon} alt="" className="activity-row__glyph" width={56} height={56} />
                   <span className="activity-row__text">
                     <span className="activity-row__title">{a.titleHe}</span>
                     <span className="activity-row__desc">{a.descHe}</span>
@@ -103,6 +111,7 @@ export function SessionScreen({ n }: { n: number }) {
 
         {session.checklist.length > 0 && (
           <section className="checklist card" aria-labelledby="checklist-title">
+            <span className="rule" aria-hidden="true" />
             {session.checklistTitleEn && (
               <p className="checklist__en eyebrow--en" dir="ltr">
                 {session.checklistTitleEn}
