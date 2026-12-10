@@ -2,6 +2,7 @@
  * Welcome hero illustration: sun, horizon, container ship and three wave layers.
  * Shapes come from reference/prototype.dc.html; colours from the ZIM Design System
  * (ZIM Red and white containers, cyan sea, tints marked for ZIM Blue grounds). The
+ * containers are red and white only, like ZIM's own boxes: no blue containers. The
  * hero then closes on the values strip, as on the brand's title slide where a
  * container ship rides the strip. The wave paths are the mockup's curves made
  * periodic over 390 units and drawn twice, so they can drift without a seam.
@@ -11,9 +12,9 @@ import './art.css'
 
 const RED = '#93272C' // ZIM Red: the red dry containers
 const RED_80 = '#AD5358' // red-80, a tint marked for ZIM Blue grounds
+const WINE = '#78273A' // wine berry: ZIM Red's row for ZIM Blue grounds
 const WHITE = '#FFFFFF' // ZIMonitor reefers
-const CYAN = '#009CDE' // ZIM Cyan
-const PALE = '#ADBCD2' // blue-30
+const GREY = '#E7E7E7' // Grey 20%: reefers in shade
 const HULL = '#001A45' // derived: ZIM Blue at 60% lightness, so the hull reads against the sky
 const SUN = '#FFC577' // orange-60
 const HORIZON = '#335790' // azure
@@ -22,9 +23,9 @@ const SEA_MID = '#0086C9' // lochmara
 const SEA_FRONT = '#009CDE' // ZIM Cyan
 
 const rows: { y: number; x0: number; fills: string[] }[] = [
-  { y: 96, x0: 86, fills: [RED, WHITE, CYAN, PALE, RED, RED_80, WHITE, CYAN] },
-  { y: 78, x0: 97, fills: [CYAN, RED_80, RED, WHITE, PALE, RED, CYAN] },
-  { y: 60, x0: 130, fills: [PALE, RED, CYAN, WHITE] },
+  { y: 96, x0: 86, fills: [RED, WHITE, WINE, GREY, RED, RED_80, WHITE, WINE] },
+  { y: 78, x0: 97, fills: [RED_80, WINE, RED, WHITE, GREY, RED, RED_80] },
+  { y: 60, x0: 130, fills: [WHITE, RED, GREY, RED_80] },
 ]
 
 const WAVE_1 =

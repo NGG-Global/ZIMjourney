@@ -43,6 +43,9 @@
   --z-blue-100: #1c9bd7;
   --z-blue-80: #2faee4;
 
+  /* Neutral */
+  --grey-20: #e7e7e7; /* Grey 20% (PMS 8400 C tint) */
+
   /* ZIM.com icon fills */
   --icon-fill: #d8e3f2;
   --icon-fill-soft: #ebf1f8;

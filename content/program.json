@@ -50,7 +50,7 @@
           "introHe": "מצפן מראה כיוון, לא מסלול, ומחזיק גם כשהשטח משתנה. מתוך קלפי הערכים, השאירו את 3 ערכי הליבה שלא תתפשרו עליהם.",
           "chipsLabelHe": "הערכים מהקלפים",
           "inputPlaceholderHe": "הקלידו או בחרו מהרשימה",
-          "box": "cyan"
+          "box": "white"
         },
         {
           "id": "insight",
@@ -61,7 +61,7 @@
           "introHe": "משפט אחד שאתם לוקחים מהמפגש. נשתף אותו בסבב הסיום.",
           "promptHe": "היום הבנתי ש...",
           "placeholderHe": "משפט אחד",
-          "box": "light-blue"
+          "box": "red-light"
         },
         {
           "id": "focus",
@@ -80,7 +80,7 @@
             "step": { "labelHe": "הצעד הראשון שלי", "placeholderHe": "פעולה אחת, קונקרטית, עד המפגש הבא" },
             "stop": { "labelHe": "מה אני מפסיק/ה לעשות?", "placeholderHe": "הרגל אחד שמחזיק אותי במקום" }
           },
-          "box": "blue"
+          "box": "wine"
         }
       ],
       "groupActivities": [

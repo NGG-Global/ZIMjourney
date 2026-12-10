@@ -46,9 +46,9 @@ Radius: `0` for full-bleed bands, `4px` (`--radius-sm`) for buttons, fields, tag
 - **Chips:** white with a blue 60% border; selected is ZIM Blue with white text (or the soft icon blue for focus values).
 
 ## Motifs (inline SVG and CSS, drawn in code)
-- **Container ship** (welcome banner): ZIM Red, red 80%, white, cyan and pale-blue containers; a white bridge with ZIM Blue windows; a ZIM Red boot-top; an orange 60% sun; three sea layers in lochmara and cyan; the values strip below. The brand's banners are illustrated skies on ZIM Blue, and its title slide shows a ship riding the strip.
+- **Container ship** (welcome banner): red and white containers only, never blue (ZIM Red, red 80%, wine berry, white, and Grey 20% for reefers in shade); a white bridge with ZIM Blue windows; a ZIM Red boot-top; an orange 60% sun; three sea layers in lochmara and cyan; the values strip below. The brand's banners are illustrated skies on ZIM Blue, and its title slide shows a ship riding the strip.
 - **Route of ports** (My journey): square markers like container ends. ZIM Blue for open sessions (a ship glyph marks the current one), white with a blue 40% outline for locked ones, joined by a dashed blue 40% line.
-- **Container ribs** (task rows): a 14px corrugated strip at the inline-end edge, one container colour per task: `red`, `cyan`, `blue` or `light-blue` (set per task in `program.json`).
+- **Container ribs** (task rows): a 14px corrugated strip at the inline-end edge, one container colour per task: `red`, `red-light`, `wine` or `white` (set per task in `program.json`). Containers are red or white only, never blue; the white reefer is drawn in Grey 20% so it shows on a white card.
 - **Compass** (values): ZIM Blue disc, white needle with a cyan north half.
 - **Journey pass:** a white ticket on a ZIM Blue margin, a biscay header band with the white logo, a dashed tear line with notches, square ZIM Blue focus numbers, and the values strip along the bottom edge.
 - **ZIM library icons** (`src/art/zim/`, unchanged files from the ZIM.com icon set, shown at 48–96px): a shield for the privacy line, a graph for the heat map row, a rosette for "all tasks done" (on a white disc, since it sits on ZIM Blue).

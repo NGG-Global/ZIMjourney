@@ -25,7 +25,7 @@ const stripNotes = (value: unknown): unknown => {
 const obj = z.strictObject
 
 const text = z.string().trim().min(1)
-const boxColor = z.enum(['red', 'cyan', 'blue', 'light-blue'])
+const boxColor = z.enum(['red', 'red-light', 'wine', 'white'])
 const isoDate = z.string().refine((s) => !Number.isNaN(Date.parse(s)), 'must be an ISO date, e.g. 2027-01-15')
 
 const taskBase = {
