@@ -56,7 +56,7 @@ export default defineConfig({
         id: './',
         name: 'ZIM Leading Forward · יומן המסע שלי',
         short_name: 'יומן המסע',
-        description: 'יומן המסע האישי של תוכנית ZIM Leading Forward. נשמר רק בטלפון.',
+        description: 'יומן המסע האישי של תכנית ZIM Leading Forward. נשמר רק בטלפון.',
         lang: 'he',
         dir: 'rtl',
         start_url: './',
