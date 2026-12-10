@@ -1,4 +1,4 @@
-# קיט הטמעה – יומן מסע דיגיטלי, ZIM Leading Forward
+# קיט הטמעה – יומן מסע דיגיטלי, ZIM Lead Beyond
 
 הקיט הזה מכיל את כל מה ש-Claude Code צריך כדי לבנות את היומן ולפרוס אותו ב-GitHub Pages.
 

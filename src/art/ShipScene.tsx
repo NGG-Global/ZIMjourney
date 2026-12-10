@@ -39,14 +39,19 @@ const WAVE_2 =
 const WAVE_3 =
   'M0 176 C 60 168, 120 184, 190 176 S 330 184, 390 176 S 510 184, 580 176 S 720 184, 780 176 L780 190 L0 190 Z'
 
-/** One wave layer. In the banner it is repeated a period-pair to each side, so the sea reaches both edges while it drifts. */
+/**
+ * One wave layer. In the banner it is repeated every 390 units (one period) from
+ * -780 to +780, so the sea reaches both edges while it drifts. The copies overlap
+ * by a full period, so no two copies meet edge to edge (that leaves a hairline seam).
+ */
+const BANNER_OFFSETS = [-780, -390, 0, 390, 780]
 function Wave({ d, fill, wide }: { d: string; fill: string; wide: boolean }) {
   if (!wide) return <path d={d} fill={fill} />
   return (
     <>
-      <path d={d} fill={fill} transform="translate(-780 0)" />
-      <path d={d} fill={fill} />
-      <path d={d} fill={fill} transform="translate(780 0)" />
+      {BANNER_OFFSETS.map((x) => (
+        <path key={x} d={d} fill={fill} transform={x ? `translate(${x} 0)` : undefined} />
+      ))}
     </>
   )
 }

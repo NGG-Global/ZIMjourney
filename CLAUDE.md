@@ -1,6 +1,6 @@
-# ZIM Leading Forward: Digital Journey Journal
+# ZIM Lead Beyond: Digital Journey Journal
 
-A mobile-first, Hebrew (RTL) web app that managers in ZIM's "Leading Forward" program use on their own phones during and between the five program sessions. NGG runs the program; this repo is the participant journal. It is deployed as a static site on GitHub Pages.
+A mobile-first, Hebrew (RTL) web app that managers in ZIM's "Lead Beyond" program use on their own phones during and between the five program sessions. NGG runs the program; this repo is the participant journal. It is deployed as a static site on GitHub Pages.
 
 ## Read these before writing code
 1. `docs/SPEC.md`: what to build: screens, flows, data, behaviour, edge cases.

@@ -1,4 +1,4 @@
-# Design: ZIM Leading Forward journal
+# Design: ZIM Lead Beyond journal
 
 **Source of truth: the ZIM Design System** (claude.ai artifact "ZIM Design System", built from the ZIM Brand Guidelines at brandcenter.zim.com). Colours, type, components, icons and the values strip come from it. Layout, screen structure and the voyage motifs (ship, route of ports, container ribs, compass, boarding pass) come from the approved mockup in `reference/`. Where the brand book is silent and a phone screen needs a rule, the value is marked **derived** below and in `src/styles/tokens.css`.
 

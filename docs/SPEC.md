@@ -1,7 +1,7 @@
-# Product spec: Digital Journey Journal (ZIM Leading Forward)
+# Product spec: Digital Journey Journal (ZIM Lead Beyond)
 
 ## 1. Context
-- **Client:** ZIM (shipping). **Program:** "ZIM Leading Forward": 5 sessions, about 25 department managers, one session every two weeks. Delivered by NGG.
+- **Client:** ZIM (shipping). **Program:** "ZIM Lead Beyond": 5 sessions, about 25 department managers, one session every two weeks. Delivered by NGG.
 - **The program metaphor is a sea voyage.** Sessions: Setting the Course → Rallying the Crew → Weathering the Storm → Changing Tack → Widening the Horizon.
 - **What the journal is for:** each participant keeps their personal outputs (a photo, their values, insights, focus areas, practice assignments) on their own phone across the whole program. They show their focus areas to their own manager as homework.
 - **Decisions already made with the program lead:**
@@ -12,11 +12,11 @@
 
 ## 2. Screens and flow (session 1 is fully specified; sessions 2–5 come later via config)
 
-**Masthead (every screen after Welcome):** a ZIM Blue band at the top with the white ZIM logo, the program name ("ZIM Leading Forward") and a smaller version of the Welcome ship on the sea, closed by the values strip. It is rendered once by the app shell and stays in place while screens change below it; it scrolls with the page (it is not pinned, so it never covers fields while the keyboard is open). Screen headers sit below it on white.
+**Masthead (every screen after Welcome):** a ZIM Blue band at the top with the white ZIM logo, the program name ("ZIM Lead Beyond") and a smaller version of the Welcome ship on the sea, closed by the values strip. It is rendered once by the app shell and stays in place while screens change below it; it scrolls with the page (it is not pinned, so it never covers fields while the keyboard is open). Screen headers sit below it on white.
 Match `reference/screens/` for layout and visuals.
 
 1. **Welcome / onboarding** (`#/welcome`, shown until a name is saved)
-   - Navy hero: ZIM logo, "ZIM Leading Forward", title "יומן המסע שלי", one line of intro, an illustrated container ship on waves.
+   - Navy hero: ZIM logo, "ZIM Lead Beyond", title "יומן המסע שלי", one line of intro, an illustrated container ship on waves.
    - A privacy line: "נשמר רק בטלפון שלך…"
    - A name field (first name) and the primary button "עולים לסיפון".
    - A footnote: you can write in Hebrew or English.
@@ -46,7 +46,7 @@ Match `reference/screens/` for layout and visuals.
    - Fields per focus. `focusMode: "full"`: focus (required), what success looks like, connected values (toggle chips built from the 3 chosen values), first step (required), what I stop doing. `focusMode: "short"`: the focus line only.
    - CTA: "למיקוד הבא", then on the last tab "סיום וצפייה בכרטיס המסע" → summary.
 8. **Summary: "Journey pass"** (`#/pass` or `#/pass/:n`)
-   - Styled like a boarding pass on a navy background. Header with "ZIM Leading Forward · Journey pass", the name and the logo. Two fields: "נמל" (session) and "יעד" (the manager I choose to be). Then the photo (contain), the caption, value tags, a perforated tear line with notches, the insight, and the 3 focuses with first steps.
+   - Styled like a boarding pass on a navy background. Header with "ZIM Lead Beyond · Journey pass", the name and the logo. Two fields: "נמל" (session) and "יעד" (the manager I choose to be). Then the photo (contain), the caption, value tags, a perforated tear line with notches, the insight, and the 3 focuses with first steps.
    - Button: "שמירה כתמונה בגלריה" (see §4).
    - In a later iteration the pass can stack all sessions completed so far. For now, render session 1.
 

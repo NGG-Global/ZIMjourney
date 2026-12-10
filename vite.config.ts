@@ -54,9 +54,9 @@ export default defineConfig({
       includeAssets: ['icons/apple-touch-icon.png', 'icons/favicon-48.png'],
       manifest: {
         id: './',
-        name: 'ZIM Leading Forward · יומן המסע שלי',
+        name: 'ZIM Lead Beyond · יומן המסע שלי',
         short_name: 'יומן המסע',
-        description: 'יומן המסע האישי של תכנית ZIM Leading Forward. נשמר רק בטלפון.',
+        description: 'יומן המסע האישי של תכנית ZIM Lead Beyond. נשמר רק בטלפון.',
         lang: 'he',
         dir: 'rtl',
         start_url: './',

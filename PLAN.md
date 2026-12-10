@@ -160,3 +160,9 @@ Source: the session 1 deck, v18. Only participant-facing terms were taken from i
 - [x] My journey and session headers moved onto white below it; the gear joined the title row; the journey logo moved to the masthead
 - [x] Screens fill the height left under the masthead (no extra scroll)
 - [x] Checked at 360px, 390px and desktop; axe clean on journey, session, task and pass; new test for the masthead (21 of 21 pass)
+
+## Program renamed to ZIM Lead Beyond (10 Dec 2026)
+
+- [x] `program.json` name, page title and description, PWA name and description, README, CLAUDE.md, SPEC, DESIGN
+- [x] Masthead sea: wave copies now overlap by a period, which removes a hairline seam left of the ship
+- [x] Checked on Welcome, the masthead and the journey pass; 21 of 21 tests pass
