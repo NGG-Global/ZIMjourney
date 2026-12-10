@@ -144,3 +144,11 @@ Source: the session 1 deck, v18. Only participant-facing terms were taken from i
 - [x] Session subtitles in Hebrew for all five sessions
 - [x] Values: the deck's 30 Hebrew value cards, in card order
 - [x] Tests updated for the new labels and Hebrew values: 19 of 19 pass
+
+## Camera option on the photo task (10 Dec 2026)
+
+- [x] The photo task now has two buttons: "צילום" opens the phone camera directly (`capture="environment"`); "בחירה מהגלריה" opens the gallery or files
+- [x] The camera button shows only on touch devices; on a desktop with a mouse, `capture` would only open a file dialog, so the button is hidden there
+- [x] The component is generic, so any future photo task in program.json gets both buttons
+- [x] Tests: desktop (gallery only) and touch-phone emulation (camera visible, correct `capture` attribute, photo saved): 20 of 20 pass; axe shows no issues in the empty or filled state
+- [ ] Check on a real iPhone and a real Android phone during the pilot

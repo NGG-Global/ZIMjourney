@@ -38,37 +38,12 @@
   background: var(--surface);
   border: 0;
 }
-.photo-drop:focus-within {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-.photo-drop__input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  z-index: 2;
-}
 .photo-drop__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-.photo-drop__chip {
-  position: absolute;
-  bottom: 12px;
-  inset-inline-start: 12px;
-  padding: 4px 12px;
-  font-size: 14px;
-  line-height: 20px;
-  font-weight: 700;
-  color: var(--blue-100);
-  background: var(--white);
-  border-radius: var(--radius-sm);
 }
 .photo-drop__icon {
   color: var(--cyan-60); /* 4.5:1 on biscay */
@@ -92,6 +67,33 @@
   background: rgba(0, 45, 114, 0.8);
   font-size: 16px;
   font-weight: 700;
+}
+/* Take a photo / choose from the gallery. Labels wrap visually hidden file inputs. */
+.photo-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.photo-actions__btn {
+  flex: 1 1 0;
+  width: auto;
+  height: 48px;
+  padding-inline: 12px;
+  cursor: pointer;
+}
+.photo-actions__btn:focus-within {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.photo-actions__btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Without a touch screen the camera input just opens a file dialog, so only the gallery button shows. */
+@media (hover: hover) and (pointer: fine) {
+  .photo-actions__camera {
+    display: none;
+  }
 }
 .photo-frame__caption {
   margin: 12px 4px 0;

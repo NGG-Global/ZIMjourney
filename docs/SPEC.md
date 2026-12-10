@@ -28,7 +28,7 @@ Match `reference/screens/` for layout and visuals.
    - **Group activity rows** from config, e.g. the heat map, as external links (open in a new tab).
    - **"Before we meet again" checklist** (config). Checkboxes persist.
 4. **Task: photo** (`type: "photo"`)
-   - A navy frame holding the photo drop zone: a camera or gallery file input (`accept="image/*"`, no `capture` attribute, so users can choose either). After a pick, show the image with `object-fit: contain` (never crop) and a "החלפת תמונה" chip.
+   - A navy frame holding the photo area and two buttons: "צילום" (a file input with `capture="environment"`, which opens the camera directly on phones; hidden on devices without a touch screen, where it would only open a file dialog) and "בחירה מהגלריה" (`accept="image/*"`, no `capture`). After a pick, show the image with `object-fit: contain` (never crop); the same two buttons replace it.
    - An English caption under the frame (from config).
    - A textarea for the reason ("למה דווקא התמונה הזאת?"). Save → back to the hub.
    - **Image handling:** downscale on the device to a max of 1600px on the long edge, as JPEG with quality 0.85, before storing. Fix EXIF orientation (`createImageBitmap(file, { imageOrientation: 'from-image' })`).

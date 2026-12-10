@@ -87,13 +87,30 @@ test('heat map row opens the configured URL in a new tab', async ({ page }) => {
   await expect(link).toHaveAttribute('rel', /noopener/)
 })
 
+test.describe('photo on a touch phone', () => {
+  test.use({ hasTouch: true, isMobile: true })
+  test('offers the camera (capture) and the gallery as two buttons', async ({ page }) => {
+    await onboard(page)
+    await page.goto('./#/session/1/photo')
+    const camera = page.getByLabel('צילום', { exact: true })
+    const gallery = page.getByLabel('בחירה מהגלריה')
+    await expect(page.locator('.photo-actions__camera')).toBeVisible()
+    await expect(camera).toHaveAttribute('capture', 'environment')
+    await expect(gallery).not.toHaveAttribute('capture')
+    await camera.setInputFiles(path.join(here, 'fixtures/portrait-exif6.jpg'))
+    await expect(page.getByRole('img', { name: 'התמונה שבחרתי' })).toBeVisible()
+  })
+})
+
 test('photo: EXIF portrait stored upright, ≤1600px, shown uncropped; pass PNG downloads', async ({ page }) => {
   await onboard(page)
   await page.goto('./#/session/1/photo')
-  await page.locator('input[type="file"]').setInputFiles(path.join(here, 'fixtures/portrait-exif6.jpg'))
+  await page.getByLabel('בחירה מהגלריה').setInputFiles(path.join(here, 'fixtures/portrait-exif6.jpg'))
   const img = page.getByRole('img', { name: 'התמונה שבחרתי' })
   await expect(img).toBeVisible()
   await expect(img).toHaveCSS('object-fit', 'contain')
+  // A mouse-only device shows the gallery button only: "capture" would just open a file dialog.
+  await expect(page.locator('.photo-actions__camera')).toBeHidden()
 
   const info = await page.evaluate(async () => {
     const blob: Blob = await new Promise((resolve) => {

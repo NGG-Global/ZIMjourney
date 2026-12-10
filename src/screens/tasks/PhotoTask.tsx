@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react'
-import { CameraIcon } from '../../art/icons'
+import { CameraIcon, ImageIcon } from '../../art/icons'
 import { useToast } from '../../components/Toast'
 import type { PhotoTask as PhotoTaskConfig, Session } from '../../content/schema'
 import { goBack, paths } from '../../router'
@@ -36,22 +36,31 @@ export function PhotoTask({ session, index, task }: { session: Session; index: n
       <TaskHeader session={session} index={index} task={task} />
       <div className="screen-body">
         <div className="photo-frame" data-theme="negative">
-          <label className={`photo-drop tap ${url ? 'photo-drop--filled' : ''}`} aria-busy={busy || undefined}>
-            <input className="photo-drop__input" type="file" accept="image/*" onChange={onPick} aria-label={t.photoInputLabel} />
+          <div className={`photo-drop ${url ? 'photo-drop--filled' : ''}`} aria-busy={busy || undefined}>
             {url ? (
-              <>
-                <img key={url} className="photo-drop__img" src={url} alt={t.photoAlt} />
-                <span className="photo-drop__chip">{t.photoReplace}</span>
-              </>
+              <img key={url} className="photo-drop__img" src={url} alt={t.photoAlt} />
             ) : (
               <>
                 <CameraIcon size={40} className="photo-drop__icon" />
-                <span className="photo-drop__title">{t.photoPick}</span>
+                <span className="photo-drop__title">{t.photoEmpty}</span>
                 <span className="photo-drop__sub">{t.photoDeviceOnly}</span>
               </>
             )}
             {busy && <span className="photo-drop__busy">{t.photoProcessing}</span>}
-          </label>
+          </div>
+          {/* Two inputs: "capture" opens the camera directly on phones, the other opens the gallery or files. */}
+          <div className="photo-actions">
+            <label className="btn btn--primary photo-actions__btn photo-actions__camera" aria-disabled={busy || undefined}>
+              <input className="visually-hidden" type="file" accept="image/*" capture="environment" onChange={onPick} disabled={busy} />
+              <CameraIcon size={20} />
+              {t.photoTake}
+            </label>
+            <label className="btn btn--secondary photo-actions__btn" aria-disabled={busy || undefined}>
+              <input className="visually-hidden" type="file" accept="image/*" onChange={onPick} disabled={busy} />
+              <ImageIcon size={20} />
+              {t.photoGallery}
+            </label>
+          </div>
           <p className="photo-frame__caption caption-en" dir="ltr">
             {task.captionEn}
           </p>

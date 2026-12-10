@@ -59,10 +59,10 @@ export const t = {
   taskOf: (i: number, total: number) => `משימה ${i} מתוך ${total}`,
 
   // Photo
-  photoPick: 'צילום או בחירה מהגלריה',
+  photoEmpty: 'עוד לא נבחרה תמונה',
   photoDeviceOnly: 'התמונה נשמרת במכשיר בלבד',
-  photoReplace: 'החלפת תמונה',
-  photoInputLabel: 'העלאת תמונה',
+  photoTake: 'צילום',
+  photoGallery: 'בחירה מהגלריה',
   photoAlt: 'התמונה שבחרתי',
   photoProcessing: 'מכינים את התמונה…',
   photoError: 'לא הצלחנו לקרוא את התמונה. נסו תמונה אחרת.',
