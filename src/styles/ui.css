@@ -1,14 +1,19 @@
 /* Shared primitives, styled to the ZIM Design System components (Button, Input, Card, Tag). */
 
 /* ── Type scale (design system "Screen" styles; derived sizes noted in docs/DESIGN.md) ── */
+/* #root is a full-height column: the masthead (after Welcome), then the screen filling the rest. */
+.screen-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .screen {
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
 }
 .screen-head {
-  padding: 44px 20px 4px;
+  padding: 16px 20px 4px;
 }
 .screen-body {
   padding: 16px 20px 28px;

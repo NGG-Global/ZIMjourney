@@ -6,6 +6,10 @@
  * hero then closes on the values strip, as on the brand's title slide where a
  * container ship rides the strip. The wave paths are the mockup's curves made
  * periodic over 390 units and drawn twice, so they can drift without a seam.
+ *
+ * The `banner` variant is the masthead on every screen after Welcome: a shorter
+ * crop (the sky above the sun is cut) with the ship centred, and the sea and
+ * horizon drawn past both edges so they fill any column width.
  */
 import { forwardRef } from 'react'
 import './art.css'
@@ -35,12 +39,33 @@ const WAVE_2 =
 const WAVE_3 =
   'M0 176 C 60 168, 120 184, 190 176 S 330 184, 390 176 S 510 184, 580 176 S 720 184, 780 176 L780 190 L0 190 Z'
 
-/** The `ref` points at the outer ship group so the Welcome screen can sail it out. */
-export const ShipScene = forwardRef<SVGGElement>(function ShipScene(_props, shipRef) {
+/** One wave layer. In the banner it is repeated a period-pair to each side, so the sea reaches both edges while it drifts. */
+function Wave({ d, fill, wide }: { d: string; fill: string; wide: boolean }) {
+  if (!wide) return <path d={d} fill={fill} />
   return (
-    <svg className="ship-scene" viewBox="0 0 390 190" aria-hidden="true" focusable="false">
+    <>
+      <path d={d} fill={fill} transform="translate(-780 0)" />
+      <path d={d} fill={fill} />
+      <path d={d} fill={fill} transform="translate(780 0)" />
+    </>
+  )
+}
+
+type Props = { variant?: 'hero' | 'banner' }
+
+/** The `ref` points at the outer ship group so the Welcome screen can sail it out. */
+export const ShipScene = forwardRef<SVGGElement, Props>(function ShipScene({ variant = 'hero' }, shipRef) {
+  const banner = variant === 'banner'
+  return (
+    <svg
+      className={`ship-scene${banner ? ' ship-scene--banner' : ''}`}
+      viewBox={banner ? '0 30 390 160' : '0 0 390 190'}
+      preserveAspectRatio={banner ? 'xMidYMax meet' : undefined}
+      aria-hidden="true"
+      focusable="false"
+    >
       <circle className="ship-scene__sun" cx="318" cy="56" r="22" fill={SUN} />
-      <path d="M0 132 L390 132" stroke={HORIZON} strokeWidth="1" />
+      <path d={banner ? 'M-800 132 L1200 132' : 'M0 132 L390 132'} stroke={HORIZON} strokeWidth="1" />
       <g ref={shipRef} className="ship-scene__sail">
         <g className="ship-scene__bob">
           {rows.map((row) =>
@@ -56,13 +81,13 @@ export const ShipScene = forwardRef<SVGGElement>(function ShipScene(_props, ship
         </g>
       </g>
       <g className="ship-scene__wave ship-scene__wave--1">
-        <path d={WAVE_1} fill={SEA_BACK} />
+        <Wave d={WAVE_1} fill={SEA_BACK} wide={banner} />
       </g>
       <g className="ship-scene__wave ship-scene__wave--2">
-        <path d={WAVE_2} fill={SEA_MID} />
+        <Wave d={WAVE_2} fill={SEA_MID} wide={banner} />
       </g>
       <g className="ship-scene__wave ship-scene__wave--3">
-        <path d={WAVE_3} fill={SEA_FRONT} />
+        <Wave d={WAVE_3} fill={SEA_FRONT} wide={banner} />
       </g>
     </svg>
   )

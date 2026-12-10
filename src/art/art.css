@@ -7,6 +7,13 @@
   margin: 8px -24px 0;
   overflow: hidden;
 }
+/* Masthead banner: a fixed height; the ship stays centred and the sea fills the width. */
+.ship-scene--banner {
+  width: 100%;
+  height: 104px;
+  aspect-ratio: auto;
+  margin: 4px 0 0;
+}
 .ship-scene__sun {
   opacity: 0.9;
 }

@@ -2,7 +2,6 @@ import { ChevronForward, ExternalLinkIcon } from '../art/icons'
 import doneIcon from '../art/zim/commendable-grade.svg'
 import graphIcon from '../art/zim/graph-120x120.svg'
 import { BackButton } from '../components/BackButton'
-import { NavyHeader } from '../components/NavyHeader'
 import { ProgressBar } from '../components/ProgressBar'
 import { TaskBadge } from '../components/TaskBadge'
 import { boxColors, getSession, isPlaceholderUrl, program } from '../content/program'
@@ -22,7 +21,7 @@ export function SessionScreen({ n }: { n: number }) {
 
   return (
     <main className="screen session">
-      <NavyHeader className="session__header">
+      <div className="screen-head session__head">
         <BackButton fallback={paths.journey()} label={t.backToJourney} />
         <p className="session__eyebrow eyebrow--en" dir="ltr">
           {t.sessionLabelEn(session.n, session.en)}
@@ -30,7 +29,7 @@ export function SessionScreen({ n }: { n: number }) {
         <h1 className="session__title">{session.he}</h1>
         <p className="session__line">{t.sessionTasksLine(session.tasks.length)}</p>
         <ProgressBar done={progress.done} total={progress.total} label={t.progressLabel(session.n)} />
-      </NavyHeader>
+      </div>
 
       <div className="session__body">
         <ul className="session__tasks">

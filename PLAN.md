@@ -152,3 +152,11 @@ Source: the session 1 deck, v18. Only participant-facing terms were taken from i
 - [x] The component is generic, so any future photo task in program.json gets both buttons
 - [x] Tests: desktop (gallery only) and touch-phone emulation (camera visible, correct `capture` attribute, photo saved): 20 of 20 pass; axe shows no issues in the empty or filled state
 - [ ] Check on a real iPhone and a real Android phone during the pilot
+
+## Masthead with the ship and program name (10 Dec 2026)
+
+- [x] `Masthead` component: logo, program name, the ship in a new `banner` crop of `ShipScene` (sea drawn past both edges), values strip
+- [x] Rendered once in `App` outside the per-screen wrapper; its view transition is switched off, so it holds still while screens slide
+- [x] My journey and session headers moved onto white below it; the gear joined the title row; the journey logo moved to the masthead
+- [x] Screens fill the height left under the masthead (no extra scroll)
+- [x] Checked at 360px, 390px and desktop; axe clean on journey, session, task and pass; new test for the masthead (21 of 21 pass)

@@ -1,19 +1,18 @@
-.journey__header {
-  padding: 48px 24px 40px;
+.journey__head {
+  padding-bottom: 0;
 }
 .journey__gear {
-  position: absolute;
-  top: 4px;
-  inset-inline-end: 12px;
+  flex: none;
   width: 44px;
   height: 44px;
+  margin-inline-end: -10px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
   border: 0;
   border-radius: var(--radius-sm);
-  color: var(--ink-muted);
+  color: var(--ink);
 }
 .journey__top {
   display: flex;
@@ -30,10 +29,6 @@
   font-size: 34px;
   line-height: 40px;
   font-weight: 700;
-}
-.journey__logo {
-  height: 34px;
-  width: auto;
 }
 .journey__progress-row {
   display: flex;

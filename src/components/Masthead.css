@@ -1,0 +1,41 @@
+/* Program masthead: logo | program name, then the ship banner riding the values strip. */
+.masthead {
+  padding-top: max(14px, env(safe-area-inset-top));
+  padding-bottom: var(--strip-h);
+  view-transition-name: masthead;
+}
+.masthead__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 20px;
+}
+.masthead__logo {
+  flex: none;
+  height: 30px;
+  width: auto;
+}
+.masthead__rule {
+  flex: none;
+  inline-size: 1px;
+  block-size: 24px;
+  background: var(--line);
+}
+.masthead__name {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Screen changes slide the page; the masthead holds still, wherever the page was scrolled. */
+::view-transition-group(masthead),
+::view-transition-new(masthead) {
+  animation: none;
+}
+::view-transition-old(masthead) {
+  animation: none;
+  opacity: 0;
+}

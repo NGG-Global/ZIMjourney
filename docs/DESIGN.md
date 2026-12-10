@@ -46,7 +46,8 @@ Radius: `0` for full-bleed bands, `4px` (`--radius-sm`) for buttons, fields, tag
 - **Chips:** white with a blue 60% border; selected is ZIM Blue with white text (or the soft icon blue for focus values).
 
 ## Motifs (inline SVG and CSS, drawn in code)
-- **Container ship** (welcome banner): red and white containers only, never blue (ZIM Red, red 80%, wine berry, white, and Grey 20% for reefers in shade); a white bridge with ZIM Blue windows; a ZIM Red boot-top; an orange 60% sun; three sea layers in lochmara and cyan; the values strip below. The brand's banners are illustrated skies on ZIM Blue, and its title slide shows a ship riding the strip.
+- **Masthead** (every screen after Welcome): ZIM Blue; the white logo at 30px, a 1px chambray rule, then the program name in white bold capitals (15px, +8% tracking); below it the container ship in its `banner` crop, 104px tall, ship centred and the sea running past both edges; closed by the values strip. Screen headers below it are white (positive theme).
+- **Container ship** (welcome banner and masthead): red and white containers only, never blue (ZIM Red, red 80%, wine berry, white, and Grey 20% for reefers in shade); a white bridge with ZIM Blue windows; a ZIM Red boot-top; an orange 60% sun; three sea layers in lochmara and cyan; the values strip below. The brand's banners are illustrated skies on ZIM Blue, and its title slide shows a ship riding the strip.
 - **Route of ports** (My journey): square markers like container ends. ZIM Blue for open sessions (a ship glyph marks the current one), white with a blue 40% outline for locked ones, joined by a dashed blue 40% line.
 - **Container ribs** (task rows): a 14px corrugated strip at the inline-end edge, one container colour per task: `red`, `red-light`, `wine` or `white` (set per task in `program.json`). Containers are red or white only, never blue; the white reefer is drawn in Grey 20% so it shows on a white card.
 - **Compass** (values): ZIM Blue disc, white needle with a cyan north half.
@@ -55,7 +56,7 @@ Radius: `0` for full-bleed bands, `4px` (`--radius-sm`) for buttons, fields, tag
 - **UI glyphs** (chevrons, close, camera, download): drawn to the system's rule, 1.5px stroke with round caps. No emoji.
 
 ## Logo
-- `assets/zim-logo-white.png`: the white logo for ZIM Blue grounds. Heights: 46px (welcome), 34px (headers and pass). Clear space at least 1/9 of the logo height; minimum height 19px.
+- `assets/zim-logo-white.png`: the white logo for ZIM Blue grounds. Heights: 46px (welcome), 30px (masthead), 34px (pass). Clear space at least 1/9 of the logo height; minimum height 19px.
 - PWA icons are the same white logo on a ZIM Blue square.
 - Never recolour, stretch or redraw the logo. The design system holds no logo files yet; take any new version (for example a ZIM Blue logo for white grounds) from the ZIM Logo Library only.
 

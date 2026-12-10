@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { Masthead } from './components/Masthead'
 import { ToastProvider, useToast } from './components/Toast'
 import { getSession, isSessionOpen } from './content/program'
 import { navigate, parseHash, paths, useHash, type Route } from './router'
@@ -80,14 +81,20 @@ function Screens() {
   else if (route.name === 'pass') screen = <PassScreen n={route.n} />
   else screen = null
 
+  // Every screen after Welcome sits under the program masthead. It lives outside the
+  // keyed wrapper, so it is not rebuilt (and the ship keeps sailing) between screens.
+  const showMasthead = !!journal && route.name !== 'welcome'
   const dir = document.documentElement.dataset.nav
   return (
-    <div
-      key={hash}
-      className="screen-wrap"
-      data-enter={!supportsViewTransitions && (dir === 'forward' || dir === 'back') ? dir : undefined}
-    >
-      {screen}
-    </div>
+    <>
+      {showMasthead && <Masthead />}
+      <div
+        key={hash}
+        className="screen-wrap"
+        data-enter={!supportsViewTransitions && (dir === 'forward' || dir === 'back') ? dir : undefined}
+      >
+        {screen}
+      </div>
+    </>
   )
 }

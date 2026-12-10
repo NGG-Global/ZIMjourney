@@ -11,6 +11,8 @@
   - Group activities, such as the live heat map, happen on separate platforms. The journal only links to them.
 
 ## 2. Screens and flow (session 1 is fully specified; sessions 2–5 come later via config)
+
+**Masthead (every screen after Welcome):** a ZIM Blue band at the top with the white ZIM logo, the program name ("ZIM Leading Forward") and a smaller version of the Welcome ship on the sea, closed by the values strip. It is rendered once by the app shell and stays in place while screens change below it; it scrolls with the page (it is not pinned, so it never covers fields while the keyboard is open). Screen headers sit below it on white.
 Match `reference/screens/` for layout and visuals.
 
 1. **Welcome / onboarding** (`#/welcome`, shown until a name is saved)
@@ -19,11 +21,11 @@ Match `reference/screens/` for layout and visuals.
    - A name field (first name) and the primary button "עולים לסיפון".
    - A footnote: you can write in Hebrew or English.
 2. **My journey** (`#/journey`, home)
-   - A navy header with greeting, title, the logo, and progress for the current session (done tasks / total).
+   - Under the masthead (see below): greeting, title, the settings gear, and progress for the current session (done tasks / total).
    - **The route:** a vertical dashed line with 5 "ports", one per session. An open session is a white card with English name, Hebrew name, subtitle and a CTA (start / continue / done · view). A locked session shows its names and number only.
    - A dark card at the bottom: "כרטיס המסע שלי" → summary.
 3. **Session hub** (`#/session/:n`)
-   - A navy header with session names, the line "4 משימות אישיות. אפשר לחזור ולערוך בכל שלב." and a progress bar.
+   - Under the masthead: session names, the line "4 משימות אישיות. אפשר לחזור ולערוך בכל שלב." and a progress bar.
    - **Task rows**, one per task in config. Each shows a number or a done check, title, one-line description, and a coloured "container-rib" strip at the inline-end edge. The focus task carries a small tag "למנהל/ת".
    - **Group activity rows** from config, e.g. the heat map, as external links (open in a new tab).
    - **"Before we meet again" checklist** (config). Checkboxes persist.

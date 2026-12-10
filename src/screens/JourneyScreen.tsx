@@ -1,8 +1,6 @@
 import { useState, type CSSProperties } from 'react'
-import logoWhite from '../../assets/zim-logo-white.png'
 import { ChevronForward, GearIcon, TicketIcon } from '../art/icons'
 import { ShipGlyph } from '../art/ShipGlyph'
-import { NavyHeader } from '../components/NavyHeader'
 import { ProgressBar } from '../components/ProgressBar'
 import { currentSession, isSessionOpen, program } from '../content/program'
 import { useFirstTime } from '../motion/motion'
@@ -26,10 +24,7 @@ export function JourneyScreen() {
 
   return (
     <main className="screen journey">
-      <NavyHeader className="journey__header">
-        <button type="button" className="journey__gear tap" aria-label={t.settingsOpen} onClick={() => setSettingsOpen(true)}>
-          <GearIcon size={22} />
-        </button>
+      <div className="screen-head journey__head">
         <div className="journey__top">
           <div>
             <p className="journey__greeting" dir="auto">
@@ -37,7 +32,9 @@ export function JourneyScreen() {
             </p>
             <h1 className="journey__title">{t.journeyTitle}</h1>
           </div>
-          <img src={logoWhite} alt={t.logoAlt} className="journey__logo" width={38} height={34} />
+          <button type="button" className="journey__gear tap" aria-label={t.settingsOpen} onClick={() => setSettingsOpen(true)}>
+            <GearIcon size={22} />
+          </button>
         </div>
         {current && progress && (
           <>
@@ -52,7 +49,7 @@ export function JourneyScreen() {
             <ProgressBar done={progress.done} total={progress.total} label={t.progressLabel(current.n)} />
           </>
         )}
-      </NavyHeader>
+      </div>
 
       <div className="journey__body">
         <InstallTip />

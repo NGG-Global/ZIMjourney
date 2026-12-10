@@ -88,3 +88,8 @@ Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing 
 40. **Gender-inclusive forms kept.** The deck writes in the masculine ("המנהל שאני בוחר להיות"). The app keeps its inclusive forms ("המנהל/ת", "בוחר/ת", "לוקח/ת"), per the voice rule in DESIGN.md.
 41. **English captions unchanged.** "The manager I choose to be, a year from now" and the English session names follow the deck's English program name and were not changed.
 
+
+## H. Ship and program name at the top of every screen (10 Dec 2026)
+
+42. **Masthead on every screen after Welcome.** At the client's request, the ship and the program name now appear at the top of My journey, the session hub, every task and the journey pass. The My journey and session headers moved from ZIM Blue to white below the masthead, so a screen never has two blue blocks in a row. This departs from the approved mockup's layout for those two headers. *Confirm the look on a phone.*
+43. **Not pinned while scrolling.** The masthead scrolls away with the page. Pinning it would keep about 160px of a phone screen covered at all times, and on task screens it would sit over the fields while the keyboard is open. It stays fixed between screens (it is not rebuilt, so the ship keeps sailing). *If the client wants it pinned, a slimmer pinned bar (logo and name only) is the better option.*
