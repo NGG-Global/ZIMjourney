@@ -72,9 +72,9 @@ export const t = {
   valuesFull: 'כבר נבחרו 3 ערכים. מחקו אחד כדי להחליף.',
 
   // Focus
-  focusTabsLabel: 'בחירת תחום מיקוד',
+  focusTabsLabel: 'בחירת מיקוד',
   focusTab: (i: number) => `מיקוד ${i}`,
-  focusNext: 'לתחום הבא',
+  focusNext: 'למיקוד הבא',
   focusFinish: 'סיום וצפייה בכרטיס המסע',
   valuesNone: 'עוד לא נבחרו ערכים',
   valuesWillAppear: (taskNo: number) => `הערכים ממשימה ${taskNo} יופיעו כאן`,
@@ -103,7 +103,7 @@ export const t = {
   settingsPrivacy: 'כל מה שכתבתם נשמר רק בטלפון הזה. אין חשבון, אין שרת ואין מעקב.',
   deleteAll: 'מחיקת כל הנתונים',
   deleteConfirmTitle: 'למחוק את כל הנתונים?',
-  deleteConfirmBody: 'השם, התמונה, הערכים, התובנות ותחומי המיקוד יימחקו מהטלפון. אי אפשר לשחזר אותם. כדאי לשמור קודם את כרטיס המסע כתמונה.',
+  deleteConfirmBody: 'השם, התמונה, הערכים, התובנות והמיקודים יימחקו מהטלפון. אי אפשר לשחזר אותם. כדאי לשמור קודם את כרטיס המסע כתמונה.',
   deleteConfirmCta: 'כן, למחוק הכול',
   deleted: 'כל הנתונים נמחקו.',
 

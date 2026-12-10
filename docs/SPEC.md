@@ -35,14 +35,14 @@ Match `reference/screens/` for layout and visuals.
 5. **Task: values** (`type: "values"`)
    - A compass illustration, title "המצפן שלי", intro.
    - 3 numbered text inputs (free text, `dir="auto"`).
-   - A chip grid of the 20 values from config (English, LTR). Tapping a chip fills the next empty slot. Tapping a selected chip clears it. When all 3 slots are full, show a toast: "כבר נבחרו 3 ערכים. מחקו אחד כדי להחליף."
+   - A chip grid of the values from config (the 30 Hebrew value cards from the session 1 deck; originally 20 English values). Tapping a chip fills the next empty slot. Tapping a selected chip clears it. When all 3 slots are full, show a toast: "כבר נבחרו 3 ערכים. מחקו אחד כדי להחליף."
 6. **Task: text** (`type: "text"`, used for the insight)
    - A navy card with a large prompt label ("היום הבנתי ש...") and a textarea.
 7. **Task: focus** (`type: "focus"`)
    - At the top, a reminder strip: a photo thumbnail and value tags ("המצפן שלי").
    - A segmented tab control for focus 1/2/3, with a check on each completed tab.
    - Fields per focus. `focusMode: "full"`: focus (required), what success looks like, connected values (toggle chips built from the 3 chosen values), first step (required), what I stop doing. `focusMode: "short"`: the focus line only.
-   - CTA: "לתחום הבא", then on the last tab "סיום וצפייה בכרטיס המסע" → summary.
+   - CTA: "למיקוד הבא", then on the last tab "סיום וצפייה בכרטיס המסע" → summary.
 8. **Summary: "Journey pass"** (`#/pass` or `#/pass/:n`)
    - Styled like a boarding pass on a navy background. Header with "ZIM Leading Forward · Journey pass", the name and the logo. Two fields: "נמל" (session) and "יעד" (the manager I choose to be). Then the photo (contain), the caption, value tags, a perforated tear line with notches, the insight, and the 3 focuses with first steps.
    - Button: "שמירה כתמונה בגלריה" (see §4).

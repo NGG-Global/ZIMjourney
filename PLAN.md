@@ -133,3 +133,14 @@ Request: restyle the interface to the "ZIM Design System" artifact. Source files
   - ZIM Blue on cyan 40%: 8.3:1
   - chip border: 4.0:1
 - Before/after screenshots were compared at 390×844 for all eight screens and for these states: name error, install tip, all tasks done, full pass, settings and delete confirmation.
+
+## Wording aligned to the session 1 deck (10 Dec 2026)
+
+Source: the session 1 deck, v18. Only participant-facing terms were taken from it; decisions are in QUESTIONS.md §G.
+
+- [x] "מיקודים" replaces "פוקוסים" and "תחומי מיקוד"; "תמונת הניצחון" replaces "תמונת ההצלחה"
+- [x] Focus task renamed "התכנית המנהיגותית שלי", with field labels and hints taken from the plan worksheet
+- [x] "ממונה" for the participant's own boss; "תכנית" spelling; checklist titled "משימת יישום עד המפגש הבא"
+- [x] Session subtitles in Hebrew for all five sessions
+- [x] Values: the deck's 30 Hebrew value cards, in card order
+- [x] Tests updated for the new labels and Hebrew values: 19 of 19 pass

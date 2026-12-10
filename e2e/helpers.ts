@@ -3,12 +3,12 @@ import { expect, type Page } from '@playwright/test'
 export const SAMPLE = {
   name: 'דנה',
   reason: 'מנהלת שהצוות פונה אליה לפני שמשהו נשבר, ולא אחרי.',
-  values: ['Responsibility', 'Transparency', 'Courage'],
+  values: ['אחריות', 'שקיפות', 'אומץ'],
   insight: 'אני מחזיקה את הצוות קרוב מדי, ובגלל זה הם לא מתאמנים בקבלת החלטות.',
   focuses: [
-    { focus: 'להאציל החלטות יומיומיות לראשי הצוותים', success: 'אני מגיעה לישיבת הבוקר בלי רשימת אישורים', step: 'לבחור שני תחומים ולהודיע עליהם בישיבת הצוות', stop: 'לענות במקום הצוות בקבוצת הוואטסאפ', values: ['Responsibility'] },
-    { focus: 'משוב שוטף, לא רק בשיחה השנתית', success: 'כל עובד יודע איפה הוא עומד', step: 'שיחת משוב קצרה עם שני עובדים', stop: 'לדחות שיחות לא נעימות', values: ['Transparency'] },
-    { focus: 'להציג למנהל שלי את העומס בצוות עם נתונים', success: 'החלטה על תגבור עד הרבעון הבא', step: 'לאסוף נתוני שעות נוספות מהחודש האחרון', stop: '', values: ['Courage', 'Transparency'] },
+    { focus: 'להאציל החלטות יומיומיות לראשי הצוותים', success: 'אני מגיעה לישיבת הבוקר בלי רשימת אישורים', step: 'לבחור שני תחומים ולהודיע עליהם בישיבת הצוות', stop: 'לענות במקום הצוות בקבוצת הוואטסאפ', values: ['אחריות'] },
+    { focus: 'משוב שוטף, לא רק בשיחה השנתית', success: 'כל עובד יודע איפה הוא עומד', step: 'שיחת משוב קצרה עם שני עובדים', stop: 'לדחות שיחות לא נעימות', values: ['שקיפות'] },
+    { focus: 'להציג למנהל שלי את העומס בצוות עם נתונים', success: 'החלטה על תגבור עד הרבעון הבא', step: 'לאסוף נתוני שעות נוספות מהחודש האחרון', stop: '', values: ['אומץ', 'שקיפות'] },
   ],
 }
 
@@ -36,8 +36,8 @@ export async function fillFocusFull(page: Page) {
     const f = SAMPLE.focuses[i]
     await page.getByRole('tab', { name: new RegExp(`מיקוד ${i + 1}`) }).click()
     const panel = page.getByRole('tabpanel')
-    await panel.getByLabel(`תחום מיקוד ${i + 1}`).fill(f.focus)
-    await panel.getByLabel('איך נראית ההצלחה?').fill(f.success)
+    await panel.getByLabel(`מיקוד ${i + 1}`, { exact: true }).fill(f.focus)
+    await panel.getByLabel('הצלחה תיראה כך').fill(f.success)
     for (const v of f.values) await panel.getByRole('button', { name: v, exact: true }).click()
     await panel.getByLabel('הצעד הראשון שלי').fill(f.step)
     await panel.getByLabel('מה אני מפסיק/ה לעשות?').fill(f.stop)

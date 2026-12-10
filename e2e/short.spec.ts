@@ -8,12 +8,12 @@ test('smoke (focusMode short): only the focus line, completion and pass follow t
 
   await page.goto('./#/session/1/focus')
   const panel = page.getByRole('tabpanel')
-  await expect(panel.getByLabel('איך נראית ההצלחה?')).toHaveCount(0)
+  await expect(panel.getByLabel('הצלחה תיראה כך')).toHaveCount(0)
   await expect(panel.getByLabel('הצעד הראשון שלי')).toHaveCount(0)
 
   for (let i = 0; i < 3; i++) {
     await page.getByRole('tab', { name: new RegExp(`מיקוד ${i + 1}`) }).click()
-    await panel.getByLabel(`תחום מיקוד ${i + 1}`).fill(SAMPLE.focuses[i].focus)
+    await panel.getByLabel(`מיקוד ${i + 1}`, { exact: true }).fill(SAMPLE.focuses[i].focus)
     await expect(page.getByRole('tab', { name: new RegExp(`מיקוד ${i + 1}`) }).getByRole('img', { name: 'מולא' })).toBeVisible()
   }
   await settle(page)

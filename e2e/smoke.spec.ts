@@ -22,8 +22,8 @@ test('smoke: onboard, fill tasks, reload, data persists, open pass (focusMode fu
   await expect(page.getByLabel('היום הבנתי ש...')).toHaveValue(SAMPLE.insight)
 
   await page.goto('./#/session/1/focus')
-  await page.getByRole('button', { name: 'לתחום הבא' }).click()
-  await page.getByRole('button', { name: 'לתחום הבא' }).click()
+  await page.getByRole('button', { name: 'למיקוד הבא' }).click()
+  await page.getByRole('button', { name: 'למיקוד הבא' }).click()
   await page.getByRole('button', { name: 'סיום וצפייה בכרטיס המסע' }).click()
   await expect(page).toHaveURL(/#\/pass\/1$/)
 

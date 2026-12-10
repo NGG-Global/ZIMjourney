@@ -80,9 +80,9 @@ export function ValuesTask({ session, index, task }: { session: Session; index: 
         </div>
 
         <p className="values__chips-label">{task.chipsLabelHe}</p>
-        <div className="chips" dir="ltr">
+        <div className="chips">
           {program.values.map((word) => (
-            <button key={word} type="button" className="chip" aria-pressed={values.includes(word)} onClick={() => pick(word)}>
+            <button key={word} type="button" className="chip" dir="auto" aria-pressed={values.includes(word)} onClick={() => pick(word)}>
               {word}
             </button>
           ))}

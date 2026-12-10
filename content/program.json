@@ -3,7 +3,7 @@
     "client": "ZIM",
     "name": "ZIM Leading Forward",
     "titleHe": "יומן המסע שלי",
-    "introHe": "חמישה מפגשים, מסע אחד. כאן נאספים התמונה, הערכים, התובנות והפוקוסים שלך.",
+    "introHe": "חמישה מפגשים, מסע אחד. כאן נאספים תמונת הניצחון, הערכים, התובנות והמיקודים שלך.",
     "privacyTitleHe": "נשמר רק בטלפון שלך",
     "privacyBodyHe": "בלי הרשמה ובלי סיסמה. בסוף כל מפגש אפשר לשמור את התוצרים כתמונה.",
     "nameLabelHe": "איך לקרוא לך?",
@@ -14,10 +14,12 @@
     "focusMode": "full"
   },
   "values": [
-    "Responsibility", "Transparency", "Trust", "Care", "Excellence",
-    "Fairness", "Courage", "Growth", "Teamwork", "Integrity",
-    "Respect", "Initiative", "Stability", "Creativity", "Professionalism",
-    "Humility", "Optimism", "Commitment", "Openness", "Resilience"
+    "אחריות", "שקיפות", "אמון", "אכפתיות", "מצוינות",
+    "הוגנות", "אומץ", "צמיחה", "עבודת צוות", "יושרה",
+    "כבוד", "יוזמה", "יציבות", "יצירתיות", "מקצועיות",
+    "ענווה", "אופטימיות", "מחויבות", "פתיחות", "חוסן",
+    "שירותיות", "יעילות", "למידה", "לקיחת בעלות", "אמפתיה",
+    "חדשנות", "נאמנות", "פשטות", "איזון", "שותפות"
   ],
   "sessions": [
     {
@@ -25,35 +27,36 @@
       "en": "Setting the Course",
       "he": "מסמנים מסלול",
       "_heNote": "Hebrew session names are drafts pending approval from the program lead",
-      "subtitleHe": "הגדרת תפקיד המנהל",
+      "subtitleHe": "תפיסת תפקיד ניהולית",
       "status": "open",
       "tasks": [
         {
           "id": "photo",
           "type": "photo",
-          "titleHe": "תמונת ההצלחה",
-          "screenTitleHe": "תמונת ההצלחה שלי",
+          "titleHe": "תמונת הניצחון",
+          "screenTitleHe": "תמונת הניצחון שלי",
           "descHe": "המנהל/ת שאני בוחר/ת להיות, בעוד שנה",
-          "introHe": "צלמו תמונה אחת שמייצגת את המנהל או המנהלת שאתם בוחרים להיות, במציאות של היום.",
+          "introHe": "צלמו תמונה אחת שמייצגת את הניצחון שלכם: המנהל או המנהלת שאתם בוחרים להיות, בתוך המציאות הזו.",
           "captionEn": "The manager I choose to be, a year from now",
           "reasonLabelHe": "למה דווקא התמונה הזאת?",
-          "reasonPlaceholderHe": "מה הפער בין איפה שאני היום לתמונה?",
+          "reasonPlaceholderHe": "מה הפער בין איפה שאני היום לבין התמונה הזו?",
           "box": "red"
         },
         {
           "id": "values",
           "type": "values",
           "titleHe": "המצפן שלי",
-          "descHe": "3 הערכים שלא אתפשר עליהם",
-          "introHe": "הערכים מראים כיוון גם כשהשטח משתנה. הסתכלו על הלוח, ובחרו את 3 הערכים שלא תתפשרו עליהם.",
-          "chipsLabelHe": "הערכים מהלוח",
+          "descHe": "3 ערכי הליבה שלא אתפשר עליהם",
+          "introHe": "מצפן מראה כיוון, לא מסלול, ומחזיק גם כשהשטח משתנה. מתוך קלפי הערכים, השאירו את 3 ערכי הליבה שלא תתפשרו עליהם.",
+          "chipsLabelHe": "הערכים מהקלפים",
           "inputPlaceholderHe": "הקלידו או בחרו מהרשימה",
           "box": "cyan"
         },
         {
           "id": "insight",
           "type": "text",
-          "titleHe": "התובנה שלי",
+          "titleHe": "תובנה אחת",
+          "screenTitleHe": "תובנה אחת שאני לוקח/ת",
           "descHe": "היום הבנתי ש...",
           "introHe": "משפט אחד שאתם לוקחים מהמפגש. נשתף אותו בסבב הסיום.",
           "promptHe": "היום הבנתי ש...",
@@ -63,19 +66,19 @@
         {
           "id": "focus",
           "type": "focus",
-          "titleHe": "3 תחומי מיקוד",
-          "screenTitleHe": "3 תחומי המיקוד שלי",
-          "screenNoteHe": "להצגה למנהל/ת",
-          "descHe": "הפער, הערכים, והצעד הראשון",
-          "tagHe": "למנהל/ת",
-          "introHe": "מתוך הפער בין איפה שאני היום לתמונת ההצלחה, כשהערכים מובילים את הדרך.",
+          "titleHe": "התכנית המנהיגותית שלי",
+          "screenTitleHe": "התכנית המנהיגותית שלי",
+          "screenNoteHe": "להצגה לממונה",
+          "descHe": "3 המיקודים והצעד הראשון בכל אחד",
+          "tagHe": "לממונה",
+          "introHe": "מתוך הפער בין תמונת הניצחון לבין המצב היום, על תשתית הערכים שלכם. לכל מיקוד: איך תיראה ההצלחה ומה הצעד הראשון.",
           "count": 3,
           "fields": {
-            "focus": { "labelHe": "תחום מיקוד", "placeholderHe": "נושא אחד, במשפט קצר" },
-            "success": { "labelHe": "איך נראית ההצלחה?", "placeholderHe": "מה יראו אחרים כשזה יקרה?" },
-            "values": { "labelHe": "הערכים שמחוברים לזה" },
-            "step": { "labelHe": "הצעד הראשון שלי", "placeholderHe": "מה אעשה עד המפגש הבא?" },
-            "stop": { "labelHe": "מה אני מפסיק/ה לעשות?", "placeholderHe": "הרגל אחד שאני משחרר/ת" }
+            "focus": { "labelHe": "מיקוד", "placeholderHe": "נושא אחד, במשפט קצר" },
+            "success": { "labelHe": "הצלחה תיראה כך", "placeholderHe": "איך המיקוד הזה נראה בתמונת הניצחון שלי?" },
+            "values": { "labelHe": "הערכים שמובילים אותי" },
+            "step": { "labelHe": "הצעד הראשון שלי", "placeholderHe": "פעולה אחת, קונקרטית, עד המפגש הבא" },
+            "stop": { "labelHe": "מה אני מפסיק/ה לעשות?", "placeholderHe": "הרגל אחד שמחזיק אותי במקום" }
           },
           "box": "blue"
         }
@@ -84,21 +87,21 @@
         {
           "id": "heatmap",
           "titleHe": "מפת החום שלנו",
-          "descHe": "איפה הזמן שלי באמת הולך? התוצאה על המסך הגדול",
+          "descHe": "איפה הזמן שלי באמת נמצא היום? התוצאה על המסך הגדול",
           "url": "https://pulse-map-workshop.lovable.app"
         }
       ],
       "checklistTitleEn": "Before we meet again",
-      "checklistTitleHe": "עד המפגש הבא",
+      "checklistTitleHe": "משימת יישום עד המפגש הבא",
       "checklist": [
-        "לעשות את הצעד הראשון באחד לפחות מ-3 הפוקוסים",
-        "לשתף את המנהל/ת בתוכנית: איזו תמיכה אני צריך/ה?",
-        "לכתוב ביומן: מה קרה, ומה למדתי?"
+        "לעשות את הצעד הראשון לפחות באחד מ־3 המיקודים",
+        "לשתף את הממונה בתכנית: איזו תמיכה אני צריך/ה?",
+        "לכתוב ביומן המסע: מה קרה, ומה למדתי?"
       ]
     },
-    { "n": 2, "en": "Rallying the Crew", "he": "מגייסים את הצוות", "subtitleHe": "Leading and Engaging People", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
-    { "n": 3, "en": "Weathering the Storm", "he": "צולחים את הסערה", "subtitleHe": "Personal & Team Resilience", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
-    { "n": 4, "en": "Changing Tack", "he": "משנים כיוון", "subtitleHe": "Leading Change", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
-    { "n": 5, "en": "Widening the Horizon", "he": "מרחיבים את האופק", "subtitleHe": "Expanding Your Influence", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] }
+    { "n": 2, "en": "Rallying the Crew", "he": "מגייסים את הצוות", "subtitleHe": "הובלה ורתימת עובדים", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
+    { "n": 3, "en": "Weathering the Storm", "he": "צולחים את הסערה", "subtitleHe": "בניית חוסן אישי וצוותי", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
+    { "n": 4, "en": "Changing Tack", "he": "משנים כיוון", "subtitleHe": "הובלת שינוי", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
+    { "n": 5, "en": "Widening the Horizon", "he": "מרחיבים את האופק", "subtitleHe": "מרחיבים השפעה ניהולית", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] }
   ]
 }

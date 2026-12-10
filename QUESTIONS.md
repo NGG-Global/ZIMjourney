@@ -4,8 +4,8 @@ Each item states the question and the choice made so work could continue. Items 
 
 ## A. Needs a decision or action before launch
 
-1. **Hebrew subtitles for sessions 2–5.** In `program.json`, the `subtitleHe` field for sessions 2–5 holds English text (e.g. "Leading and Engaging People"). Session 1 has Hebrew. The app renders the text as-is with `dir="auto"`, so nothing breaks. Hebrew subtitles should be supplied with each session's content.
-2. **Hebrew session names are drafts.** The kit marks them as pending approval from the program lead. They are rendered as delivered.
+1. ~~**Hebrew subtitles for sessions 2–5.**~~ Resolved (10 Dec 2026): taken from the "program structure" slide of the session 1 deck (v18). See G36.
+2. **Hebrew session names are drafts.** The kit marks them as pending approval from the program lead. The session 1 deck (v18) uses the same five names, so they are probably final; please confirm.
 3. **Real-device checks that cannot be run from a build server.** The following were verified in desktop Chromium with mobile emulation, not on physical phones. Please test on at least one iPhone (Safari and Home Screen app) and one Android phone (Chrome) before session 1:
    - Camera capture and gallery pick on the photo task.
    - A portrait photo straight from the camera displays upright (the app reads EXIF orientation; Chromium was tested with an orientation-6 file).
@@ -67,4 +67,24 @@ The interface was restyled to the "ZIM Design System" artifact. These points nee
 33. **Container colour names changed in `program.json`.** The `box` field now takes `red`, `cyan`, `blue` or `light-blue` (previously `orange`, `teal`, `sand`, `steel`). Content for sessions 2–5 must use the new names; an old name fails the build with a clear message.
 34. **English eyebrows are now capitals** (for example "SESSION 1 · SETTING THE COURSE"), following the system's caption style. The previous design notes asked for sentence case.
 35. **Reference screenshots are now out of date for colour and type.** `reference/screens/` still shows the earlier navy and orange look. The ACCEPTANCE items that say "matches `reference/screens/...`" are now checked for layout and content only. New reference screenshots can be taken from the current build if useful.
+
+## G. Wording aligned to the session 1 deck (10 Dec 2026)
+
+Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing terms and phrasings were taken from it; no facilitator notes were copied into the app.
+
+36. **Terms changed to match the deck:**
+    - "פוקוסים" and "תחומי מיקוד" became "מיקודים".
+    - "תמונת ההצלחה" became "תמונת הניצחון".
+    - The focus task is now titled "התכנית המנהיגותית שלי". Slide 44 shows it is the same worksheet: focus, what success looks like, guiding value, first step, what I stop doing.
+    - The insight task is now "תובנה אחת".
+    - The values task description now says "ערכי הליבה".
+    - The checklist is titled "משימת יישום עד המפגש הבא".
+    - Session 1's subtitle is "תפיסת תפקיד ניהולית".
+    - Hebrew subtitles were added for sessions 2–5.
+    - "תוכנית" is now spelled "תכנית", as in the deck.
+37. **"ממונה" instead of "המנהל/ת" for the participant's own boss.** The deck consistently says "ממונה". Since the participants are managers themselves, "למנהל/ת" was ambiguous. The task tag now reads "לממונה" and the note reads "להצגה לממונה".
+38. **Values are now in Hebrew, and there are 30 of them.** The app used to offer 20 English values. The deck's printed value cards hold 30 Hebrew values: the same 20 plus אמפתיה, לקיחת בעלות, למידה, יעילות, שירותיות, שותפות, איזון, פשטות, נאמנות and חדשנות. The chips now list all 30 in card order, so any card a participant picks in the room is available on the phone. Participants can still type a value in English. *Please confirm.* If the program wants English values, this is a content-only change in `program.json`.
+39. **One guiding value or several per focus?** The deck's plan has a single column, "הערך שמוביל אותי". The app lets a participant tag a focus with one or more of their 3 values. To keep behaviour unchanged, the label reads in the plural: "הערכים שמובילים אותי". *Decision needed:* keep multi-select, or limit it to one value to match the worksheet.
+40. **Gender-inclusive forms kept.** The deck writes in the masculine ("המנהל שאני בוחר להיות"). The app keeps its inclusive forms ("המנהל/ת", "בוחר/ת", "לוקח/ת"), per the voice rule in DESIGN.md.
+41. **English captions unchanged.** "The manager I choose to be, a year from now" and the English session names follow the deck's English program name and were not changed.
 
