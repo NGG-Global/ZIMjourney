@@ -11,11 +11,22 @@ const store = createStore('zim-journey', 'journal')
 
 export type FocusItem = { focus: string; success: string; values: string[]; step: string; stop: string }
 
+/** One person on the team map. `levers` holds only the levers already answered. */
+export type TeamMember = {
+  id: string
+  name: string
+  profiles: string[]
+  levers: Record<string, 'has' | 'missing'>
+  action: string
+  first: boolean
+}
+
 export type TaskData =
   | { type: 'photo'; photoKey?: string; caption: string }
   | { type: 'values'; values: [string, string, string] }
   | { type: 'text'; text: string }
   | { type: 'focus'; items: FocusItem[] }
+  | { type: 'team'; members: TeamMember[] }
 
 export type SessionData = {
   tasks: Record<string, TaskData>

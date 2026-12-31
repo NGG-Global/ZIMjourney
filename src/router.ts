@@ -3,6 +3,7 @@
  * and the browser Back button walks through screens.
  *
  *   #/welcome · #/journey · #/session/1 · #/session/1/values · #/pass · #/pass/1
+ *   #/session/2/team/plan · a view inside a task that has several (the team map)
  *
  * Screen changes run inside a View Transition where supported; the direction
  * (forward / back) is exposed on <html data-nav> so CSS can slide the right way.
@@ -15,7 +16,7 @@ export type Route =
   | { name: 'welcome' }
   | { name: 'journey' }
   | { name: 'session'; n: number }
-  | { name: 'task'; n: number; taskId: string }
+  | { name: 'task'; n: number; taskId: string; view?: string }
   | { name: 'pass'; n?: number }
   | { name: 'notFound'; path: string }
 
@@ -23,7 +24,8 @@ export const paths = {
   welcome: () => '#/welcome',
   journey: () => '#/journey',
   session: (n: number) => `#/session/${n}`,
-  task: (n: number, taskId: string) => `#/session/${n}/${encodeURIComponent(taskId)}`,
+  task: (n: number, taskId: string, view?: string) =>
+    `#/session/${n}/${encodeURIComponent(taskId)}${view ? `/${encodeURIComponent(view)}` : ''}`,
   pass: (n?: number) => (n === undefined ? '#/pass' : `#/pass/${n}`),
 }
 
@@ -32,7 +34,7 @@ const toInt = (s: string | undefined) => (s && /^\d+$/.test(s) ? Number(s) : NaN
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#/, '') || '/'
   const parts = path.split('/').filter(Boolean)
-  const [head, a, b] = parts
+  const [head, a, b, c] = parts
 
   if (parts.length === 0) return { name: 'journey' }
   if (head === 'welcome' && parts.length === 1) return { name: 'welcome' }
@@ -41,6 +43,7 @@ export function parseHash(hash: string): Route {
     const n = toInt(a)
     if (!Number.isNaN(n) && parts.length === 2) return { name: 'session', n }
     if (!Number.isNaN(n) && parts.length === 3 && b) return { name: 'task', n, taskId: decodeURIComponent(b) }
+    if (!Number.isNaN(n) && parts.length === 4 && b && c) return { name: 'task', n, taskId: decodeURIComponent(b), view: decodeURIComponent(c) }
   }
   if (head === 'pass') {
     if (parts.length === 1) return { name: 'pass' }

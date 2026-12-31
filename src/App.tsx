@@ -42,7 +42,12 @@ function resolve(route: Route, hash: string, hasJournal: boolean, onboarding: bo
       const s = getSession(route.n!)
       if (!s) return { redirect: paths.journey() }
       if (!isSessionOpen(s)) return { redirect: paths.journey(), message: t.sessionLocked }
-      if (route.name === 'task' && !s.tasks.some((x) => x.id === route.taskId)) return { redirect: paths.session(s.n) }
+      if (route.name === 'task') {
+        const task = s.tasks.find((x) => x.id === route.taskId)
+        if (!task) return { redirect: paths.session(s.n) }
+        // Only the team map has inner views.
+        if (route.view && task.type !== 'team') return { redirect: paths.task(s.n, task.id) }
+      }
       return {}
     }
     default:
@@ -77,7 +82,7 @@ function Screens() {
   else if (!journal || route.name === 'welcome') screen = <WelcomeScreen />
   else if (route.name === 'journey') screen = <JourneyScreen />
   else if (route.name === 'session') screen = <SessionScreen n={route.n} />
-  else if (route.name === 'task') screen = <TaskScreen n={route.n} taskId={route.taskId} />
+  else if (route.name === 'task') screen = <TaskScreen n={route.n} taskId={route.taskId} view={route.view} />
   else if (route.name === 'pass') screen = <PassScreen n={route.n} />
   else screen = null
 

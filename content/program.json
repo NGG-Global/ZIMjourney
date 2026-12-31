@@ -99,7 +99,109 @@
         "לכתוב ביומן המסע: מה קרה, ומה למדתי?"
       ]
     },
-    { "n": 2, "en": "Rallying the Crew", "he": "מגייסים את הצוות", "subtitleHe": "הובלה ורתימת עובדים", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
+    {
+      "n": 2,
+      "en": "Rallying the Crew",
+      "he": "מגייסים את הצוות",
+      "subtitleHe": "הובלה ורתימת עובדים",
+      "_statusNote": "Content pending approval from the program lead. Change status to \"open\" (or add opensAt) to release session 2.",
+      "status": "locked",
+      "tasks": [
+        {
+          "id": "team",
+          "type": "team",
+          "titleHe": "מפת הצוות שלי",
+          "screenNoteHe": "25 דק׳",
+          "descHe": "מי בצוות, מה חסר לכל אחד, ומה הוא צריך ממני",
+          "introHe": "הקישו על כל אחד כדי לסווג, לבחון ולהחליט מה הוא צריך מכם.",
+          "box": "red",
+          "maxMembers": 8,
+          "firstPicks": 3,
+          "multiProfile": true,
+          "profiles": [
+            {
+              "id": "veteran",
+              "labelHe": "ותיק/ה",
+              "icon": "person",
+              "tone": "blue",
+              "needsHe": [
+                "כבוד לניסיון",
+                "הכרה במעמד",
+                "יציבות",
+                "תרומה לדור הבא"
+              ]
+            },
+            {
+              "id": "new",
+              "labelHe": "חדש/ה",
+              "icon": "cap",
+              "tone": "cyan",
+              "needsHe": [
+                "למידה מהירה",
+                "ליווי צמוד",
+                "משוב תכוף",
+                "מסלול צמיחה גלוי"
+              ]
+            },
+            {
+              "id": "key-talent",
+              "labelHe": "כישרון מפתח בסיכון",
+              "icon": "star",
+              "tone": "orange",
+              "needsHe": [
+                "משמעות",
+                "השפעה",
+                "להיות נראים"
+              ]
+            },
+            {
+              "id": "burnt-out",
+              "labelHe": "שחוק/ה",
+              "icon": "battery",
+              "tone": "grey",
+              "needsHe": [
+                "הכרה",
+                "תעדוף",
+                "הקלה זמנית",
+                "שיחה אישית"
+              ]
+            }
+          ],
+          "levers": [
+            {
+              "id": "autonomy",
+              "labelHe": "אוטונומיה"
+            },
+            {
+              "id": "mastery",
+              "labelHe": "מומחיות"
+            },
+            {
+              "id": "meaning",
+              "labelHe": "משמעות"
+            }
+          ],
+          "copy": {
+            "emptyIntroHe": "אתם במרכז. הוסיפו סביבכם את אנשי הצוות.",
+            "addTitleHe": "מי בצוות שלי?",
+            "addHintHe": "בצוות גדול, התמקדו ב־6 עד 8 עובדים.",
+            "nameLabelHe": "שם פרטי או ראשי תיבות",
+            "privacyHe": "בלי שמות מלאים ובלי פרטים רגישים. המפה נשארת אצלכם, רק בטלפון הזה.",
+            "profileQuestionHe": "איזה פרופיל מתאים?",
+            "leversQuestionHe": "מה יש, ומה חסר?",
+            "actionLabelHe": "מה הוא צריך ממני?",
+            "actionPlaceholderHe": "פעולה אחת, קונקרטית",
+            "needsHintHe": "מה בדרך כלל מניע במצב הזה? הקישו כדי להוסיף",
+            "planTitleHe": "תכנית העבודה שלי",
+            "planIntroHe": "בחרו שלושה עובדים להתחיל איתם.",
+            "insightLabelHe": "מה שחסר ביותר בצוות שלי",
+            "firstLabelHe": "מתחילים עם"
+          }
+        }
+      ],
+      "groupActivities": [],
+      "checklist": []
+    },
     { "n": 3, "en": "Weathering the Storm", "he": "צולחים את הסערה", "subtitleHe": "בניית חוסן אישי וצוותי", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
     { "n": 4, "en": "Changing Tack", "he": "משנים כיוון", "subtitleHe": "הובלת שינוי", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] },
     { "n": 5, "en": "Widening the Horizon", "he": "מרחיבים את האופק", "subtitleHe": "מרחיבים השפעה ניהולית", "status": "locked", "tasks": [], "groupActivities": [], "checklist": [] }

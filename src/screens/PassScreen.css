@@ -185,6 +185,21 @@
   flex-direction: column;
   gap: 12px;
 }
+.pass__profile {
+  font-weight: 400;
+}
+.pass-screen__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.pass-screen__option-note {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink-muted);
+}
 .pass-screen__note {
   font-size: 14px;
   line-height: 20px;

@@ -7,6 +7,7 @@ import { useToast } from '../components/Toast'
 import { currentSession, findTask, getSession, program } from '../content/program'
 import { deliverPng, renderNodeToPng, type SaveOutcome } from '../export/saveImage'
 import { paths } from '../router'
+import { teamInsight, profileNames } from '../storage/team'
 import { usePhotoUrl, useJournal } from '../storage/JournalProvider'
 import { t } from '../strings.he'
 import './PassScreen.css'
@@ -22,10 +23,13 @@ export function PassScreen({ n }: { n?: number }) {
   const frameRef = useRef<HTMLDivElement>(null)
   const pending = useRef<Blob | null>(null)
   const [busy, setBusy] = useState(false)
+  // Off on every visit: names next to labels such as "שחוק/ה" should not reach the gallery by accident.
+  const [showProfiles, setShowProfiles] = useState(false)
 
   const photoTask = session && findTask(session, 'photo')
   const valuesTask = session && findTask(session, 'values')
   const focusTask = session && findTask(session, 'focus')
+  const teamTask = session && findTask(session, 'team')
   const textTasks = session ? session.tasks.filter((x) => x.type === 'text') : []
 
   const photo = photoTask ? getTask(session.n, photoTask.id, 'photo') : undefined
@@ -36,6 +40,9 @@ export function PassScreen({ n }: { n?: number }) {
   const reason = photo?.caption.trim() ?? ''
   const values = valuesTask ? (getTask(session.n, valuesTask.id, 'values')?.values ?? []).map((v) => v.trim()).filter(Boolean) : []
   const focusItems = focusTask ? Array.from({ length: focusTask.count }, (_, i) => getTask(session.n, focusTask.id, 'focus')?.items[i]) : []
+  const members = teamTask ? (getTask(session.n, teamTask.id, 'team')?.members ?? []) : []
+  const firsts = members.filter((m) => m.first)
+  const insight = teamTask ? teamInsight(teamTask, members) : ''
   const name = journal?.name.trim() || t.displayNameFallback
   const filename = t.passFileName(session.n)
 
@@ -134,6 +141,12 @@ export function PassScreen({ n }: { n?: number }) {
                 </div>
               </div>
             )}
+            {teamTask && (
+              <div>
+                <p className="pass__label">{teamTask.copy.insightLabelHe}</p>
+                <p className={insight ? 'pass__insight' : 'pass__empty'}>{insight || t.teamNotExamined}</p>
+              </div>
+            )}
           </div>
 
           <div className="pass__tear" aria-hidden="true">
@@ -182,12 +195,51 @@ export function PassScreen({ n }: { n?: number }) {
                 </ol>
               </div>
             )}
+            {teamTask && (
+              <div>
+                <p className="pass__label">{teamTask.copy.firstLabelHe}</p>
+                {firsts.length === 0 && <p className="pass__empty">{t.passNoPicks}</p>}
+                <ol className="pass__focuses">
+                  {firsts.map((m, i) => (
+                    <li key={m.id} className="pass__focus">
+                      <span className="pass__focus-n">{i + 1}</span>
+                      <div>
+                        <p className="pass__focus-text">
+                          <bdi>{m.name}</bdi>
+                          {showProfiles && <span className="pass__profile"> · {profileNames(teamTask, m) || t.teamNoProfile}</span>}
+                        </p>
+                        <p className="pass__focus-step" dir="auto">
+                          {m.action.trim() || t.passNotFilled}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
           <ValuesStrip className="pass__strip" />
         </article>
       </div>
 
       <div className="pass-screen__actions">
+        {teamTask && firsts.length > 0 && (
+          <label className="pass-screen__option">
+            <input
+              type="checkbox"
+              className="ck"
+              checked={showProfiles}
+              onChange={(e) => {
+                setShowProfiles(e.target.checked)
+                pending.current = null // a PNG prepared before the change must not be saved
+              }}
+            />
+            <span>
+              {t.passShowProfiles}
+              <span className="pass-screen__option-note">{t.passShowProfilesNote}</span>
+            </span>
+          </label>
+        )}
         <button type="button" className="btn btn--primary" onClick={onSave} disabled={busy} aria-busy={busy || undefined}>
           {busy ? <span className="spinner" aria-hidden="true" /> : <DownloadIcon size={20} />}
           {busy ? t.passSaving : t.passSave}
