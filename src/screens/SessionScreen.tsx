@@ -4,7 +4,7 @@ import graphIcon from '../art/zim/graph-120x120.svg'
 import { BackButton } from '../components/BackButton'
 import { ProgressBar } from '../components/ProgressBar'
 import { TaskBadge } from '../components/TaskBadge'
-import { boxColors, getSession, isPlaceholderUrl, program } from '../content/program'
+import { boxColors, currentSession, getSession, isPlaceholderUrl, program } from '../content/program'
 import { navigate, paths } from '../router'
 import { isTaskDone, sessionProgress } from '../storage/completion'
 import { useJournal } from '../storage/JournalProvider'
@@ -18,6 +18,9 @@ export function SessionScreen({ n }: { n: number }) {
   const mode = program.program.focusMode
   const data = journal?.sessions[n]
   const progress = sessionProgress(session, data, mode)
+  const current = currentSession()
+  // Once a later session opens, My journey links to that session's pass, so this one needs its own link.
+  const isPast = !!current && n < current.n
 
   return (
     <main className="screen session">
@@ -76,6 +79,12 @@ export function SessionScreen({ n }: { n: number }) {
               <ChevronForward size={18} strokeWidth={2} />
             </button>
           </div>
+        )}
+
+        {isPast && !progress.complete && (
+          <button type="button" className="btn btn--secondary" onClick={() => navigate(paths.pass(n))}>
+            {t.sessionPassCta}
+          </button>
         )}
 
         {session.groupActivities.length > 0 && (

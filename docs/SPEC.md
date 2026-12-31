@@ -126,5 +126,9 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 - A done session stays open for editing. Its link reads "להשלמת המשימות" while tasks are missing, otherwise "לצפייה ועריכה".
 
 ## New versions
-- A new version downloads in the background. The app then reloads by itself, on My journey only, after about 1.5 quiet seconds and never with a dialog open. On any other screen it waits until the participant returns there.
-- It also looks for a new version whenever the app comes back to the foreground.
+- Opening the journal always loads the newest version from the network. Offline, or after 3 seconds without an answer, it opens the saved copy.
+- A journal that is already open reloads by itself, on My journey only, after about 1.5 quiet seconds and never with a dialog open. It also looks for a new version when it returns to the foreground.
+- Versions from before 31 Dec 2026 cannot do this, so the new service worker moves them to the new version as soon as it is installed, a few seconds after they are opened.
+
+## Pass of a past session
+- "כרטיס המסע שלי" on My journey opens the current session's pass. The hub of every past session links to its own pass, also when tasks are missing.

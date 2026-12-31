@@ -30,6 +30,7 @@ export const t = {
   ctaDone: 'הושלם · לצפייה',
   ctaView: 'לצפייה ועריכה',
   ctaFinishTasks: 'להשלמת המשימות',
+  sessionPassCta: 'כרטיס המסע של המפגש',
   sessionPast: 'הושלם',
   sessionActive: 'פעיל',
   lockedLabel: 'נעול',
