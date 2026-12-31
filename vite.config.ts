@@ -45,8 +45,8 @@ export default defineConfig({
     validateProgram(),
     react(),
     VitePWA({
-      // Updates install in the background. The open page moves to them on My journey
-      // only (src/pwa/update.ts), never under the participant's fingers.
+      // Opening the app always shows the newest version (public/sw-latest.js). A page that
+      // is already open moves to it on My journey only (src/pwa/update.ts).
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
       scope: './',
@@ -73,6 +73,9 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2,png,svg,webmanifest}'],
+        globIgnores: ['**/node_modules/**/*', 'sw-latest.js'],
+        importScripts: ['./sw-latest.js'],
+        skipWaiting: true,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
       },

@@ -266,4 +266,8 @@ test('route: earlier sessions are marked done and stay editable, the latest open
   await page.screenshot({ path: 'test-results/screens/02b-journey-status.png', fullPage: true })
   await cards.first().click()
   await expect(page).toHaveURL(/#\/session\/1$/)
+  // Everything from session 1 is still there: its tasks and its own pass.
+  await expect(page.locator('.task-row')).toHaveCount(program.sessions[0].tasks.length)
+  await page.getByRole('button', { name: 'כרטיס המסע של המפגש' }).click()
+  await expect(page).toHaveURL(/#\/pass\/1$/)
 })

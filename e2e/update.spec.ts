@@ -38,12 +38,11 @@ async function openOldVersion(page: Page) {
 }
 
 test.describe('update', () => {
-  test('a new version replaces the old one on My journey by itself, once', async ({ page }) => {
+  test('the first opening after a deploy already shows the new version, without extra reloads', async ({ page }) => {
     const old = await openOldVersion(page)
     dir = 'dist-short'
-    await page.reload() // the next launch: still the old version at first
-    expect(await version(page)).toBe(old)
-    await expect.poll(() => version(page).catch(() => old), { timeout: 15_000 }).not.toBe(old)
+    await page.reload() // the next launch
+    expect(await version(page)).not.toBe(old)
     let loads = 0
     page.on('load', () => loads++)
     await page.waitForTimeout(4000)
@@ -59,7 +58,6 @@ test.describe('update', () => {
     await page.evaluate(async () => {
       await (await navigator.serviceWorker.ready).update()
     })
-    await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration())?.waiting)).toBe(true)
     await page.waitForTimeout(3500)
     expect(await version(page)).toBe(old)
     await expect(page.getByLabel('היום הבנתי ש...')).toHaveValue('משפט שנכתב בזמן עדכון')
@@ -70,5 +68,23 @@ test.describe('update', () => {
     await expect.poll(() => version(page).catch(() => old), { timeout: 15_000 }).not.toBe(old)
     const j = (await readStore(page, 'journal:v1')) as { sessions: Record<string, { tasks: Record<string, { text: string }> }> }
     expect(j.sessions['1'].tasks.insight.text).toBe('משפט שנכתב בזמן עדכון!')
+  })
+
+  test('a page left open on My journey moves to the new version by itself', async ({ page }) => {
+    const old = await openOldVersion(page)
+    dir = 'dist-short'
+    await page.evaluate(async () => {
+      await (await navigator.serviceWorker.ready).update()
+    })
+    await expect.poll(() => version(page).catch(() => old), { timeout: 15_000 }).not.toBe(old)
+    await expect(page.getByText('שלום, דנה')).toBeVisible()
+  })
+
+  test('still opens offline', async ({ page, context }) => {
+    const v = await openOldVersion(page)
+    await context.setOffline(true)
+    await page.reload()
+    await expect(page.getByText('שלום, דנה')).toBeVisible()
+    expect(await version(page)).toBe(v)
   })
 })

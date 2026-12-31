@@ -104,5 +104,5 @@ Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing 
 49. **Three people to start with** (`firstPicks`), and one action field per person.
 50. **Profile colours** follow the deck and need ZIM marketing's approval, or `tone: "soft"` (see DESIGN.md).
 51. **Still missing for session 2:** its date, a between-sessions checklist, any further personal tasks, and links to group activities. Those sections stay hidden while empty.
-52. **Earlier passes, now that session 2 is open.** "כרטיס המסע שלי" on My journey always opens the latest open session. Session 1's pass is then reachable only from the session 1 hub, and only if all its tasks are done. *Recommendation:* add a pass link to every open session's hub. Not changed here, since it affects session 1.
+52. **Earlier passes.** *Resolved:* the hub of every past session links to its own pass.
 53. **Delete-all wording** is now general ("כל מה שכתבתם ביומן"), so it stays true as sessions add new kinds of data.
