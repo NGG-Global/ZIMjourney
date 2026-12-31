@@ -6,11 +6,11 @@ import { onboard, pickValues, readStore, SAMPLE, settle } from './helpers'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
-test('route: 5 ports from config, only session 1 open, locked deep link redirects', async ({ page }) => {
+test('route: 5 ports from config, open sessions as configured, locked deep link redirects', async ({ page }) => {
   await onboard(page)
   const stops = page.locator('.route__stop')
   await expect(stops).toHaveCount(program.sessions.length)
-  await expect(page.locator('.route__card')).toHaveCount(1)
+  await expect(page.locator('.route__card')).toHaveCount(program.sessions.filter((s) => s.status === 'open').length)
   for (const s of program.sessions) await expect(page.locator('.route')).toContainText(s.he)
   await page.goto('./#/session/3')
   await expect(page).toHaveURL(/#\/journey$/)

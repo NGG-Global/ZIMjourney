@@ -119,4 +119,4 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 - **Done when** everyone on the map is fully mapped and `firstPicks` people (or everyone, in a smaller team) are chosen.
 - **Pass:** the chosen people and their actions. Profiles are left out of the image unless the participant switches them on; the switch is off on every visit.
 - **Data:** `{ type: 'team', members: [...] }` under the session's tasks. Additive, so the journal stays at version 1 and earlier sessions' data is untouched.
-- **Release:** session 2 stays `locked` in `program.json` until its content is approved. To see it before that: `npm run preview:session2`.
+- **Release:** session 2 was opened on 31 Dec 2026 (`status: "open"`). To preview a session that is still locked, build with `VITE_OPEN_SESSIONS_OVERRIDE=<n>`.

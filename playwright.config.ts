@@ -4,7 +4,7 @@ import { defineConfig } from '@playwright/test'
  * Three production builds are served: the real one (focusMode from program.json,
  * "full"), a test-only build with VITE_FOCUS_MODE_OVERRIDE=short, so both focus
  * modes are covered without editing content, and one with session 2 opened
- * (VITE_OPEN_SESSIONS_OVERRIDE=2) while program.json still keeps it locked.
+ * (VITE_OPEN_SESSIONS_OVERRIDE=2) whatever program.json says.
  */
 export default defineConfig({
   testDir: 'e2e',

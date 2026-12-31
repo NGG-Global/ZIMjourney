@@ -171,7 +171,7 @@ Source: the session 1 deck, v18. Only participant-facing terms were taken from i
 - [x] `team` task type: schema, storage, completion rules
 - [x] Map, person and work plan views with their own addresses
 - [x] Journey pass: chosen people and actions, profiles off by default
-- [x] Session 2 content in `program.json`, kept locked
+- [x] Session 2 content in `program.json`, opened 31 Dec 2026
 - [x] Tests on a build with session 2 opened (320–480px)
-- [ ] Content approval, then open the session
+- [ ] Final content approval
 - [ ] Check on a physical iPhone and Android phone

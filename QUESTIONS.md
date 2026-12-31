@@ -98,11 +98,11 @@ Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing 
 
 ## I. Session 2: team map (31 Dec 2026)
 
-46. **Session 2 is built but still locked.** *Decision needed before release:* the content below, then set `status` to `"open"` (or add `opensAt`) in `program.json`.
+46. **Session 2 is open** (decided 31 Dec 2026), ahead of final content approval. The points below can still change in `program.json`. Keep the ids of profiles and levers as they are: saved answers refer to them.
 47. **Three levers** (אוטונומיה, מומחיות, משמעות). Another one, such as הכרה, is one line under `levers`; the ring redraws itself.
 48. **More than one profile per person** is allowed. `multiProfile: false` limits it to one.
 49. **Three people to start with** (`firstPicks`), and one action field per person.
 50. **Profile colours** follow the deck and need ZIM marketing's approval, or `tone: "soft"` (see DESIGN.md).
 51. **Still missing for session 2:** its date, a between-sessions checklist, any further personal tasks, and links to group activities. Those sections stay hidden while empty.
-52. **Earlier passes once session 2 opens.** "כרטיס המסע שלי" on My journey always opens the latest open session. Session 1's pass is then reachable only from the session 1 hub, and only if all its tasks are done. *Recommendation:* add a pass link to every open session's hub. Not changed here, since it affects session 1.
+52. **Earlier passes, now that session 2 is open.** "כרטיס המסע שלי" on My journey always opens the latest open session. Session 1's pass is then reachable only from the session 1 hub, and only if all its tasks are done. *Recommendation:* add a pass link to every open session's hub. Not changed here, since it affects session 1.
 53. **Delete-all wording** is now general ("כל מה שכתבתם ביומן"), so it stays true as sessions add new kinds of data.

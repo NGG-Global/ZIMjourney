@@ -104,8 +104,7 @@
       "en": "Rallying the Crew",
       "he": "מגייסים את הצוות",
       "subtitleHe": "הובלה ורתימת עובדים",
-      "_statusNote": "Content pending approval from the program lead. Change status to \"open\" (or add opensAt) to release session 2.",
-      "status": "locked",
+      "status": "open",
       "tasks": [
         {
           "id": "team",
