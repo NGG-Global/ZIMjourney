@@ -45,8 +45,8 @@ export default defineConfig({
     validateProgram(),
     react(),
     VitePWA({
-      // Updates install in the background and apply on the next launch, so an
-      // open journal never reloads under the participant's fingers.
+      // Updates install in the background. The open page moves to them on My journey
+      // only (src/pwa/update.ts), never under the participant's fingers.
       registerType: 'autoUpdate',
       injectRegister: 'script-defer',
       scope: './',

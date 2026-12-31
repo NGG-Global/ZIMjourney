@@ -124,3 +124,7 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 ## Session status on the route
 - **Active** ("פעיל"): the latest open session. **Done** ("הושלם"): every open session before it, because the meeting has taken place. This follows `program.json` and does not depend on what the participant filled in.
 - A done session stays open for editing. Its link reads "להשלמת המשימות" while tasks are missing, otherwise "לצפייה ועריכה".
+
+## New versions
+- A new version downloads in the background. The app then reloads by itself, on My journey only, after about 1.5 quiet seconds and never with a dialog open. On any other screen it waits until the participant returns there.
+- It also looks for a new version whenever the app comes back to the foreground.

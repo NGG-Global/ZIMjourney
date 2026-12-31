@@ -4,6 +4,7 @@ import { ShipGlyph } from '../art/ShipGlyph'
 import { ProgressBar } from '../components/ProgressBar'
 import { currentSession, isSessionOpen, program } from '../content/program'
 import { useFirstTime } from '../motion/motion'
+import { useReloadWhenUpdated } from '../pwa/update'
 import { navigate, paths } from '../router'
 import { sessionProgress } from '../storage/completion'
 import { useJournal } from '../storage/JournalProvider'
@@ -16,6 +17,7 @@ export function JourneyScreen() {
   const { journal } = useJournal()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const intro = useFirstTime('journey-route')
+  useReloadWhenUpdated()
   const mode = program.program.focusMode
   const current = currentSession()
   const name = journal?.name.trim() || t.displayNameFallback
