@@ -250,3 +250,20 @@ test('masthead: ship and program name on every screen after Welcome, kept across
   await page.goto('./#/pass/1')
   await expect(page.locator('.masthead')).toContainText(program.program.name)
 })
+
+test('route: earlier sessions are marked done and stay editable, the latest open one is active', async ({ page }) => {
+  await onboard(page)
+  const open = program.sessions.filter((s) => s.status === 'open')
+  const cards = page.locator('.route__card')
+  for (let i = 0; i < open.length - 1; i++) {
+    await expect(cards.nth(i).locator('.tag')).toHaveText('הושלם')
+    await expect(cards.nth(i)).toContainText('להשלמת המשימות')
+  }
+  await expect(cards.last().locator('.tag')).toHaveText('פעיל')
+  await expect(page.locator('.tag', { hasText: 'פעיל' })).toHaveCount(1)
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForTimeout(1500)
+  await page.screenshot({ path: 'test-results/screens/02b-journey-status.png', fullPage: true })
+  await cards.first().click()
+  await expect(page).toHaveURL(/#\/session\/1$/)
+})

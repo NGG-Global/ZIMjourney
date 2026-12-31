@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { ChevronForward, GearIcon, TicketIcon } from '../art/icons'
+import { CheckIcon, ChevronForward, GearIcon, TicketIcon } from '../art/icons'
 import { ShipGlyph } from '../art/ShipGlyph'
 import { ProgressBar } from '../components/ProgressBar'
 import { currentSession, isSessionOpen, program } from '../content/program'
@@ -59,27 +59,48 @@ export function JourneyScreen() {
             const open = isSessionOpen(s)
             const isCurrent = current?.n === s.n
             const prog = sessionProgress(s, journal?.sessions[s.n], mode)
-            const cta = prog.done === 0 ? t.ctaStart : prog.complete ? t.ctaDone : t.ctaContinue
+            // An earlier session has taken place once a later one opens, whatever the participant filled in.
+            const isPast = open && !!current && s.n < current.n
+            const cta = isPast
+              ? prog.complete
+                ? t.ctaView
+                : t.ctaFinishTasks
+              : prog.done === 0
+                ? t.ctaStart
+                : prog.complete
+                  ? t.ctaDone
+                  : t.ctaContinue
             const last = i === sessions.length - 1
             const style = { '--i': i } as CSSProperties
             return (
               <li key={s.n} className="route__stop" style={style}>
                 <div className="route__rail" aria-hidden="true">
                   <span className={`route__port ${isCurrent ? 'route__port--current' : open ? 'route__port--open' : ''}`}>
-                    {isCurrent ? <ShipGlyph /> : <span className="route__port-n">{s.n}</span>}
+                    {isCurrent ? (
+                      <ShipGlyph />
+                    ) : isPast ? (
+                      <CheckIcon size={20} />
+                    ) : (
+                      <span className="route__port-n">{s.n}</span>
+                    )}
                   </span>
                   {!last && (
-                    <span className="route__line">
+                    <span className={`route__line ${isPast ? 'route__line--past' : ''}`}>
                       <span className="route__line-ink" />
                     </span>
                   )}
                 </div>
                 <div className="route__content">
                   {open ? (
-                    <button type="button" className="route__card tap" onClick={() => navigate(paths.session(s.n))}>
+                    <button type="button" className={`route__card tap ${isPast ? 'route__card--past' : ''} ${isCurrent ? 'route__card--current' : ''}`} onClick={() => navigate(paths.session(s.n))}>
                       <span className="rule" aria-hidden="true" />
-                      <span className="route__card-en eyebrow--en" dir="ltr">
-                        {t.sessionLabelEn(s.n, s.en)}
+                      <span className="route__card-top">
+                        <span className="route__card-en eyebrow--en" dir="ltr">
+                          {t.sessionLabelEn(s.n, s.en)}
+                        </span>
+                        {(isPast || isCurrent) && (
+                          <span className={`tag ${isCurrent ? 'tag--cyan' : ''}`}>{isPast ? t.sessionPast : t.sessionActive}</span>
+                        )}
                       </span>
                       <span className="route__card-he">{s.he}</span>
                       <span className="route__card-sub" dir="auto">
