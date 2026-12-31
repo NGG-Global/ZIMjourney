@@ -78,7 +78,48 @@ const focusTask = obj({
   }),
 })
 
-export const TaskSchema = z.discriminatedUnion('type', [photoTask, valuesTask, textTask, focusTask])
+const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, digits and dashes only')
+
+/** Team map: profiles, levers and limits are all config, so the program team can change them without code. */
+const teamTask = obj({
+  ...taskBase,
+  type: z.literal('team'),
+  maxMembers: z.number().int().min(1).max(8),
+  /** How many members the participant picks to start with. */
+  firstPicks: z.number().int().min(1).max(8),
+  /** Whether one member can have more than one profile. */
+  multiProfile: z.boolean(),
+  profiles: z
+    .array(
+      obj({
+        id: slug,
+        labelHe: text,
+        icon: z.enum(['person', 'cap', 'star', 'battery']),
+        tone: z.enum(['blue', 'cyan', 'orange', 'grey', 'soft']),
+        needsHe: z.array(text),
+      }),
+    )
+    .min(2),
+  levers: z.array(obj({ id: slug, labelHe: text })).min(2).max(5),
+  copy: obj({
+    emptyIntroHe: text,
+    addTitleHe: text,
+    addHintHe: text,
+    nameLabelHe: text,
+    privacyHe: text,
+    profileQuestionHe: text,
+    leversQuestionHe: text,
+    actionLabelHe: text,
+    actionPlaceholderHe: text,
+    needsHintHe: text,
+    planTitleHe: text,
+    planIntroHe: text,
+    insightLabelHe: text,
+    firstLabelHe: text,
+  }),
+})
+
+export const TaskSchema = z.discriminatedUnion('type', [photoTask, valuesTask, textTask, focusTask, teamTask])
 
 const groupActivity = obj({
   id: z.string().min(1),
@@ -129,6 +170,14 @@ const checkedProgram = programShape.superRefine((program, ctx) => {
     s.tasks.forEach((t, j) => {
       if (ids.has(t.id)) ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks', j, 'id'], message: `duplicate task id "${t.id}"` })
       ids.add(t.id)
+      if (t.type === 'team') {
+        for (const key of ['profiles', 'levers'] as const) {
+          const list = t[key].map((x) => x.id)
+          if (new Set(list).size !== list.length) {
+            ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks', j, key], message: 'ids must be unique' })
+          }
+        }
+      }
     })
     if (s.status === 'open' && s.tasks.length === 0) {
       ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks'], message: 'an open session needs at least one task' })
@@ -149,6 +198,7 @@ export type PhotoTask = Extract<Task, { type: 'photo' }>
 export type ValuesTask = Extract<Task, { type: 'values' }>
 export type TextTask = Extract<Task, { type: 'text' }>
 export type FocusTask = Extract<Task, { type: 'focus' }>
+export type TeamTask = Extract<Task, { type: 'team' }>
 export type GroupActivity = Session['groupActivities'][number]
 export type BoxColor = Task['box']
 export type FocusMode = Program['program']['focusMode']

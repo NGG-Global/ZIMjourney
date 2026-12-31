@@ -166,3 +166,12 @@ Source: the session 1 deck, v18. Only participant-facing terms were taken from i
 - [x] `program.json` name, page title and description, PWA name and description, README, CLAUDE.md, SPEC, DESIGN
 - [x] Masthead sea: wave copies now overlap by a period, which removes a hairline seam left of the ship
 - [x] Checked on Welcome, the masthead and the journey pass; 21 of 21 tests pass
+
+## Session 2: team map
+- [x] `team` task type: schema, storage, completion rules
+- [x] Map, person and work plan views with their own addresses
+- [x] Journey pass: chosen people and actions, profiles off by default
+- [x] Session 2 content in `program.json`, opened 31 Dec 2026
+- [x] Tests on a build with session 2 opened (320–480px)
+- [ ] Final content approval
+- [ ] Check on a physical iPhone and Android phone

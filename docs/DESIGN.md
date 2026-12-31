@@ -68,3 +68,7 @@ Radius: `0` for full-bleed bands, `4px` (`--radius-sm`) for buttons, fields, tag
 
 ## Voice
 Hebrew, warm and plain, addressing the participant directly in gender-inclusive forms ("המנהל/ת", "בוחר/ת"). Short, confident sentences. No exclamation marks in body copy.
+
+## Team map (session 2)
+- Ring arcs: cyan = has, blue 80% dashed = missing, soft icon blue = not examined. The pattern, not only the colour, carries the meaning.
+- Profile marks use the session deck's colours (ZIM Blue, cyan, orange, grey), always with an icon and a label. This mix is not one of the brand book's approved combinations. To stay inside Blue + Cyan + White, set every profile's `tone` to `"soft"` in `program.json`.

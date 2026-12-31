@@ -1,0 +1,394 @@
+/* ── Map ──────────────────────────────────────────── */
+.team {
+  padding-top: 8px;
+  gap: 16px;
+}
+/* Positions are percentages, so the map scales from 320px up; the circles keep their size. */
+.team-map {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 380px;
+  aspect-ratio: 350 / 344;
+  margin-inline: auto;
+}
+/* The narrowest phones: use the page margins, so 8 circles still fit without touching. */
+@media (max-width: 359px) {
+  .team-map {
+    inline-size: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+}
+.team-map__lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.team-map__lines circle {
+  fill: var(--icon-fill-soft);
+  stroke: var(--blue-40);
+  stroke-dasharray: 4 5;
+}
+.team-map__lines path {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.team-map__me,
+.team-map__ghost,
+.team-map__add,
+.team-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.team-map__me {
+  left: 50%;
+  top: 50.6%;
+  inline-size: 88px;
+  block-size: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue-100);
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+}
+.team-map__ghost {
+  inline-size: 56px;
+  block-size: 56px;
+  background: var(--white);
+  border: 1.5px dashed var(--line);
+}
+.team-map__add {
+  inline-size: 56px;
+  block-size: 56px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+.team-node {
+  inline-size: 80px;
+  block-size: 80px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.team-map__add:active {
+  transform: translate(-50%, -50%) scale(0.96); /* keeps the centring that .tap would drop */
+}
+.team-node__name {
+  position: absolute;
+  inset-inline: 12px;
+  inset-block-start: 29px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.team-node--done .team-node__name {
+  color: var(--white);
+}
+.team-node__badges {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -7px;
+  display: flex;
+  justify-content: center;
+}
+.team-node__badges .team-mark {
+  border: 2px solid var(--white);
+}
+
+/* ── Ring of levers ───────────────────────────────── */
+.team-ring {
+  flex: none;
+}
+.team-ring__ground {
+  fill: var(--white);
+}
+.team-ring__core {
+  fill: var(--white);
+  stroke: var(--blue-100);
+  stroke-width: 1.5;
+}
+.team-node--done .team-ring__core,
+.team-ring-box--done .team-ring__core {
+  fill: var(--blue-100);
+}
+.team-ring__arc {
+  fill: none;
+  stroke-width: 6;
+}
+.team-ring__arc--open {
+  stroke: var(--icon-fill);
+}
+.team-ring__arc--has {
+  stroke: var(--accent);
+}
+.team-ring__arc--missing {
+  stroke: var(--blue-80);
+  stroke-dasharray: 2 4;
+}
+.team-ring__n {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--blue-100);
+}
+.team-ring-box {
+  position: relative;
+  flex: none;
+}
+.team-ring-box__n {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.team-ring-box--done .team-ring-box__n {
+  color: var(--white);
+}
+
+/* ── Profile marks: colours from the session deck; icon and label carry the meaning ── */
+.team-mark {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--blue-100);
+}
+.team-mark--blue {
+  background: var(--blue-100);
+  color: var(--white);
+}
+.team-mark--cyan {
+  background: var(--cyan-100);
+}
+.team-mark--orange {
+  background: var(--orange-100);
+}
+.team-mark--grey {
+  background: #a9aaaa; /* derived: Grey 8400 C, lightened so the icon reads (6:1) */
+}
+.team-mark--soft {
+  background: var(--icon-fill);
+}
+
+/* ── Legend ───────────────────────────────────────── */
+.team-legend {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--icon-fill-soft);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 20px;
+}
+.team-legend__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.team-legend__title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.team-legend__profiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.team-legend__profiles li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Add sheet ────────────────────────────────────── */
+.team-add {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.team-add__title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+.team-add__row {
+  display: flex;
+  gap: 8px;
+}
+.team-add__row .fld {
+  flex: 1;
+  min-inline-size: 0;
+}
+.team-add__row .btn {
+  flex: none;
+  block-size: 48px;
+}
+
+/* ── One person ───────────────────────────────────── */
+.team-q {
+  display: block;
+  font-size: 19px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.team-member {
+  gap: 28px;
+}
+.team-profiles {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.team-profile {
+  min-height: 64px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: start;
+  font-weight: 700;
+  line-height: 20px;
+  background: var(--white);
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--blue-60);
+}
+.team-profile[aria-pressed='true'] {
+  background: var(--icon-fill-soft);
+  box-shadow: inset 0 0 0 2px var(--blue-100);
+}
+.team-lever {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--icon-fill);
+}
+.team-lever__label {
+  flex: 1;
+  font-weight: 700;
+}
+.team-lever__btn {
+  inline-size: 72px;
+  block-size: 44px;
+  padding: 0;
+  font-weight: 700;
+  background: var(--white);
+  border: 1px solid var(--blue-60);
+  border-radius: var(--radius-sm);
+}
+.team-lever__btn[aria-pressed='true'] {
+  background: var(--blue-100);
+  border-color: var(--blue-100);
+  color: var(--white);
+}
+.team-lever__btn--missing[aria-pressed='true'] {
+  background: var(--icon-fill);
+  border: 2px dashed var(--blue-100);
+  color: var(--blue-100);
+}
+.team-action .fld {
+  margin-top: 10px;
+}
+.team-needs__hint {
+  margin-block: 12px 8px;
+}
+.team-member__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.team-member__remove {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.team-remove__actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Work plan ────────────────────────────────────── */
+.team-plan {
+  gap: 12px;
+}
+.team-insight {
+  padding: 16px;
+  border-radius: var(--radius-md);
+}
+.team-insight__text {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+}
+.team-card {
+  padding: 16px;
+}
+.team-card--first {
+  border-color: var(--blue-100);
+  box-shadow: inset 0 0 0 1px var(--blue-100);
+}
+.team-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.team-card__pick {
+  flex: none;
+  min-inline-size: 112px;
+  block-size: 44px;
+  font-weight: 700;
+  background: var(--white);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-sm);
+}
+.team-card__pick[aria-pressed='true'] {
+  background: var(--blue-100);
+  color: var(--white);
+}
+.team-card__missing {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.team-card__action {
+  inline-size: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  background: var(--icon-fill-soft);
+  border: 0;
+  border-radius: var(--radius-sm);
+}

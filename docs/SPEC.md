@@ -110,3 +110,13 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 - Heat map URL: placeholder in config until the heat map app is deployed.
 - Content for sessions 2–5: TBD. Keep them locked.
 - English UI: not now, but keep all strings in content files.
+
+## Session 2: team map (task type `team`)
+- **Views, each with its own address:** the map (`#/session/2/team`), one person (`#/session/2/team/<id>`), the work plan (`#/session/2/team/plan`).
+- **Map:** the participant in the centre, up to `maxMembers` people around at an equal distance (position has no meaning). A ring around each name shows the levers: solid = has, dashed = missing, pale = not examined. A fully mapped person turns ZIM Blue.
+- **Person:** profile (one or several, `multiProfile`), has/missing for every lever, one action. Tapping a suggested need adds it to the action; a topic alone ("הכרה:") does not count as an action.
+- **Work plan:** what is missing most across the team, a card per person, and a choice of `firstPicks` people to start with.
+- **Done when** everyone on the map is fully mapped and `firstPicks` people (or everyone, in a smaller team) are chosen.
+- **Pass:** the chosen people and their actions. Profiles are left out of the image unless the participant switches them on; the switch is off on every visit.
+- **Data:** `{ type: 'team', members: [...] }` under the session's tasks. Additive, so the journal stays at version 1 and earlier sessions' data is untouched.
+- **Release:** session 2 was opened on 31 Dec 2026 (`status: "open"`). To preview a session that is still locked, build with `VITE_OPEN_SESSIONS_OVERRIDE=<n>`.

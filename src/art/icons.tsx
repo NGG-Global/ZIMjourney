@@ -130,3 +130,31 @@ export const AlertIcon = (p: IconProps) => (
     <path d="M12 16.5h.01" />
   </Icon>
 )
+
+export const PlusIcon = (p: IconProps) => (
+  <Icon strokeWidth={2} {...p}>
+    <path d="M12 5v14M5 12h14" />
+  </Icon>
+)
+
+/* ── Team map profiles ── */
+export const PersonIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 4a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7M5 20c0-4 3-6 7-6s7 2 7 6M12 14v4" />
+  </Icon>
+)
+export const CapIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 5L3 9.5l9 4.5 9-4.5zM7 12v4c1.5 1.6 8.5 1.6 10 0v-4M21 9.5V15" />
+  </Icon>
+)
+export const StarIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7 9.6 9z" />
+  </Icon>
+)
+export const BatteryLowIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M3 8h15v8H3zM21 11v2M6 10.5v3" />
+  </Icon>
+)

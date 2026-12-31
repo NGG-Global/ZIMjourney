@@ -95,3 +95,14 @@ Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing 
 43. **Not pinned while scrolling.** The masthead scrolls away with the page. Pinning it would keep about 160px of a phone screen covered at all times, and on task screens it would sit over the fields while the keyboard is open. It stays fixed between screens (it is not rebuilt, so the ship keeps sailing). *If the client wants it pinned, a slimmer pinned bar (logo and name only) is the better option.*
 44. **Welcome intro line covers the whole course.** *Client wording, 10 Dec 2026:* "חמישה מפגשים, מסע אחד, ויומן אחד לתעד בו את כל מה שחשוב לכם." The previous line listed session 1's outputs (תמונת הניצחון, ערכים, תובנות, מיקודים), which do not describe sessions 2–5. Program-level copy should stay session-neutral.
 45. **Program renamed to "ZIM Lead Beyond".** *Client decision, 10 Dec 2026.* The name comes from `program.json`, so it changed everywhere it is shown: the Welcome eyebrow, the masthead, the journey pass header, the page title and the installed-app name. It is written "ZIM Lead Beyond" (capitalised like the previous name); on screen it appears in capitals. The session 1 deck reference in §G keeps the deck's own title. *Confirm the capitalisation and whether the deck and other program materials will carry the new name too.*
+
+## I. Session 2: team map (31 Dec 2026)
+
+46. **Session 2 is open** (decided 31 Dec 2026), ahead of final content approval. The points below can still change in `program.json`. Keep the ids of profiles and levers as they are: saved answers refer to them.
+47. **Three levers** (אוטונומיה, מומחיות, משמעות). Another one, such as הכרה, is one line under `levers`; the ring redraws itself.
+48. **More than one profile per person** is allowed. `multiProfile: false` limits it to one.
+49. **Three people to start with** (`firstPicks`), and one action field per person.
+50. **Profile colours** follow the deck and need ZIM marketing's approval, or `tone: "soft"` (see DESIGN.md).
+51. **Still missing for session 2:** its date, a between-sessions checklist, any further personal tasks, and links to group activities. Those sections stay hidden while empty.
+52. **Earlier passes, now that session 2 is open.** "כרטיס המסע שלי" on My journey always opens the latest open session. Session 1's pass is then reachable only from the session 1 hub, and only if all its tasks are done. *Recommendation:* add a pass link to every open session's hub. Not changed here, since it affects session 1.
+53. **Delete-all wording** is now general ("כל מה שכתבתם ביומן"), so it stays true as sessions add new kinds of data.

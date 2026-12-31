@@ -12,10 +12,16 @@ const base = raw as unknown as Program
  * both modes; production builds never set it, so program.json decides.
  */
 const modeOverride = import.meta.env.VITE_FOCUS_MODE_OVERRIDE
-export const program: Program =
+const withMode: Program =
   modeOverride === 'short' || modeOverride === 'full'
     ? { ...base, program: { ...base.program, focusMode: modeOverride } }
     : base
+
+/** Preview and test builds can open sessions that are still locked in program.json (VITE_OPEN_SESSIONS_OVERRIDE=2). */
+const openOverride = (import.meta.env.VITE_OPEN_SESSIONS_OVERRIDE ?? '').split(',').filter(Boolean).map(Number)
+export const program: Program = openOverride.length
+  ? { ...withMode, sessions: withMode.sessions.map((s) => (openOverride.includes(s.n) ? { ...s, status: 'open' as const } : s)) }
+  : withMode
 
 /**
  * Container colours for the task-row rib. ZIM's boxes are red (dry) and white
