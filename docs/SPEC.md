@@ -120,3 +120,11 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 - **Pass:** the chosen people and their actions. Profiles are left out of the image unless the participant switches them on; the switch is off on every visit.
 - **Data:** `{ type: 'team', members: [...] }` under the session's tasks. Additive, so the journal stays at version 1 and earlier sessions' data is untouched.
 - **Release:** session 2 was opened on 31 Dec 2026 (`status: "open"`). To preview a session that is still locked, build with `VITE_OPEN_SESSIONS_OVERRIDE=<n>`.
+
+## Session status on the route
+- **Active** ("פעיל"): the latest open session. **Done** ("הושלם"): every open session before it, because the meeting has taken place. This follows `program.json` and does not depend on what the participant filled in.
+- A done session stays open for editing. Its link reads "להשלמת המשימות" while tasks are missing, otherwise "לצפייה ועריכה".
+
+## New versions
+- A new version downloads in the background. The app then reloads by itself, on My journey only, after about 1.5 quiet seconds and never with a dialog open. On any other screen it waits until the participant returns there.
+- It also looks for a new version whenever the app comes back to the foreground.

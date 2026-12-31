@@ -5,6 +5,7 @@ import './styles/tokens.css'
 import './styles/base.css'
 import './styles/ui.css'
 import './pwa/install'
+import './pwa/update'
 import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(
