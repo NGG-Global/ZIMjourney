@@ -113,12 +113,13 @@ Opening session 2 later = editing JSON and pushing. The GitHub Action redeploys.
 
 ## Session 2: team map (task type `team`)
 - **Views, each with its own address:** the map (`#/session/2/team`), one person (`#/session/2/team/<id>`), the work plan (`#/session/2/team/plan`).
-- **Map:** the participant in the centre, up to `maxMembers` people around at an equal distance (position has no meaning). A ring around each name shows the levers: solid = has, dashed = missing, pale = not examined. A fully mapped person turns ZIM Blue.
-- **Person:** profile (one or several, `multiProfile`), has/missing for every lever, one action. Tapping a suggested need adds it to the action; a topic alone ("הכרה:") does not count as an action.
-- **Work plan:** what is missing most across the team, a card per person, and a choice of `firstPicks` people to start with.
-- **Done when** everyone on the map is fully mapped and `firstPicks` people (or everyone, in a smaller team) are chosen.
+- **Map:** the participant in the centre, up to `maxMembers` people around at an equal distance (position has no meaning), each with a profile icon. A fully mapped person turns ZIM Blue. When everyone is mapped, the intro presents the finished map.
+- **Person:** profile (one or several, `multiProfile`); "כפתורי הנעה פוטנציאליים", the motivators of the chosen profiles plus an optional "אחר" with free text, each marked יש / חסר; `actionCount` free-text actions, of which one is enough; and ideas for inspiration, for reading only.
+- **Way back to the map:** every person's screen and the work plan have a "להצגת מפת הצוות" button. After the last person it is the main button.
+- **Work plan:** a card per person, a choice of `firstPicks` people to start with, and what is missing for most of the team when there is a clear pattern (at most two tied).
+- **Done when** everyone on the map has a profile, all its motivators marked and one action, and `firstPicks` people (or everyone, in a smaller team) are chosen.
 - **Pass:** the chosen people and their actions. Profiles are left out of the image unless the participant switches them on; the switch is off on every visit.
-- **Data:** `{ type: 'team', members: [...] }` under the session's tasks. Additive, so the journal stays at version 1 and earlier sessions' data is untouched.
+- **Data:** `{ type: 'team', members: [...] }` under the session's tasks. Maps saved before 1 Jan 2027 had one action, which becomes the first of the actions; their answers about the three earlier levers are no longer shown. Additive, so the journal stays at version 1 and earlier sessions' data is untouched.
 - **Release:** session 2 was opened on 31 Dec 2026 (`status: "open"`). To preview a session that is still locked, build with `VITE_OPEN_SESSIONS_OVERRIDE=<n>`.
 
 ## Session status on the route

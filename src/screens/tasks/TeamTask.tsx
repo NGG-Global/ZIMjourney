@@ -1,25 +1,37 @@
 import { useEffect, useState, type CSSProperties, type FormEvent } from 'react'
-import { BatteryLowIcon, CapIcon, PersonIcon, PlusIcon, StarIcon } from '../../art/icons'
+import {
+  BatteryLowIcon,
+  CapIcon,
+  ChatIcon,
+  HeartIcon,
+  KeyIcon,
+  MegaphoneIcon,
+  PeopleIcon,
+  PersonIcon,
+  PlusIcon,
+  StarIcon,
+  TrophyIcon,
+} from '../../art/icons'
 import { BackButton } from '../../components/BackButton'
 import { Dialog } from '../../components/Dialog'
 import { useToast } from '../../components/Toast'
 import { fieldDir } from '../../components/fieldDir'
 import type { Session, TeamTask as TeamTaskConfig } from '../../content/schema'
-import { goBack, navigate, paths } from '../../router'
-import { isMemberDone, memberSteps } from '../../storage/completion'
+import { navigate, paths, returnTo } from '../../router'
+import { isMemberDone, memberSteps, motivatorsFor } from '../../storage/completion'
 import type { TeamMember } from '../../storage/journal'
 import { useJournal } from '../../storage/JournalProvider'
-import { missingText, profileNames, teamInsight } from '../../storage/team'
+import { missingText, profileNames, teamInsight, writtenActions } from '../../storage/team'
 import { t } from '../../strings.he'
 import { TaskHeader } from './TaskHeader'
 import './TeamTask.css'
 
 type Profile = TeamTaskConfig['profiles'][number]
-type LeverState = 'has' | 'missing' | undefined
 
 const PLAN = 'plan'
 /** Names sit inside a 58px circle on the map. */
 const NAME_MAX = 8
+const ideaIcons = { trophy: TrophyIcon, megaphone: MegaphoneIcon, key: KeyIcon, people: PeopleIcon, heart: HeartIcon, chat: ChatIcon }
 const icons = { person: PersonIcon, cap: CapIcon, star: StarIcon, battery: BatteryLowIcon }
 
 const newId = () => `m-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`
@@ -65,7 +77,7 @@ function MapView({ session, index, task, members, save }: ViewProps) {
 
   return (
     <main className="screen">
-      <TaskHeader session={session} index={index} task={n ? task : { ...task, introHe: task.copy.emptyIntroHe }} />
+      <TaskHeader session={session} index={index} task={{ ...task, introHe: n === 0 ? task.copy.emptyIntroHe : nextOpen ? task.introHe : task.copy.doneIntroHe }} />
       <div className="screen-body team">
         <div className="team-map">
           <svg className="team-map__lines" viewBox={`0 0 ${MAP_W} ${MAP_H}`} aria-hidden="true" focusable="false">
@@ -90,7 +102,7 @@ function MapView({ session, index, task, members, save }: ViewProps) {
                 aria-label={t.teamNodeLabel(m.name, profileNames(task, m) || t.teamNoProfile, complete)}
                 onClick={() => open(m)}
               >
-                <Ring task={task} states={task.levers.map((l) => m.levers[l.id])} />
+                <span className="team-node__disc" aria-hidden="true" />
                 <span className="team-node__name" dir="auto">
                   {m.name}
                 </span>
@@ -112,14 +124,6 @@ function MapView({ session, index, task, members, save }: ViewProps) {
         </div>
 
         <section className="team-legend" aria-label={t.teamLegendTitle}>
-          <div className="team-legend__top">
-            <Ring task={task} states={task.levers.map((_, i) => (i === task.levers.length - 1 ? 'missing' : 'has'))} numbered />
-            <div>
-              <p className="team-legend__title">{t.teamLegendTitle}</p>
-              <p>{task.levers.map((l, i) => `${i + 1} ${l.labelHe}`).join(' · ')}</p>
-              <p>{t.teamLegendBody}</p>
-            </div>
-          </div>
           <ul className="team-legend__profiles">
             {task.profiles.map((p) => (
               <li key={p.id}>
@@ -153,7 +157,7 @@ function AddSheet({ task, members, save, open, onClose }: Pick<ViewProps, 'task'
       toast.show(t.teamFull(task.maxMembers))
       return false
     }
-    save([...members, { id: newId(), name, profiles: [], levers: {}, action: '', first: false }])
+    save([...members, { id: newId(), name, profiles: [], levers: {}, otherText: '', actions: [], first: false }])
     setDraft('')
     return true
   }
@@ -229,9 +233,9 @@ function MemberView({ session, task, members, save, id }: ViewProps & { id: stri
 
   const c = task.copy
   const update = (patch: Partial<TeamMember>) => save(members.map((m) => (m.id === id ? { ...m, ...patch } : m)))
-  const states = task.levers.map((l) => member.levers[l.id])
   const steps = memberSteps(task, member)
-  const needs = [...new Set(task.profiles.filter((p) => member.profiles.includes(p.id)).flatMap((p) => p.needsHe))]
+  const motivators = motivatorsFor(task, member)
+  const rest = { replace: true, dir: 'forward' } as const
   const nextOpen = [...members.slice(i + 1), ...members.slice(0, i)].find((m) => !isMemberDone(task, m))
 
   function toggleProfile(p: Profile) {
@@ -245,9 +249,8 @@ function MemberView({ session, task, members, save, id }: ViewProps & { id: stri
     else levers[leverId] = value
     update({ levers })
   }
-  function addNeed(need: string) {
-    const now = member.action.trim()
-    update({ action: !now ? `${need}: ` : now.endsWith(':') ? `${now.slice(0, -1)}, ${need}: ` : `${now}, ${need}` })
+  function setAction(k: number, value: string) {
+    update({ actions: Array.from({ length: Math.max(task.actionCount, member.actions.length) }, (_, x) => (x === k ? value : (member.actions[x] ?? ''))) })
   }
   function remove() {
     save(members.filter((m) => m.id !== id))
@@ -258,20 +261,12 @@ function MemberView({ session, task, members, save, id }: ViewProps & { id: stri
     <main className="screen">
       <div className="screen-head">
         <BackButton fallback={mapPath} label={t.teamBackToMap} />
-        <div className="task-head__row">
-          <div className="task-head__titles">
-            <p className="eyebrow">{t.teamMemberOf(i + 1, members.length)}</p>
-            <h1 className="screen-title">
-              <bdi>{member.name}</bdi>
-            </h1>
-          </div>
-          <span className={`team-ring-box ${steps === 3 ? 'team-ring-box--done' : ''}`} role="img" aria-label={t.teamSteps(steps)}>
-            <Ring task={task} states={states} />
-            <span className="team-ring-box__n" dir="ltr">
-              {steps}/3
-            </span>
-          </span>
-        </div>
+        <p className="eyebrow">
+          {t.teamMemberOf(i + 1, members.length)} · {t.teamSteps(steps)}
+        </p>
+        <h1 className="screen-title">
+          <bdi>{member.name}</bdi>
+        </h1>
       </div>
 
       <div className="screen-body team-member">
@@ -298,63 +293,102 @@ function MemberView({ session, task, members, save, id }: ViewProps & { id: stri
 
         <section aria-labelledby="team-q2">
           <h2 id="team-q2" className="team-q">
-            {c.leversQuestionHe}
+            {c.motivatorsTitleHe}
           </h2>
-          {task.levers.map((l, k) => (
+          <p className="empty-note">{motivators.length ? c.motivatorsHintHe : c.motivatorsEmptyHe}</p>
+          {motivators.map((l) => (
             <div key={l.id} className="team-lever" role="group" aria-labelledby={`team-lever-${l.id}`}>
               <span id={`team-lever-${l.id}`} className="team-lever__label">
-                {k + 1}. {l.labelHe}
+                {l.labelHe}
               </span>
-              <button type="button" className="team-lever__btn tap" aria-pressed={member.levers[l.id] === 'has'} onClick={() => setLever(l.id, 'has')}>
-                {t.teamHas}
-              </button>
-              <button
-                type="button"
-                className="team-lever__btn team-lever__btn--missing tap"
-                aria-pressed={member.levers[l.id] === 'missing'}
-                onClick={() => setLever(l.id, 'missing')}
-              >
-                {t.teamMissing}
-              </button>
+              <HasMissing value={member.levers[l.id]} onPick={(v) => setLever(l.id, v)} />
             </div>
           ))}
-        </section>
-
-        <section>
-          <label className="team-action">
-            <span className="team-q">{c.actionLabelHe}</span>
-            <textarea
-              className="fld"
-              rows={3}
-              dir={fieldDir(member.action)}
-              placeholder={c.actionPlaceholderHe}
-              value={member.action}
-              onChange={(e) => update({ action: e.target.value })}
-            />
-          </label>
-          {needs.length > 0 && (
-            <>
-              <p className="empty-note team-needs__hint">{c.needsHintHe}</p>
-              <div className="chips">
-                {needs.map((need) => (
-                  <button key={need} type="button" className="chip" onClick={() => addNeed(need)}>
-                    {need}
-                  </button>
-                ))}
-              </div>
-            </>
+          {motivators.length > 0 && (
+            <div className="team-lever" role="group" aria-label={c.otherLabelHe}>
+              <input
+                className="fld team-lever__other"
+                type="text"
+                aria-label={t.teamOtherLabel}
+                placeholder={t.teamOtherPlaceholder}
+                maxLength={40}
+                autoComplete="off"
+                dir={fieldDir(member.otherText)}
+                value={member.otherText}
+                onChange={(e) => update({ otherText: e.target.value })}
+              />
+              <HasMissing value={member.levers.other} onPick={(v) => setLever('other', v)} />
+            </div>
           )}
         </section>
 
+        <section aria-labelledby="team-q3">
+          <h2 id="team-q3" className="team-q">
+            {c.actionLabelHe}
+          </h2>
+          <ol className="team-actions">
+            {Array.from({ length: task.actionCount }, (_, k) => (
+              <li key={k}>
+                <span className="team-actions__n" aria-hidden="true">
+                  {k + 1}
+                </span>
+                <textarea
+                  className="fld"
+                  rows={2}
+                  aria-label={t.teamActionN(k + 1)}
+                  dir={fieldDir(member.actions[k] ?? '')}
+                  value={member.actions[k] ?? ''}
+                  onChange={(e) => setAction(k, e.target.value)}
+                />
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {task.ideas.length > 0 && (
+          <section aria-labelledby="team-ideas">
+            <h2 id="team-ideas" className="team-q">
+              {c.ideasTitleHe}
+            </h2>
+            <p className="empty-note">{c.ideasSubtitleHe}</p>
+            <ul className="team-ideas">
+              {task.ideas.map((idea) => {
+                const Glyph = ideaIcons[idea.icon]
+                return (
+                  <li key={idea.titleHe} className={`team-idea team-idea--${idea.tone}`}>
+                    <span className="team-idea__disc" aria-hidden="true">
+                      <Glyph size={20} strokeWidth={1.8} />
+                    </span>
+                    <span className="team-idea__title">{idea.titleHe}</span>
+                    <span className="team-idea__text">{idea.textHe}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        )}
+
         <div className="team-member__actions">
-          {/* Replaces this entry, so Back always returns to where the round started. */}
-          <button
-            type="button"
-            className="btn btn--primary"
-            onClick={() => navigate(paths.task(session.n, task.id, nextOpen?.id ?? PLAN), { replace: true, dir: 'forward' })}
-          >
-            {nextOpen ? t.teamNext(nextOpen.name) : t.teamToPlan}
-          </button>
+          {/* Each step replaces this entry, so Back always returns to where the round started. */}
+          {nextOpen ? (
+            <>
+              <button type="button" className="btn btn--primary" onClick={() => navigate(paths.task(session.n, task.id, nextOpen.id), rest)}>
+                {t.teamNext(nextOpen.name)}
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={() => returnTo(mapPath)}>
+                {t.teamShowMap}
+              </button>
+            </>
+          ) : (
+            <>
+              <button type="button" className="btn btn--primary" onClick={() => returnTo(mapPath)}>
+                {t.teamShowMap}
+              </button>
+              <button type="button" className="btn btn--secondary" onClick={() => navigate(paths.task(session.n, task.id, PLAN), rest)}>
+                {t.teamToPlan}
+              </button>
+            </>
+          )}
           <button type="button" className="team-member__remove tap" onClick={() => setConfirming(true)}>
             {t.teamRemove}
           </button>
@@ -431,19 +465,26 @@ function PlanView({ session, task, members, save }: ViewProps) {
             </p>
             <button type="button" className="team-card__action tap" onClick={() => navigate(paths.task(session.n, task.id, m.id))}>
               <span className="section-label">{c.actionLabelHe}</span>
-              <span dir="auto">{m.action.trim() || t.teamCompleteAction}</span>
+              {writtenActions(m).length ? (
+                writtenActions(m).map((a, k) => (
+                  <span key={k} className="team-card__line" dir="auto">
+                    {a}
+                  </span>
+                ))
+              ) : (
+                <span>{t.teamCompleteAction}</span>
+              )}
             </button>
           </article>
         ))}
-        {members.length === 0 ? (
-          <button type="button" className="btn btn--primary" onClick={() => goBack(paths.task(session.n, task.id))}>
-            {t.teamBackToMap}
-          </button>
-        ) : (
+        {members.length > 0 && (
           <button type="button" className="btn btn--primary" onClick={() => navigate(paths.pass(session.n))}>
             {t.teamFinish}
           </button>
         )}
+        <button type="button" className={`btn ${members.length ? 'btn--secondary' : 'btn--primary'}`} onClick={() => returnTo(paths.task(session.n, task.id))}>
+          {t.teamShowMap}
+        </button>
       </div>
     </main>
   )
@@ -462,41 +503,12 @@ function slotPoint(i: number, count: number) {
   return { x: +(CX + R * Math.cos(a)).toFixed(1), y: +(CY + R * Math.sin(a)).toFixed(1) }
 }
 
-/** Lever arcs run clockwise from the top, leaving a gap there for the profile badges. */
-function arcAngles(count: number) {
-  const gap = 10
-  const top = 50
-  const len = (360 - top - gap * (count - 1)) / count
-  return Array.from({ length: count }, (_, i) => ({ from: -90 + top / 2 + i * (len + gap), len }))
-}
-const polar = (deg: number, r: number) => {
-  const a = (deg * Math.PI) / 180
-  return `${(40 + r * Math.cos(a)).toFixed(2)} ${(40 + r * Math.sin(a)).toFixed(2)}`
-}
-
-function Ring({ task, states, numbered }: { task: TeamTaskConfig; states: LeverState[]; numbered?: boolean }) {
-  return (
-    <svg className="team-ring" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
-      <circle className="team-ring__ground" cx="40" cy="40" r="40" />
-      {!numbered && <circle className="team-ring__core" cx="40" cy="40" r="29" />}
-      {arcAngles(task.levers.length).map(({ from, len }, i) => (
-        <path
-          key={i}
-          className={`team-ring__arc team-ring__arc--${states[i] ?? 'open'}`}
-          d={`M${polar(from, 35)}A35 35 0 ${len > 180 ? 1 : 0} 1 ${polar(from + len, 35)}`}
-        />
-      ))}
-      {numbered &&
-        arcAngles(task.levers.length).map(({ from, len }, i) => {
-          const [x, y] = polar(from + len / 2, 21).split(' ')
-          return (
-            <text key={i} className="team-ring__n" x={x} y={Number(y) + 5} textAnchor="middle">
-              {i + 1}
-            </text>
-          )
-        })}
-    </svg>
-  )
+function HasMissing({ value, onPick }: { value: 'has' | 'missing' | undefined; onPick: (v: 'has' | 'missing') => void }) {
+  return (['has', 'missing'] as const).map((v) => (
+    <button key={v} type="button" className={`team-lever__btn team-lever__btn--${v} tap`} aria-pressed={value === v} onClick={() => onPick(v)}>
+      {v === 'has' ? t.teamHas : t.teamMissing}
+    </button>
+  ))
 }
 
 function ProfileMark({ profile, size }: { profile: Profile; size: number }) {

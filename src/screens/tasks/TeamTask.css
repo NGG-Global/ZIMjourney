@@ -109,55 +109,15 @@
   border: 2px solid var(--white);
 }
 
-/* ── Ring of levers ───────────────────────────────── */
-.team-ring {
-  flex: none;
-}
-.team-ring__ground {
-  fill: var(--white);
-}
-.team-ring__core {
-  fill: var(--white);
-  stroke: var(--blue-100);
-  stroke-width: 1.5;
-}
-.team-node--done .team-ring__core,
-.team-ring-box--done .team-ring__core {
-  fill: var(--blue-100);
-}
-.team-ring__arc {
-  fill: none;
-  stroke-width: 6;
-}
-.team-ring__arc--open {
-  stroke: var(--icon-fill);
-}
-.team-ring__arc--has {
-  stroke: var(--accent);
-}
-.team-ring__arc--missing {
-  stroke: var(--blue-80);
-  stroke-dasharray: 2 4;
-}
-.team-ring__n {
-  font-size: 14px;
-  font-weight: 700;
-  fill: var(--blue-100);
-}
-.team-ring-box {
-  position: relative;
-  flex: none;
-}
-.team-ring-box__n {
+.team-node__disc {
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--blue-100);
 }
-.team-ring-box--done .team-ring-box__n {
-  color: var(--white);
+.team-node--done .team-node__disc {
+  background: var(--blue-100);
 }
 
 /* ── Profile marks: colours from the session deck; icon and label carry the meaning ── */
@@ -196,16 +156,6 @@
   border-radius: var(--radius-md);
   font-size: 14px;
   line-height: 20px;
-}
-.team-legend__top {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.team-legend__title {
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 700;
 }
 .team-legend__profiles {
   list-style: none;
@@ -306,14 +256,94 @@
 }
 .team-lever__btn--missing[aria-pressed='true'] {
   background: var(--icon-fill);
-  border: 2px dashed var(--blue-100);
+  border: 2px solid var(--blue-100);
   color: var(--blue-100);
 }
-.team-action .fld {
-  margin-top: 10px;
+.team-lever__other {
+  flex: 1;
+  min-inline-size: 0;
 }
-.team-needs__hint {
-  margin-block: 12px 8px;
+.team-actions {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.team-actions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.team-actions__n {
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--blue-100);
+  border-radius: var(--radius-sm);
+}
+
+/* Cards for reading, not buttons: no border that looks tappable. */
+.team-ideas {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.team-idea {
+  --tone: var(--blue-100);
+  --on-tone: var(--white);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  background: var(--icon-fill-soft);
+  border-top: 4px solid var(--tone);
+}
+.team-idea--orange {
+  --tone: var(--orange-100);
+  --on-tone: var(--blue-100);
+}
+.team-idea--cyan {
+  --tone: var(--cyan-100);
+  --on-tone: var(--blue-100);
+}
+.team-idea--green {
+  --tone: var(--green-100);
+  --on-tone: var(--blue-100);
+}
+.team-idea--purple {
+  --tone: var(--purple-100);
+}
+.team-idea--red {
+  --tone: var(--red-100);
+}
+.team-idea__disc {
+  inline-size: 36px;
+  block-size: 36px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-tone);
+  background: var(--tone);
+  border-radius: 50%;
+}
+.team-idea__title {
+  font-weight: 700;
+}
+.team-idea__text {
+  font-size: 14px;
+  line-height: 20px;
 }
 .team-member__actions {
   display: flex;
@@ -391,4 +421,7 @@
   background: var(--icon-fill-soft);
   border: 0;
   border-radius: var(--radius-sm);
+}
+.team-card__line + .team-card__line {
+  margin-top: 4px;
 }

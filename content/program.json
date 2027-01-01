@@ -111,8 +111,8 @@
           "type": "team",
           "titleHe": "מפת הצוות שלי",
           "screenNoteHe": "25 דק׳",
-          "descHe": "מי בצוות, מה חסר לכל אחד, ומה הוא צריך ממני",
-          "introHe": "הקישו על כל אחד כדי לסווג, לבחון ולהחליט מה הוא צריך מכם.",
+          "descHe": "מי בצוות, מה מניע כל אחד, ומה אני עושה מחר בבוקר",
+          "introHe": "הקישו על כל אחד כדי לסווג, לסמן כפתורי הנעה ולכתוב פעולות.",
           "box": "red",
           "maxMembers": 8,
           "firstPicks": 3,
@@ -123,11 +123,23 @@
               "labelHe": "ותיק/ה",
               "icon": "person",
               "tone": "blue",
-              "needsHe": [
-                "כבוד לניסיון",
-                "הכרה במעמד",
-                "יציבות",
-                "תרומה לדור הבא"
+              "motivators": [
+                {
+                  "id": "respect-for-experience",
+                  "labelHe": "כבוד לניסיון"
+                },
+                {
+                  "id": "recognised-status",
+                  "labelHe": "הכרה במעמד"
+                },
+                {
+                  "id": "stability",
+                  "labelHe": "יציבות"
+                },
+                {
+                  "id": "next-generation",
+                  "labelHe": "הזדמנות לתרום לדור הבא"
+                }
               ]
             },
             {
@@ -135,11 +147,23 @@
               "labelHe": "חדש/ה",
               "icon": "cap",
               "tone": "cyan",
-              "needsHe": [
-                "למידה מהירה",
-                "ליווי צמוד",
-                "משוב תכוף",
-                "מסלול צמיחה גלוי"
+              "motivators": [
+                {
+                  "id": "fast-learning",
+                  "labelHe": "למידה מהירה"
+                },
+                {
+                  "id": "close-guidance",
+                  "labelHe": "ליווי צמוד"
+                },
+                {
+                  "id": "frequent-feedback",
+                  "labelHe": "משוב תכוף"
+                },
+                {
+                  "id": "visible-growth",
+                  "labelHe": "מסלול צמיחה גלוי"
+                }
               ]
             },
             {
@@ -147,10 +171,19 @@
               "labelHe": "כישרון מפתח בסיכון",
               "icon": "star",
               "tone": "orange",
-              "needsHe": [
-                "משמעות",
-                "השפעה",
-                "להיות נראים"
+              "motivators": [
+                {
+                  "id": "meaning-at-work",
+                  "labelHe": "משמעות"
+                },
+                {
+                  "id": "influence",
+                  "labelHe": "השפעה"
+                },
+                {
+                  "id": "being-seen",
+                  "labelHe": "להיות נראים"
+                }
               ]
             },
             {
@@ -158,26 +191,63 @@
               "labelHe": "שחוק/ה",
               "icon": "battery",
               "tone": "grey",
-              "needsHe": [
-                "הכרה",
-                "תעדוף",
-                "הקלה זמנית",
-                "שיחה אישית"
+              "motivators": [
+                {
+                  "id": "recognition",
+                  "labelHe": "הכרה"
+                },
+                {
+                  "id": "prioritising",
+                  "labelHe": "תעדוף"
+                },
+                {
+                  "id": "temporary-relief",
+                  "labelHe": "הקלה זמנית"
+                },
+                {
+                  "id": "personal-talk",
+                  "labelHe": "שיחה אישית"
+                }
               ]
             }
           ],
-          "levers": [
+          "actionCount": 3,
+          "ideas": [
             {
-              "id": "autonomy",
-              "labelHe": "אוטונומיה"
+              "titleHe": "הוקרה בפומבי",
+              "textHe": "לשתף בהצלחות, גם קטנות",
+              "icon": "trophy",
+              "tone": "orange"
             },
             {
-              "id": "mastery",
-              "labelHe": "מומחיות"
+              "titleHe": "במה ליוזמה",
+              "textHe": "לאפשר לאנשים להוביל ולהציג רעיונות",
+              "icon": "megaphone",
+              "tone": "cyan"
             },
             {
-              "id": "meaning",
-              "labelHe": "משמעות"
+              "titleHe": "האצלת סמכויות",
+              "textHe": "לתת בעלות על תחום מקצועי",
+              "icon": "key",
+              "tone": "blue"
+            },
+            {
+              "titleHe": "חניכה",
+              "textHe": "לחבר ותיקים לעובדים חדשים",
+              "icon": "people",
+              "tone": "purple"
+            },
+            {
+              "titleHe": "שיחה מהלב",
+              "textHe": "שיחות אישיות קבועות, לא רק על בעיות",
+              "icon": "heart",
+              "tone": "red"
+            },
+            {
+              "titleHe": "מילה טובה",
+              "textHe": "ספציפית, כנה ובזמן",
+              "icon": "chat",
+              "tone": "green"
             }
           ],
           "copy": {
@@ -187,14 +257,18 @@
             "nameLabelHe": "שם פרטי או ראשי תיבות",
             "privacyHe": "בלי שמות מלאים ובלי פרטים רגישים. המפה נשארת אצלכם, רק בטלפון הזה.",
             "profileQuestionHe": "איזה פרופיל מתאים?",
-            "leversQuestionHe": "מה יש, ומה חסר?",
-            "actionLabelHe": "מה הוא צריך ממני?",
-            "actionPlaceholderHe": "פעולה אחת, קונקרטית",
-            "needsHintHe": "מה בדרך כלל מניע במצב הזה? הקישו כדי להוסיף",
+            "actionLabelHe": "3 פעולות שאני עושה מחר בבוקר",
             "planTitleHe": "תכנית העבודה שלי",
             "planIntroHe": "בחרו שלושה עובדים להתחיל איתם.",
             "insightLabelHe": "מה שחסר ביותר בצוות שלי",
-            "firstLabelHe": "מתחילים עם"
+            "firstLabelHe": "מתחילים עם",
+            "doneIntroHe": "זו מפת הצוות שלכם. הקישו על כל אחד כדי לראות או לערוך.",
+            "motivatorsTitleHe": "כפתורי הנעה פוטנציאליים",
+            "motivatorsHintHe": "מה יש, ומה חסר?",
+            "motivatorsEmptyHe": "בחרו פרופיל כדי לראות את כפתורי ההנעה המתאימים.",
+            "otherLabelHe": "אחר",
+            "ideasTitleHe": "רעיונות להשראה",
+            "ideasSubtitleHe": "כלים שאפשר להפעיל ממחר בבוקר"
           }
         }
       ],

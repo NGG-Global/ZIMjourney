@@ -158,3 +158,35 @@ export const BatteryLowIcon = (p: IconProps) => (
     <path d="M3 8h15v8H3zM21 11v2M6 10.5v3" />
   </Icon>
 )
+
+/* ── Ideas for inspiration ── */
+export const TrophyIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.2 4.5 3.7 4.8M16 6h3.5c0 3-1.2 4.5-3.7 4.8M12 14v3M8.5 20h7M10 20c0-2 .7-3 2-3s2 1 2 3" />
+  </Icon>
+)
+export const MegaphoneIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M4 10v4h3l9 4.5v-13L7 10zM7 14l1.2 5h2.3l-1-4M19 10c.7 1.2.7 2.8 0 4" />
+  </Icon>
+)
+export const KeyIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M15.5 4a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M12.2 11.8L4 20M7 17l2.5 2.5M16.5 7.5h.01" />
+  </Icon>
+)
+export const PeopleIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M9 5a3 3 0 1 0 0 6a3 3 0 0 0 0-6M3 19c0-3.5 2.4-5 6-5s6 1.5 6 5M16 5.5a2.7 2.7 0 0 1 0 5.2M17.5 14.3c2.3.5 3.5 2 3.5 4.7" />
+  </Icon>
+)
+export const HeartIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 19.5C7 15.5 4 12.8 4 9.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 8 1.9c0 3.5-3 6.2-8 10.2z" />
+  </Icon>
+)
+export const ChatIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M12 5c-4.7 0-8 2.7-8 6.3c0 2 1 3.7 2.7 4.8L6 20l4.2-2.5c.6.1 1.2.1 1.8.1c4.7 0 8-2.7 8-6.3S16.7 5 12 5M8.5 11.3h.01M12 11.3h.01M15.5 11.3h.01" />
+  </Icon>
+)

@@ -65,6 +65,7 @@ const readIdx = (state: unknown): number => {
 }
 
 let currentIdx = readIdx(window.history.state)
+const hashByIdx = new Map<number, string>([[currentIdx, window.location.hash]])
 const scrollByIdx = new Map<number, number>()
 
 /* ── Store ─────────────────────────────────────────────────────────── */
@@ -105,6 +106,7 @@ window.addEventListener('popstate', (e) => {
   const dir: Dir = idx < currentIdx ? 'back' : idx > currentIdx ? 'forward' : 'none'
   scrollByIdx.set(currentIdx, window.scrollY)
   currentIdx = idx
+  hashByIdx.set(idx, window.location.hash)
   commit(dir, idx)
 })
 
@@ -122,6 +124,7 @@ export function navigate(to: string, opts: { replace?: boolean; dir?: Dir } = {}
     currentIdx += 1
     window.history.pushState({ zimIdx: currentIdx } satisfies NavState, '', to)
   }
+  hashByIdx.set(currentIdx, to)
   commit(opts.dir ?? (opts.replace ? 'none' : 'forward'))
 }
 
@@ -129,6 +132,12 @@ export function navigate(to: string, opts: { replace?: boolean; dir?: Dir } = {}
 export function goBack(fallback: string) {
   if (currentIdx > 0) window.history.back()
   else navigate(fallback, { replace: true, dir: 'back' })
+}
+
+/** Goes to a parent screen: back in history when it is the previous entry, so it is never stacked twice. */
+export function returnTo(path: string) {
+  if (currentIdx > 0 && hashByIdx.get(currentIdx - 1) === path) window.history.back()
+  else navigate(path, { replace: true, dir: 'back' })
 }
 
 /** True while the browser is in standalone (installed PWA) mode. */
