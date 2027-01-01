@@ -9,14 +9,16 @@ export function isFocusItemDone(item: FocusItem | undefined, mode: FocusMode): b
   return mode === 'short' || filled(item.step)
 }
 
-/** An action that is only a tapped topic ("הכרה:") still needs to be written. */
-export const hasAction = (m: TeamMember) => filled(m.action) && !m.action.trim().endsWith(':')
+/** The motivators that fit this person: those of every profile chosen for them. */
+export const motivatorsFor = (task: TeamTask, m: TeamMember) =>
+  task.profiles.filter((p) => m.profiles.includes(p.id)).flatMap((p) => p.motivators)
 
-/** The three steps for one person: profile, every lever, action. */
+/** The three steps for one person: profile, every suggested motivator ("other" is optional), at least one action. */
 export function memberSteps(task: TeamTask, m: TeamMember): number {
-  const profile = task.profiles.some((p) => m.profiles.includes(p.id))
-  const levers = task.levers.every((l) => m.levers[l.id])
-  return Number(profile) + Number(levers) + Number(hasAction(m))
+  const motivators = motivatorsFor(task, m)
+  const profile = motivators.length > 0
+  const answered = profile && motivators.every((x) => m.levers[x.id])
+  return Number(profile) + Number(answered) + Number(m.actions.some(filled))
 }
 export const isMemberDone = (task: TeamTask, m: TeamMember) => memberSteps(task, m) === 3
 

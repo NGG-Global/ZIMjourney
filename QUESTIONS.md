@@ -99,9 +99,9 @@ Source: "ZIM LEADING FORWARD, session 1" deck, v18. Only the participant-facing 
 ## I. Session 2: team map (31 Dec 2026)
 
 46. **Session 2 is open** (decided 31 Dec 2026), ahead of final content approval. The points below can still change in `program.json`. Keep the ids of profiles and levers as they are: saved answers refer to them.
-47. **Three levers** (אוטונומיה, מומחיות, משמעות). Another one, such as הכרה, is one line under `levers`; the ring redraws itself.
+47. **Motivators** now follow the chosen profile (program lead's feedback, 1 Jan 2027). Edit them under each profile's `motivators`; keep existing ids.
 48. **More than one profile per person** is allowed. `multiProfile: false` limits it to one.
-49. **Three people to start with** (`firstPicks`), and one action field per person.
+49. **Three people to start with** (`firstPicks`). Three action lines per person, and one is enough to complete that person: with 6 to 8 people in 25 minutes, requiring all three would leave most maps unfinished. *To confirm.*
 50. **Profile colours** follow the deck and need ZIM marketing's approval, or `tone: "soft"` (see DESIGN.md).
 51. **Still missing for session 2:** its date, a between-sessions checklist, any further personal tasks, and links to group activities. Those sections stay hidden while empty.
 52. **Earlier passes.** *Resolved:* the hub of every past session links to its own pass.

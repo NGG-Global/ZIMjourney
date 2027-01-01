@@ -11,13 +11,14 @@ const store = createStore('zim-journey', 'journal')
 
 export type FocusItem = { focus: string; success: string; values: string[]; step: string; stop: string }
 
-/** One person on the team map. `levers` holds only the levers already answered. */
+/** One person on the team map. `levers` holds only the motivators already answered, by id; "other" is the participant's own. */
 export type TeamMember = {
   id: string
   name: string
   profiles: string[]
   levers: Record<string, 'has' | 'missing'>
-  action: string
+  otherText: string
+  actions: string[]
   first: boolean
 }
 
@@ -50,6 +51,12 @@ export function emptyJournal(name = ''): Journal {
 
 export const emptyFocusItem = (): FocusItem => ({ focus: '', success: '', values: [], step: '', stop: '' })
 
+/** Until 1 Jan 2027 a person had a single `action`. Keep it as the first of the actions. */
+function upgradeMember(m: Omit<TeamMember, 'actions' | 'otherText'> & Partial<TeamMember> & { action?: string }): TeamMember {
+  const { action, ...rest } = m
+  return { ...rest, otherText: m.otherText ?? '', actions: m.actions ?? (action?.trim() ? [action] : []) }
+}
+
 /**
  * Migration hook. Each future schema version adds a step here that upgrades
  * the stored object by one version; unknown or broken data returns null.
@@ -61,6 +68,9 @@ export function migrate(raw: unknown): Journal | null {
     case 1: {
       const j = raw as Journal
       if (typeof j.name !== 'string' || typeof j.sessions !== 'object' || j.sessions === null) return null
+      for (const s of Object.values(j.sessions)) {
+        for (const task of Object.values(s.tasks)) if (task.type === 'team') task.members = task.members.map(upgradeMember)
+      }
       return j
     }
     // case 2: return migrate(upgradeV1toV2(raw))

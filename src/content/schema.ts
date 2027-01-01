@@ -80,7 +80,7 @@ const focusTask = obj({
 
 const slug = z.string().regex(/^[a-z0-9-]+$/, 'lowercase letters, digits and dashes only')
 
-/** Team map: profiles, levers and limits are all config, so the program team can change them without code. */
+/** Team map: profiles, motivators, ideas and limits are all config, so the program team can change them without code. */
 const teamTask = obj({
   ...taskBase,
   type: z.literal('team'),
@@ -96,22 +96,36 @@ const teamTask = obj({
         labelHe: text,
         icon: z.enum(['person', 'cap', 'star', 'battery']),
         tone: z.enum(['blue', 'cyan', 'orange', 'grey', 'soft']),
-        needsHe: z.array(text),
+        /** What may drive people with this profile. Saved answers refer to these ids: never rename or reuse one. */
+        motivators: z.array(obj({ id: slug, labelHe: text })).min(1).max(6),
       }),
     )
     .min(2),
-  levers: z.array(obj({ id: slug, labelHe: text })).min(2).max(5),
+  /** How many action lines each person gets. One is enough to complete the person. */
+  actionCount: z.number().int().min(1).max(5),
+  ideas: z.array(
+    obj({
+      titleHe: text,
+      textHe: text,
+      icon: z.enum(['trophy', 'megaphone', 'key', 'people', 'heart', 'chat']),
+      tone: z.enum(['orange', 'cyan', 'blue', 'purple', 'red', 'green']),
+    }),
+  ),
   copy: obj({
     emptyIntroHe: text,
+    doneIntroHe: text,
     addTitleHe: text,
     addHintHe: text,
     nameLabelHe: text,
     privacyHe: text,
     profileQuestionHe: text,
-    leversQuestionHe: text,
+    motivatorsTitleHe: text,
+    motivatorsHintHe: text,
+    motivatorsEmptyHe: text,
+    otherLabelHe: text,
     actionLabelHe: text,
-    actionPlaceholderHe: text,
-    needsHintHe: text,
+    ideasTitleHe: text,
+    ideasSubtitleHe: text,
     planTitleHe: text,
     planIntroHe: text,
     insightLabelHe: text,
@@ -171,10 +185,12 @@ const checkedProgram = programShape.superRefine((program, ctx) => {
       if (ids.has(t.id)) ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks', j, 'id'], message: `duplicate task id "${t.id}"` })
       ids.add(t.id)
       if (t.type === 'team') {
-        for (const key of ['profiles', 'levers'] as const) {
-          const list = t[key].map((x) => x.id)
+        for (const [key, list] of [
+          ['profiles', t.profiles.map((p) => p.id)],
+          ['motivators', ['other', ...t.profiles.flatMap((p) => p.motivators.map((m) => m.id))]],
+        ] as const) {
           if (new Set(list).size !== list.length) {
-            ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks', j, key], message: 'ids must be unique' })
+            ctx.addIssue({ code: 'custom', path: ['sessions', i, 'tasks', j, 'profiles'], message: `${key}: ids must be unique ("other" is reserved)` })
           }
         }
       }

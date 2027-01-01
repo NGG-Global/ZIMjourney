@@ -7,7 +7,7 @@ import { useToast } from '../components/Toast'
 import { currentSession, findTask, getSession, program } from '../content/program'
 import { deliverPng, renderNodeToPng, type SaveOutcome } from '../export/saveImage'
 import { paths } from '../router'
-import { teamInsight, profileNames } from '../storage/team'
+import { profileNames, teamInsight, writtenActions } from '../storage/team'
 import { usePhotoUrl, useJournal } from '../storage/JournalProvider'
 import { t } from '../strings.he'
 import './PassScreen.css'
@@ -141,10 +141,10 @@ export function PassScreen({ n }: { n?: number }) {
                 </div>
               </div>
             )}
-            {teamTask && (
+            {teamTask && insight && (
               <div>
                 <p className="pass__label">{teamTask.copy.insightLabelHe}</p>
-                <p className={insight ? 'pass__insight' : 'pass__empty'}>{insight || t.teamNotExamined}</p>
+                <p className="pass__insight">{insight}</p>
               </div>
             )}
           </div>
@@ -208,9 +208,11 @@ export function PassScreen({ n }: { n?: number }) {
                           <bdi>{m.name}</bdi>
                           {showProfiles && <span className="pass__profile"> · {profileNames(teamTask, m) || t.teamNoProfile}</span>}
                         </p>
-                        <p className="pass__focus-step" dir="auto">
-                          {m.action.trim() || t.passNotFilled}
-                        </p>
+                        {(writtenActions(m).length ? writtenActions(m) : [t.passNotFilled]).map((a, k) => (
+                          <p key={k} className="pass__focus-step" dir="auto">
+                            {a}
+                          </p>
+                        ))}
                       </div>
                     </li>
                   ))}

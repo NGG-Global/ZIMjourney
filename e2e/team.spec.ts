@@ -15,22 +15,30 @@ async function addMembers(page: Page, names: string[]) {
   await expect(sheet).toBeHidden()
 }
 
-type M = { profile: string; missing: number[]; action: string }
+const MOTIVATORS: Record<string, string[]> = {
+  'ותיק/ה': ['כבוד לניסיון', 'הכרה במעמד', 'יציבות', 'הזדמנות לתרום לדור הבא'],
+  'חדש/ה': ['למידה מהירה', 'ליווי צמוד', 'משוב תכוף', 'מסלול צמיחה גלוי'],
+  'כישרון מפתח בסיכון': ['משמעות', 'השפעה', 'להיות נראים'],
+  'שחוק/ה': ['הכרה', 'תעדוף', 'הקלה זמנית', 'שיחה אישית'],
+}
+type M = { profile: string; missing: string[]; actions: string[] }
 async function fillMember(page: Page, m: M) {
   await page.getByRole('button', { name: m.profile, exact: true }).click()
-  for (const [i, lever] of ['אוטונומיה', 'מומחיות', 'משמעות'].entries()) {
-    const group = page.getByRole('group', { name: new RegExp(lever) })
-    await group.getByRole('button', { name: m.missing.includes(i) ? 'חסר' : 'יש', exact: true }).click()
+  // Exactly this profile's list, then "other".
+  await expect(page.locator('.team-lever__label')).toHaveText(MOTIVATORS[m.profile])
+  await expect(page.getByRole('group', { name: 'אחר' })).toBeVisible()
+  for (const x of MOTIVATORS[m.profile]) {
+    await page.getByRole('group', { name: x, exact: true }).getByRole('button', { name: m.missing.includes(x) ? 'חסר' : 'יש', exact: true }).click()
   }
-  await page.getByLabel('מה הוא צריך ממני?').fill(m.action)
+  for (const [k, a] of m.actions.entries()) await page.getByLabel(`פעולה ${k + 1}`).fill(a)
 }
 
 const NAMES = ['רונית', 'יואב', 'א.כ.', 'תמר']
 const DATA: M[] = [
-  { profile: 'ותיק/ה', missing: [2], action: 'להזמין אותה להוביל קליטה של עובדים חדשים' },
-  { profile: 'חדש/ה', missing: [0, 1], action: 'פגישת משוב קבועה בכל יום ראשון' },
-  { profile: 'כישרון מפתח בסיכון', missing: [2], action: 'שיחה על התפקיד הבא, עד אמצע החודש' },
-  { profile: 'שחוק/ה', missing: [2], action: 'לעבור יחד על סדרי העדיפויות' },
+  { profile: 'ותיק/ה', missing: ['יציבות'], actions: ['להזמין אותה להוביל קליטה של עובדים חדשים', 'לשתף בישיבה בהצלחה שלה', 'לקבוע שיחה אישית'] },
+  { profile: 'חדש/ה', missing: ['משוב תכוף'], actions: ['פגישת משוב קבועה בכל יום ראשון'] },
+  { profile: 'כישרון מפתח בסיכון', missing: ['השפעה'], actions: ['שיחה על התפקיד הבא, עד אמצע החודש'] },
+  { profile: 'שחוק/ה', missing: ['תעדוף'], actions: ['לעבור יחד על סדרי העדיפויות'] },
 ]
 
 async function fillTeam(page: Page) {
@@ -39,8 +47,13 @@ async function fillTeam(page: Page) {
   for (const [i, m] of DATA.entries()) {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(NAMES[i])
     await fillMember(page, m)
-    await page.getByRole('button', { name: i < 3 ? `הבא: ${NAMES[i + 1]}` : 'לתכנית העבודה' }).click()
+    await page.getByRole('button', { name: i < 3 ? `הבא: ${NAMES[i + 1]}` : 'להצגת מפת הצוות' }).click()
   }
+  // The round ends on the finished map, not in another loop.
+  await expect(page).toHaveURL(/#\/session\/2\/team$/)
+  await expect(page.getByText('זו מפת הצוות שלכם')).toBeVisible()
+  await expect(page.locator('.team-node--done')).toHaveCount(NAMES.length)
+  await page.getByRole('button', { name: 'לתכנית העבודה' }).click()
   await expect(page).toHaveURL(/#\/session\/2\/team\/plan$/)
 }
 
@@ -48,7 +61,8 @@ test('full flow: map, people, plan, pass; done in the hub; survives a reload', a
   await onboard(page)
   await writeInsight(page) // session 1 data must stay untouched
   await fillTeam(page)
-  await expect(page.locator('.team-insight')).toContainText('משמעות · 3 מתוך 4')
+  await expect(page.locator('.team-card').first()).toContainText('יציבות')
+  await expect(page.locator('.team-card').first()).toContainText('לקבוע שיחה אישית')
   for (const n of ['רונית', 'א.כ.', 'תמר']) await page.getByRole('button', { name: `להתחיל כאן: ${n}` }).click()
   await page.getByRole('button', { name: 'להתחיל כאן: יואב' }).click()
   await expect(page.getByRole('status')).toContainText('כבר נבחרו 3')
@@ -84,17 +98,59 @@ test('pass: chosen people and actions; profiles hidden unless switched on; image
   expect((await download).suggestedFilename()).toBe('ZIM-Journey-Session2.png')
 })
 
-test('suggested needs start the action but do not complete it', async ({ page }) => {
+test('person: list follows the profiles, "other" is optional, one action completes, the map is always one tap away', async ({ page }) => {
   await onboard(page)
-  await addMembers(page, ['מ.'])
+  await addMembers(page, ['מ.', 'נ.'])
   await page.getByRole('button', { name: 'הבא: מ.' }).click()
-  await fillMember(page, { ...DATA[3], action: '' })
-  await page.getByRole('button', { name: 'תעדוף', exact: true }).click()
-  const field = page.getByLabel('מה הוא צריך ממני?')
-  await expect(field).toHaveValue('תעדוף: ')
-  await expect(page.getByRole('img', { name: 'הושלמו 2 מתוך 3 שלבים' })).toBeVisible()
-  await field.pressSequentially('להוריד משימה אחת')
-  await expect(page.getByRole('img', { name: 'הושלמו 3 מתוך 3 שלבים' })).toBeVisible()
+  await expect(page.locator('.team-lever')).toHaveCount(0)
+  await expect(page.getByText('כלים שאפשר להפעיל ממחר בבוקר')).toBeVisible()
+  await expect(page.locator('.team-idea')).toHaveCount(6)
+  await fillMember(page, { ...DATA[3], actions: [] })
+  await expect(page.getByText('2 מתוך 3 שלבים')).toBeVisible()
+  await page.getByLabel('פעולה 2').fill('להוריד משימה אחת')
+  await expect(page.getByText('3 מתוך 3 שלבים')).toBeVisible()
+  await page.getByLabel('אחר: פירוט').fill('גמישות בשעות')
+  await page.getByRole('group', { name: 'אחר' }).getByRole('button', { name: 'חסר' }).click()
+  // A second profile adds its own list and keeps the first answers.
+  await page.getByRole('button', { name: 'ותיק/ה', exact: true }).click()
+  await expect(page.locator('.team-lever__label')).toHaveCount(8)
+  await expect(page.getByText('2 מתוך 3 שלבים')).toBeVisible()
+  await page.getByRole('button', { name: 'ותיק/ה', exact: true }).click()
+  await page.getByRole('button', { name: 'להצגת מפת הצוות' }).click()
+  await expect(page).toHaveURL(/#\/session\/2\/team$/)
+  // Back from the map leaves the task: the map is not stacked twice.
+  await page.getByRole('button', { name: 'חזרה למפגש' }).click()
+  await expect(page).not.toHaveURL(/team/)
+  await page.goto(MAP + '/plan')
+  await expect(page.locator('.team-card').first()).toContainText('תעדוף, גמישות בשעות')
+})
+
+test('a map saved before 1 Jan 2027 keeps its people and action', async ({ page }) => {
+  await onboard(page)
+  await settle(page)
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((ok, no) => {
+      const q = indexedDB.open('zim-journey')
+      q.onsuccess = () => ok(q.result)
+      q.onerror = () => no(q.error)
+    })
+    const os = db.transaction('journal', 'readwrite').objectStore('journal')
+    await new Promise<void>((ok) => {
+      const g = os.get('journal:v1')
+      g.onsuccess = () => {
+        const j = g.result
+        j.sessions[2] = { checklist: [], tasks: { team: { type: 'team', members: [{ id: 'm-old', name: 'רונית', profiles: ['veteran'], levers: { autonomy: 'has', mastery: 'has', meaning: 'missing' }, action: 'פעולה ישנה', first: true }] } } }
+        os.put(j, 'journal:v1').onsuccess = () => ok()
+      }
+    })
+    db.close()
+  })
+  await page.reload()
+  await page.goto(MAP + '/m-old')
+  await expect(page.getByLabel('פעולה 1')).toHaveValue('פעולה ישנה')
+  await expect(page.getByText('2 מתוך 3 שלבים')).toBeVisible()
+  await page.goto('./#/pass/2')
+  await expect(page.locator('.pass')).toContainText('פעולה ישנה')
 })
 
 test('limits: 8 people at most; a name left in the field is kept; removal is confirmed', async ({ page }) => {
